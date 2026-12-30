@@ -5,7 +5,7 @@
   "dark": false,
   "weather": "leaves",
   "encounterRate": 13,
-  "legend": {"c": "cave_floor", "l": "cliff_brown", "=": "deep_water", "f": "forest_grass", ".": "grass", "g": "grass_flowers", "r": "grass_flowers_blue", "p": "path_dirt", "o": "rock_floor", "t": "thicket", "~": "water"},
+  "legend": {"c": "cave_dark", "a": "cave_floor", "l": "cliff_brown", "=": "deep_water", "f": "forest_grass", ".": "grass", "g": "grass_flowers", "r": "grass_flowers_blue", "p": "path_dirt", "o": "rock_floor", "t": "thicket", "~": "water"},
   "ground": [
     "tttttttttttttttttttttttttttttppppptttttttttttttttttttttttttttt",
     "tttttttttttttttttttttttttttttppppptttttttttttttttttttttttttttt",
@@ -64,7 +64,7 @@
     "ttttttttttttttttttttttttllllffpppffffffffffffffffffffffttttttt",
     "ttttttttttttttttttttttttllllffpppfflllltllltttttfffffftttttttt",
     "tttttttttttttttttttlltttlllllooooolllllllllltttttttttttttttttt",
-    "tttttttttttttttttttllllllllllooooolllllllllltttttttttttttttttt",
+    "tttttttttttttttttttllllllllllaaaaalllllllllltttttttttttttttttt",
     "tttttttttttttttttttllllllllllccccclllllllllltttttttttttttttttt",
     "tttttttttttttttttttllllllllllccccclllllllllltttttttttttttttttt"
   ],
