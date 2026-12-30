@@ -118,7 +118,7 @@ public class PokemonDetailScreen extends GameScreen
     {
 
         UiBox.drawBackground(g, 320, 240);
-        UiBox.drawHeader(g, 320, "POKéMON DETAILS");
+        UiBox.drawHeader(g, 320, "POKÉMON DETAILS");
         PixelFont.drawRight(g, "◀ " + PAGE_NAMES[this.page] + " ▶", 312, 5, UiBox.WHITE, UiBox.HEADER_DARK);
 
         // left side: the picture and the types
@@ -127,13 +127,13 @@ public class PokemonDetailScreen extends GameScreen
 
         UiBox.drawBox(g, 6, 138, 108, 84);
         PixelFont.drawShadow(g, PixelFont.fit(PokemonText.name(this.pokemon), 92), 15, 147, UiBox.TEXT, UiBox.TEXT_SHADOW);
-        PixelFont.drawShadow(g, "Lv. " + this.pokemon.getLevel(), 15, 160, UiBox.TEXT, UiBox.TEXT_SHADOW);
-        PixelFont.drawRight(g, "No. " + this.pokemon.getId(), 105, 160, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
-        UiBox.drawHpBar(g, 15, 174, 90, this.pokemon.getHp(), this.pokemon.getMaxHp());
-        PixelFont.drawShadow(g, "HP", 15, 183, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
-        PixelFont.drawRight(g, this.pokemon.getHp() + "/" + this.pokemon.getMaxHp(), 105, 183, UiBox.TEXT, UiBox.TEXT_SHADOW);
-        UiBox.drawType(g, this.pokemon.getType1(), 11, 201);
-        UiBox.drawType(g, this.pokemon.getType2(), 60, 201);
+        PixelFont.drawShadow(g, "Lv. " + this.pokemon.getLevel(), 15, 159, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        PixelFont.drawRight(g, "No. " + this.pokemon.getId(), 105, 159, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
+        UiBox.drawHpBar(g, 15, 171, 90, this.pokemon.getHp(), this.pokemon.getMaxHp());
+        PixelFont.drawShadow(g, "HP", 15, 179, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
+        PixelFont.drawRight(g, this.pokemon.getHp() + "/" + this.pokemon.getMaxHp(), 105, 179, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        UiBox.drawType(g, this.pokemon.getType1(), 35, 192);
+        UiBox.drawType(g, this.pokemon.getType2(), 35, 205);
 
         // right side: the page
         UiBox.drawBox(g, X, Y, W, 196);
@@ -166,8 +166,8 @@ public class PokemonDetailScreen extends GameScreen
 
         drawPair(g, "Rarity", PokemonText.rarity(this.pokemon), Y + 12);
         drawPair(g, "Generation", "" + this.pokemon.getGen(), Y + 26);
-        drawPair(g, "EXP", "" + this.pokemon.getExp(), Y + 40);
-        drawPair(g, "To the next level", this.pokemon.getLevel() >= PokemonText.MAX_LEVEL ? "Max level" : "" + PokemonText.expLeft(this.pokemon), Y + 54);
+        drawPair(g, "EXP", TrainerCardScreen.number(this.pokemon.getExp()), Y + 40);
+        drawPair(g, "To the next level", this.pokemon.getLevel() >= PokemonText.MAX_LEVEL ? "Max level" : TrainerCardScreen.number(PokemonText.expLeft(this.pokemon)), Y + 54);
         UiBox.drawExpBar(g, X + 12, Y + 67, W - 24, PokemonText.expPart(this.pokemon));
 
         g.setColor(UiBox.CARD_EDGE);
@@ -192,8 +192,8 @@ public class PokemonDetailScreen extends GameScreen
         return move.getAccuracy() <= 0 ? "-" : (int) move.getAccuracy() + "%";
     }
 
-    // needs 178 x 26 pixels
-    public static void drawMoveRow (Graphics2D g, Move move, int x, int y, boolean isUnlocked)
+    // needs 178 x 26 pixels | isInList: leaves space on the right for the unlock level
+    public static void drawMoveRow (Graphics2D g, Move move, int x, int y, boolean isUnlocked, boolean isInList)
     {
 
         UiBox.drawType(g, move.getType(), x, y);
@@ -201,7 +201,7 @@ public class PokemonDetailScreen extends GameScreen
 
         PixelFont.draw(g, "Pow " + move.getPower(), x, y + 15, UiBox.TEXT_GREY);
         PixelFont.draw(g, "Acc " + accuracy(move), x + 48, y + 15, UiBox.TEXT_GREY);
-        PixelFont.draw(g, "PP " + move.getCurrentPP() + "/" + move.getMaxPP(), x + 100, y + 15, UiBox.TEXT_GREY);
+        PixelFont.draw(g, (isInList ? "PP " + move.getMaxPP() : "PP " + move.getCurrentPP() + "/" + move.getMaxPP()), x + 98, y + 15, UiBox.TEXT_GREY);
 
     }
 
@@ -216,7 +216,7 @@ public class PokemonDetailScreen extends GameScreen
 
             Move move = this.pokemon.getMoveActivated()[i];
             if (move == null) PixelFont.drawCenter(g, "Empty", X + W / 2, y + 16, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
-            else drawMoveRow(g, move, X + 14, y + 8, true);
+            else drawMoveRow(g, move, X + 14, y + 8, true, false);
 
         }
 
@@ -240,7 +240,7 @@ public class PokemonDetailScreen extends GameScreen
             int y = Y + 7 + (i - first) * 30;
             Move move = this.pokemon.getMoveList().get(i);
             UiBox.drawCard(g, X + 6, y, W - 12, 29, i == this.list.getIndex());
-            drawMoveRow(g, move, X + 10, y + 3, move.getUnlockedLevel() <= this.pokemon.getLevel());
+            drawMoveRow(g, move, X + 10, y + 3, move.getUnlockedLevel() <= this.pokemon.getLevel(), true);
             PixelFont.drawRight(g, "Lv. " + move.getUnlockedLevel(), X + W - 10, y + 18, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
         }
 

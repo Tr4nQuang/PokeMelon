@@ -42,7 +42,7 @@ public class BoxesScreen extends GameScreen
 
     private static final int BOX_X = 101;
     private static final int PARTY_X = 14;
-    private static final int GRID_Y = 45;
+    private static final int GRID_Y = 43;
 
     // the sorting options, in the order of MenuOption.SORT_BY_...
     private static final String[] SORT_NAMES = {"Number", "Name", "Generation", "Rarity", "Level", "HP", "Attack", "Defense", "Speed"};
@@ -242,12 +242,12 @@ public class BoxesScreen extends GameScreen
     {
 
         UiBox.drawBackground(g, 320, 240);
-        UiBox.drawHeader(g, 320, "POKéMON BOXES");
+        UiBox.drawHeader(g, 320, "POKÉMON BOXES");
         PixelFont.drawRight(g, stored().size() + " stored", 312, 5, UiBox.WHITE, UiBox.HEADER_DARK);
 
         // left side: the party
         UiBox.drawBox(g, 6, 26, 84, 156);
-        PixelFont.drawCenter(g, "Party", 48, 34, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
+        PixelFont.drawCenter(g, "Party", 48, 33, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
 
         for (int i = 0; i < PARTY_COLUMNS * PARTY_ROWS; i++)
         {
@@ -257,9 +257,9 @@ public class BoxesScreen extends GameScreen
 
         // right side: the box
         UiBox.drawBox(g, 93, 26, 221, 156);
-        PixelFont.drawCenter(g, "Box " + (this.box + 1) + " of " + boxCount(), 203, 34, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
-        if (this.box > 0) PixelFont.draw(g, "◀", 150, 34, UiBox.TEXT_RED);
-        if (this.box + 1 < boxCount()) PixelFont.draw(g, "▶", 252, 34, UiBox.TEXT_RED);
+        PixelFont.drawCenter(g, "Box " + (this.box + 1) + " of " + boxCount(), 203, 32, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
+        if (this.box > 0) PixelFont.draw(g, "◀", 150, 32, UiBox.TEXT_RED);
+        if (this.box + 1 < boxCount()) PixelFont.draw(g, "▶", 252, 32, UiBox.TEXT_RED);
 
         for (int i = 0; i < PER_BOX; i++)
         {

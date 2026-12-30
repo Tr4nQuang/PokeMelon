@@ -165,7 +165,8 @@ public class TitleScreen extends GameScreen
 
         if (!this.isMenuOpen)
         {
-            if (this.time / 30 % 2 == 0) PixelFont.drawCenter(g, "Press Z or Enter to start", 160, 220, UiBox.WHITE, SHADOW);
+            UiBox.drawPanel(g, 82, 212, 156, 19, SHADOW, UiBox.FRAME_LIGHT);
+            if (this.time / 30 % 3 != 2) PixelFont.drawCenter(g, "Press Z or Enter to start", 160, 218, UiBox.WHITE, SHADOW);
             return;
         }
 

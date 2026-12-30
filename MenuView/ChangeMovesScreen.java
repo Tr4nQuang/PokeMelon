@@ -154,7 +154,7 @@ public class ChangeMovesScreen extends GameScreen
             int y = 33 + (i - first) * 30;
             boolean isUnlocked = moves.get(i).getUnlockedLevel() <= this.pokemon.getLevel();
             UiBox.drawCard(g, 128, y, 182, 29, i == this.cursor.getIndex());
-            PokemonDetailScreen.drawMoveRow(g, moves.get(i), 132, y + 3, isUnlocked);
+            PokemonDetailScreen.drawMoveRow(g, moves.get(i), 132, y + 3, isUnlocked, true);
             PixelFont.drawRight(g, "Lv. " + moves.get(i).getUnlockedLevel(), 306, y + 18, isUnlocked ? UiBox.TEXT_BLUE : UiBox.TEXT_RED, UiBox.TEXT_SHADOW);
         }
 

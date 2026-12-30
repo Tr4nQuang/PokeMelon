@@ -96,7 +96,7 @@ public class TrainerCardScreen extends GameScreen
         for (int badge = 1; badge <= BADGES.length; badge++)
         {
             if (hasBadge(badge)) count++;
-            drawBadge(g, badge, 15 + (badge - 1) * 37, 158);
+            drawBadge(g, badge, 14 + (badge - 1) * 37, 158);
         }
 
         PixelFont.drawShadow(g, "BADGES", 18, 143, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
@@ -124,7 +124,8 @@ public class TrainerCardScreen extends GameScreen
             g.setComposite(old);
         }
 
-        PixelFont.draw(g, type.substring(0, 1).toUpperCase() + type.substring(1), x + 16 - PixelFont.width(type) / 2, y + 40, isOwned ? UiBox.TEXT : UiBox.TEXT_GREY);
+        String name = PokemonText.title(type);
+        PixelFont.draw(g, name, x + 16 - PixelFont.width(name) / 2, y + 40, isOwned ? UiBox.TEXT : UiBox.TEXT_GREY);
 
     }
 
