@@ -230,8 +230,9 @@ public class WorldScreen extends GameScreen
         this.game.player.getInventory().addItem(groundItem.item, groundItem.amount);
         this.game.player.getFlags().add(groundItem.id);
 
-        String amount = groundItem.amount > 1 ? groundItem.amount + "x " : "a ";
-        this.game.openDialog("{player} found " + amount + PixelFont.clean(item.getName()).trim() + "!");
+        String name = PixelFont.clean(item.getName()).trim();
+        String amount = groundItem.amount > 1 ? groundItem.amount + "x " : name.matches("[AEIOU].*") ? "an " : "a ";
+        this.game.openDialog("{player} found " + amount + name + "!");
 
     }
 

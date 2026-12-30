@@ -35,6 +35,7 @@ public class WorldBattles
 
 
     private static final int EXCLAIM_TIME = 45; // updates that the "!" is shown
+    private static final int SAFE_STEPS = 4;    // steps in the grass without a wild Pokémon after a battle
 
     private final GameContext game;
     private final WorldScreen world;
@@ -44,6 +45,7 @@ public class WorldBattles
 
     private MapPerson comingTrainer = null; // the trainer who has seen the player
     private int exclaimTime = 0;
+    private int safeSteps = SAFE_STEPS;
 
 
     // -------------------- CONSTRUCTORS -------------------- //
@@ -62,6 +64,13 @@ public class WorldBattles
     // rate: the chance in %
     public boolean rollWildPokemon (int rate)
     {
+
+        // the first steps after a battle are always safe
+        if (this.safeSteps > 0)
+        {
+            this.safeSteps--;
+            return false;
+        }
 
         if (this.random.nextInt(100) >= rate) return false;
         if (this.game.player.getLeadPokemon() == null) return false; // nobody can fight
@@ -196,6 +205,10 @@ public class WorldBattles
 
     private void finishBattle (BattleResult result, MapPerson trainer)
     {
+
+        this.game.screens.fadeIn();
+        this.safeSteps = SAFE_STEPS;
+        if (trainer != null) trainer.isResting = true;
 
         if (result == BattleResult.WON && trainer != null)
         {
