@@ -2,7 +2,7 @@
   "area": "🕳️ Shadow Cave",
   "title": "Shadow Cave",
   "indoor": false,
-  "dark": false,
+  "dark": true,
   "weather": "mist",
   "encounterRate": 11,
   "legend": {"c": "cave_floor", "a": "cave_floor_rough", "v": "cave_wall", "=": "deep_water", "~": "water"},

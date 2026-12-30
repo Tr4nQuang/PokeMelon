@@ -112,7 +112,7 @@ public class WorldPainter
         drawMap(g, cameraX, cameraY, GameScreen.WIDTH, GameScreen.HEIGHT);
 
         this.weather.draw(g, map.weather, cameraX, cameraY);
-        if (map.dark) this.darkness.draw(g, player.getPixelX() - cameraX + TILE / 2, player.getPixelY() - cameraY + TILE / 4);
+        if (map.dark) this.darkness.draw(g, map, cameraX, cameraY, player.getPixelX() + TILE / 2, player.getPixelY() + TILE / 4);
 
         drawTitle(g);
 
