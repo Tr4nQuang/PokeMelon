@@ -17,6 +17,8 @@
 package Engine;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
 import java.util.*;
 import Map.Area;
 import Map.GameMap;
@@ -160,7 +162,10 @@ public class FileManager {
     public boolean saveGame(Player player)
     {
 
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(saveFile)))
+        // write into another file first, so that the old save is not lost if something goes wrong in the middle
+        File newFile = new File(saveFile.getName() + ".tmp");
+
+        try (BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(newFile), StandardCharsets.UTF_8)))
         {
 
             // write basic stats
@@ -228,11 +233,21 @@ public class FileManager {
                 writer.newLine();
             }
 
-            writer.flush(); // make sure that everything is written before telling the player
+        }
 
+        catch (IOException e)
+        {
+            System.out.println("❌ Error: The game could not be saved!!!");
+            e.printStackTrace();
+            return false;
+        }
+
+        // everything is written => the new file takes the place of the old one
+        try
+        {
+            Files.move(newFile.toPath(), saveFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
             System.out.println("💾 Game saved successfully!");
             return true;
-
         }
 
         catch (IOException e)
@@ -249,7 +264,7 @@ public class FileManager {
     public Player loadGame(GameMap gameMap)
     {
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(saveFile)))
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(saveFile), StandardCharsets.UTF_8)))
         {
 
             // read basic stats

@@ -14,7 +14,7 @@ import com.google.gson.Gson;
  * One kind of ground or overlay (grass, water, a fence, ...), as described in terrain.json.
  * The pictures of all of them are in terrain.png next to it.
  */
-class TerrainArt {
+public class TerrainArt {
     static final int TILE = 16;
     static final String[] FOLDERS = {"Assets/world/", "Assets/indoor/"};
 
@@ -56,7 +56,7 @@ class TerrainArt {
     }
 
     // Returns null if there is no terrain with this name
-    static TerrainArt get(String name) {
+    public static TerrainArt get(String name) {
         loadAll();
         return ALL.get(name);
     }

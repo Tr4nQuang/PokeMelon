@@ -1,0 +1,43 @@
+{
+ "indoor": true,
+ "title": "Pokemon Centre",
+ "legend": {
+  ".": "wood_planks"
+ },
+ "ground": [
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............"
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ },
+ "people": [
+  {
+   "id": "nurse",
+   "name": "Nurse",
+   "sprite": "nurse",
+   "x": 6,
+   "y": 2,
+   "lines": [
+    "Welcome!"
+   ],
+   "action": "nurse"
+  }
+ ]
+}
