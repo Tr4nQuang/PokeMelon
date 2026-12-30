@@ -190,7 +190,8 @@ public class PartyScreen extends GameScreen
 
         if (pokemon == null)
         {
-            PixelFont.drawCenter(g, "Empty", x + 76, y + 25, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
+            // a question would cut the word in half => leave it out
+            if (game.screens.getTop() == this) PixelFont.drawCenter(g, "Empty", x + 76, y + 25, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
             return;
         }
 

@@ -25,12 +25,12 @@
  ],
  "objects": [
   {
-   "name": "window_red",
+   "name": "window_red_city",
    "x": 2,
    "y": 1
   },
   {
-   "name": "window_red",
+   "name": "window_red_city",
    "x": 10,
    "y": 1
   },
