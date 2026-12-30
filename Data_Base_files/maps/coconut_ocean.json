@@ -22,8 +22,8 @@
     "================~~---ssssssssspp..ssssss----~~~--sooooooooss--~=",
     "===============~~~--ssssssss..pp.....ssss----~~--soooooooooss-~=",
     "====~~~~~~~~~~~~~--ssssssss...pp.......sss----~--soooooooooss-~~",
-    "===~~~------~~~~~--ssssss.....pp.......sssssdddddsooaaaaoooss-~~",
-    "==~~~---ssss---~~-ssssss......pp...pp..sssssdddddsssooooooos--~~",
+    "===~~~------~~~~~--ssssss.....pp.......sssssdddddaaaaaaaaooss-~~",
+    "==~~~---ssss---~~-ssssss......pp...pp..sssssdddddaaaaaaaaoos--~~",
     "=~~~--ssssssss----sssss...pp..pp...ppppppppss-----sssooooos--~~=",
     "~~~--sssssssss----sssss..ppppppppppppppppppsss-----sssooss--~~~=",
     "~~---s......sss---ssppppppppppppppppp..sssssss--~-----ss---~~~==",
@@ -146,10 +146,10 @@
     {"name": "rock_big", "x": 51, "y": 11},
     {"name": "seashell", "x": 21, "y": 12},
     {"name": "bush", "x": 24, "y": 12},
+    {"name": "sign_wood", "x": 33, "y": 12, "lines": ["COCONUT OCEAN", "Four big islands, one reef and very warm water."]},
     {"name": "starfish", "x": 37, "y": 12},
     {"name": "rock_big", "x": 58, "y": 12},
     {"name": "seashell", "x": 20, "y": 13},
-    {"name": "sign_wood", "x": 28, "y": 13, "lines": ["COCONUT OCEAN", "Four big islands, one reef and very warm water."]},
     {"name": "lighthouse", "x": 54, "y": 13},
     {"name": "tree_palm", "x": 40, "y": 14},
     {"name": "coral", "x": 5, "y": 15},
@@ -269,6 +269,6 @@
   "items": [
     {"id": "coconut_ocean_item_1", "x": 50, "y": 39, "item": 9, "amount": 1},
     {"id": "coconut_ocean_item_2", "x": 6, "y": 22, "item": 3, "amount": 1},
-    {"id": "coconut_ocean_item_3", "x": 18, "y": 45, "item": 8, "amount": 2}
+    {"id": "coconut_ocean_item_3", "x": 13, "y": 47, "item": 8, "amount": 2}
   ]
 }
