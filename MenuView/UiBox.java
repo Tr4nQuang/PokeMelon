@@ -9,6 +9,7 @@
  * drawCursor: Draws the red arrow in front of the selected option
  * drawBackground: Draws the striped background of the full screen menus
  * drawHeader & drawFooter: Draw the title bar on the top and the key help on the bottom
+ * drawScrollMarks: Draws small arrows when a list has more rows above or below
  * drawHpBar & drawExpBar: Draw the HP bar (green, yellow, red) and the EXP bar
  * hpColor: Returns the colour of the HP bar
  * drawType: Draws the coloured label of a type
@@ -138,6 +139,13 @@ public class UiBox
         g.setColor(FRAME_DARK);
         g.fillRect(0, h - 14, w, 14);
         PixelFont.draw(g, help, 8, h - 11, FRAME_LIGHT);
+    }
+
+
+    public static void drawScrollMarks (Graphics2D g, int center, int top, int bottom, boolean hasMoreAbove, boolean hasMoreBelow)
+    {
+        if (hasMoreAbove) PixelFont.draw(g, "▲", center - 3, top - 4, TEXT_RED);
+        if (hasMoreBelow) PixelFont.draw(g, "▼", center - 3, bottom, TEXT_RED);
     }
 
 
