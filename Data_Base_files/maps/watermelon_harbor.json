@@ -330,18 +330,18 @@
   ],
   "spawn": {"x": 24, "y": 16, "facing": "down"},
   "people": [
-    {"id": "watermelon_harbor_sailor_1", "name": "Captain Melon", "sprite": "sailor", "x": 26, "y": 24, "facing": "down", "move": "look", "range": 2, "lines": ["That pier leads to Coconut Ocean. No boat needed.", "The islanders built boardwalks between all of the islands!"]},
+    {"id": "watermelon_harbor_captain_1", "name": "Captain Melon", "sprite": "captain", "x": 26, "y": 24, "facing": "down", "move": "look", "range": 2, "lines": ["That pier leads to Coconut Ocean. No boat needed.", "The islanders built boardwalks between all of the islands!"]},
     {"id": "watermelon_harbor_fisherman_1", "name": "Gil", "sprite": "fisherman", "x": 23, "y": 35, "facing": "left", "move": "stand", "range": 2, "lines": ["Shh. The big one is right there.", "It has been right there for nine years."]},
     {"id": "watermelon_harbor_worker_1", "name": "Docker Dan", "sprite": "worker", "x": 40, "y": 14, "facing": "down", "move": "wander", "range": 2, "lines": ["Red boxes are melons. Blue boxes are melons too."]},
     {"id": "watermelon_harbor_girl_1", "name": "Sandy", "sprite": "girl", "x": 5, "y": 22, "facing": "down", "move": "stand", "range": 2, "lines": ["I am building a Gym Tower out of sand!"]},
     {"id": "watermelon_harbor_old_man_1", "name": "Old Cod", "sprite": "old_man", "x": 11, "y": 18, "facing": "left", "move": "look", "range": 2, "lines": ["Reeds are shallow enough to walk through. Pokemon like them."]},
-    {"id": "watermelon_harbor_gentleman_1", "name": "Lighthouse keeper", "sprite": "gentleman", "x": 58, "y": 38, "facing": "left", "move": "stand", "range": 2, "lines": ["My light can be seen from every island in Coconut Ocean."]}
+    {"id": "watermelon_harbor_sailor_1", "name": "Lighthouse keeper", "sprite": "sailor", "x": 58, "y": 38, "facing": "left", "move": "stand", "range": 2, "lines": ["My light can be seen from every island in Coconut Ocean."]}
   ],
   "trainers": [
     {"id": "watermelon_harbor_trainer_sailor_1", "name": "Kerry Banana", "sprite": "sailor", "x": 49, "y": 38, "facing": "left", "move": "stand", "sight": 4, "after": ["Man overboard..."], "lines": ["All aboard! First stop: a battle!"]},
     {"id": "watermelon_harbor_trainer_fisherman_1", "name": "Finn Fennel", "sprite": "fisherman", "x": 8, "y": 20, "facing": "right", "move": "stand", "sight": 4, "after": ["The fish liked you better."], "lines": ["You scared my fish away!"]},
     {"id": "watermelon_harbor_trainer_lass_1", "name": "Wendy Watercress", "sprite": "lass", "x": 6, "y": 9, "facing": "up", "move": "stand", "sight": 4, "after": ["Not so secret any more."], "lines": ["The grass by the river is my secret spot!"]},
-    {"id": "watermelon_harbor_trainer_swimmer_1", "name": "Marina Mint", "sprite": "swimmer", "x": 29, "y": 42, "facing": "right", "move": "stand", "sight": 3, "after": ["I am all wet."], "lines": ["Nobody passes my pier without a splash!"]}
+    {"id": "watermelon_harbor_trainer_swimmer_f_1", "name": "Marina Mint", "sprite": "swimmer_f", "x": 29, "y": 42, "facing": "right", "move": "stand", "sight": 3, "after": ["I am all wet."], "lines": ["Nobody passes my pier without a splash!"]}
   ],
   "items": [
     {"id": "watermelon_harbor_item_1", "x": 3, "y": 25, "item": 7, "amount": 3},

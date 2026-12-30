@@ -257,11 +257,11 @@
     {"id": "coconut_ocean_girl_1", "name": "Coral", "sprite": "girl", "x": 35, "y": 20, "facing": "down", "move": "wander", "range": 2, "lines": ["I collect starfish. They are not Pokemon, I checked."]},
     {"id": "coconut_ocean_fisherman_1", "name": "Reef fisher", "sprite": "fisherman", "x": 31, "y": 35, "facing": "down", "move": "look", "range": 2, "lines": ["The reeds in the reef are full of wild Pokemon.", "The light water has none. Rest your feet there."]},
     {"id": "coconut_ocean_scientist_1", "name": "Dr. Driftwood", "sprite": "scientist", "x": 14, "y": 48, "facing": "left", "move": "stand", "range": 2, "lines": ["This ship carried ten thousand melons. All of them got away."]},
-    {"id": "coconut_ocean_camper_1", "name": "Camper Cole", "sprite": "camper", "x": 29, "y": 51, "facing": "right", "move": "stand", "range": 2, "lines": ["I came for one night. That was in June."]}
+    {"id": "coconut_ocean_picnicker_1", "name": "Camper Cleo", "sprite": "picnicker", "x": 29, "y": 51, "facing": "right", "move": "stand", "range": 2, "lines": ["I came for one night. That was in June."]}
   ],
   "trainers": [
-    {"id": "coconut_ocean_trainer_swimmer_1", "name": "Shinnosuke Coconut", "sprite": "swimmer", "x": 48, "y": 16, "facing": "left", "move": "stand", "sight": 4, "after": ["Take it. It is too salty anyway."], "lines": ["Beat me and the ocean is yours!"]},
-    {"id": "coconut_ocean_trainer_swimmer_2", "name": "Kai Kelp", "sprite": "swimmer", "x": 9, "y": 30, "facing": "up", "move": "stand", "sight": 4, "after": ["Now I am tired."], "lines": ["I swam here from the harbor. I am not even tired!"]},
+    {"id": "coconut_ocean_trainer_ninja_1", "name": "Shinnosuke Coconut", "sprite": "ninja", "x": 48, "y": 16, "facing": "left", "move": "stand", "sight": 4, "after": ["Take it. It is too salty anyway."], "lines": ["Beat me and the ocean is yours!"]},
+    {"id": "coconut_ocean_trainer_swimmer_1", "name": "Kai Kelp", "sprite": "swimmer", "x": 9, "y": 30, "facing": "up", "move": "stand", "sight": 4, "after": ["Now I am tired."], "lines": ["I swam here from the harbor. I am not even tired!"]},
     {"id": "coconut_ocean_trainer_sailor_1", "name": "Nora Nori", "sprite": "sailor", "x": 52, "y": 29, "facing": "up", "move": "stand", "sight": 4, "after": ["The wind was wrong."], "lines": ["The wind says: battle!"]},
     {"id": "coconut_ocean_trainer_lass_1", "name": "Shelly Seaweed", "sprite": "lass", "x": 35, "y": 34, "facing": "left", "move": "stand", "sight": 4, "after": ["We can share the reef."], "lines": ["Careful, the reef belongs to my Pokemon!"]},
     {"id": "coconut_ocean_trainer_fisherman_1", "name": "Barney Barnacle", "sprite": "fisherman", "x": 23, "y": 47, "facing": "left", "move": "stand", "sight": 4, "after": ["Unstuck at last."], "lines": ["I have been stuck to this boardwalk all day!"]}
