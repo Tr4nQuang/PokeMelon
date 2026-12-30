@@ -168,7 +168,7 @@
     {"name": "rock_volcanic_big", "x": 55, "y": 6},
     {"name": "tree_charred", "x": 1, "y": 7},
     {"name": "statue_ancient", "x": 25, "y": 7},
-    {"name": "sign_wood", "x": 27, "y": 7, "lines": ["GUAVA VOLCANO: North: Power Plant. The floor is actually lava."]},
+    {"name": "sign_wood", "x": 27, "y": 7, "lines": ["GUAVA VOLCANO. North: Power Plant. The floor is actually lava."]},
     {"name": "statue_ancient", "x": 32, "y": 7},
     {"name": "rock_volcanic_big", "x": 55, "y": 7},
     {"name": "rock_volcanic_big", "x": 2, "y": 8},
@@ -288,7 +288,7 @@
     {"name": "rock_volcanic", "x": 10, "y": 40},
     {"name": "rock_volcanic", "x": 22, "y": 40},
     {"name": "steam_vent", "x": 24, "y": 40},
-    {"name": "sign_arrow", "x": 27, "y": 40, "lines": ["Up the stairs: the crater. South: hot spring village."]},
+    {"name": "sign_arrow", "x": 27, "y": 40, "lines": ["Up the path: the crater. South: hot spring village."]},
     {"name": "steam_vent", "x": 36, "y": 40},
     {"name": "bones", "x": 37, "y": 40},
     {"name": "tree_charred", "x": 6, "y": 41},
@@ -348,7 +348,7 @@
   "spawn": {"x": 22, "y": 49, "facing": "down"},
   "people": [
     {"id": "guava_volcano_worker_1", "name": "Fire warden", "sprite": "worker", "x": 26, "y": 10, "facing": "right", "move": "look", "range": 2, "lines": ["The village is in the south, around the mountain.", "Only walk on the stone path or the grey ash. Never on orange."]},
-    {"id": "guava_volcano_old_man_1", "name": "Bathing grandpa", "sprite": "old_man", "x": 23, "y": 54, "facing": "right", "move": "stand", "range": 2, "lines": ["Ahhh. Forty degrees and a view of the crater."]},
+    {"id": "guava_volcano_old_man_1", "name": "Bathing grandpa", "sprite": "old_man", "x": 23, "y": 54, "facing": "right", "move": "stand", "range": 2, "lines": ["The water is forty degrees, with a view of the crater. I am going in!"]},
     {"id": "guava_volcano_woman_1", "name": "Bathing guest", "sprite": "woman", "x": 35, "y": 54, "facing": "left", "move": "stand", "range": 2, "lines": ["I came to fight. Then I found the spring."]},
     {"id": "guava_volcano_scientist_1", "name": "Dr. Magma", "sprite": "scientist", "x": 33, "y": 27, "facing": "left", "move": "stand", "range": 2, "lines": ["Listen! The mountain is snoring. That is a good sign."]},
     {"id": "guava_volcano_old_woman_1", "name": "Granny Guava", "sprite": "old_woman", "x": 35, "y": 49, "facing": "left", "move": "look", "range": 2, "lines": ["We bake guava bread on the hot stones. No oven needed."]}
