@@ -184,19 +184,21 @@ public class AttackStep extends BattleStep
     private void drawStream (Graphics2D g, int t, String[] picture, int wave, boolean isTwisted)
     {
 
-        int count = 11;
-        int flight = 22; // updates that one picture needs
+        int count = Math.max(10, Math.min(26, this.power / 4)); // a strong move has more pictures
+        int flight = 22;                                        // updates that one picture needs
+        double wait = 22.0 / count;                             // updates between 2 pictures
+        double width = this.power >= STRONG_POWER ? 1.8 : 1.0;  // a strong move is also wider
 
         for (int i = 0; i < count; i++)
         {
 
-            int age = t - i * 2;
+            int age = (int) (t - i * wait);
             if (age < 0) continue;
 
             if (age < flight)
             {
                 double part = (double) age / flight;
-                double swing = Math.sin(part * 7 + (isTwisted ? i * Math.PI : i * 0.8)) * wave * (0.4 + part);
+                double swing = Math.sin(part * 7 + (isTwisted ? i * Math.PI : i * 0.8)) * wave * width * (0.4 + part);
                 int x = between(this.fromX, this.toX, part);
                 int y = between(this.fromY, this.toY, part) + (int) swing;
                 Particles.draw(g, picture, x, y, this.colors);

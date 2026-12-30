@@ -9,6 +9,7 @@
  * Commands:
  * title | newgame <name> <1, 4 or 7> | load | save | goto <map> [x y] | press <BUTTON> [times] | hold <BUTTON> <updates> | type <text> | wait <updates>
  * shot <name> | map <name> | wild <pokemon id> <level> | trainer | gift | hurt | faint | level <n> | add <pokemon id> <level>
+ * random <updates> <seed> (presses random buttons, and prints how long each screen was open)
  * speed <updates> (prints how long it takes to update and draw the screen)
  * open <party, bag, boxes, bus, save, gift, pause> | encounters <on, off> | heal | state
 
@@ -92,6 +93,13 @@ public class GameTester
 
         String command = words[0];
 
+        // some species are not in the data base
+        if ((command.equals("wild") || command.equals("add")) && this.game.pokedex.getPokemon(Integer.parseInt(words[1])) == null)
+        {
+            System.out.println("There is no Pokemon with the id " + words[1]);
+            return;
+        }
+
         if (command.equals("title")) this.game.screens.replaceAll(new TitleScreen(this.game));
 
         else if (command.equals("newgame"))
@@ -148,6 +156,7 @@ public class GameTester
         }
 
         else if (command.equals("wait")) tick(Integer.parseInt(words[1]));
+        else if (command.equals("random")) playRandom(Integer.parseInt(words[1]), Long.parseLong(words[2]));
         else if (command.equals("speed")) measureSpeed(Integer.parseInt(words[1]));
         else if (command.equals("shot")) shot(words[1]);
         else if (command.equals("map")) ImageIO.write(this.game.world.getPainter().drawWholeMap(), "png", new File(this.folder, words[1] + ".png"));
@@ -234,6 +243,50 @@ public class GameTester
             this.keys.endUpdate();
             drawScreen();
         }
+    }
+
+    // hold a random button for a random time, again and again
+    private void playRandom (int updates, long seed)
+    {
+
+        java.util.Random random = new java.util.Random(seed);
+        Button[] buttons = Button.values();
+        java.util.TreeMap<String, Integer> visits = new java.util.TreeMap<String, Integer>();
+
+        int restarts = 0;
+
+        for (int done = 0; done < updates;)
+        {
+
+            // walk and press A more often than the other buttons, otherwise the game never gets far
+            int luck = random.nextInt(100);
+            Button button = luck < 50 ? buttons[random.nextInt(4)] : luck < 85 ? Button.A : buttons[random.nextInt(buttons.length)];
+            int time = button.ordinal() < 4 ? 1 + random.nextInt(70) : 1 + random.nextInt(4);
+
+            this.keys.press(button);
+            if (random.nextInt(20) == 0) this.keys.type("" + (char) (32 + random.nextInt(95)));
+            tick(time);
+            this.keys.release(button);
+            tick(1);
+            done += time + 1;
+
+            // the random player has chosen to exit => start again
+            if (this.isOver)
+            {
+                this.isOver = false;
+                restarts++;
+                if (!this.game.loadGame()) this.game.startNewGame("Random", 1);
+                enterWorld();
+            }
+
+            String place = this.game.screens.getTop().getClass().getSimpleName();
+            if (place.equals("WorldScreen")) place += " " + this.game.position.mapId;
+            visits.merge(place, time + 1, Integer::sum);
+
+        }
+
+        System.out.println("random " + seed + ": " + visits + " | closed and started again: " + restarts);
+
     }
 
     // print the average and the slowest times (the slowest 1% are left out)

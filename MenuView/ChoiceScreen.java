@@ -1,7 +1,12 @@
 /**
  * Project: PokeMelon
  * Date: December 2026
- * Description: PLACEHOLDER. Question with options
+ * Description: This class asks the player a question and shows the possible answers in a small box above the text box
+
+ * Method Descriptions:
+ * ChoiceScreen: Creates the question. Without a question (null), only the box with the answers is shown
+ * setStart: Changes which answer is selected at the beginning (for example "No" for a dangerous question)
+ * update: Moves the cursor. A selects an answer, B cancels. The number of the answer goes to whenDone (0 is the first one, CANCELLED is -1)
  **/
 
 
@@ -9,23 +14,113 @@ package MenuView;
 
 import java.awt.Graphics2D;
 import java.util.function.IntConsumer;
-import Screen.*;
+
+import Screen.Button;
+import Screen.GameContext;
+import Screen.GameScreen;
+import Screen.Keys;
+import Screen.PixelFont;
+
 
 public class ChoiceScreen extends GameScreen
 {
-    private String question; private String[] options; private IntConsumer whenDone; private int choice = 0;
-    public ChoiceScreen (GameContext game, String question, String[] options, IntConsumer whenDone) { super(game); this.question = question; this.options = options; this.whenDone = whenDone; }
-    @Override public boolean isOverlay () { return true; }
-    @Override public void update (Keys keys)
+
+    // -------------------- FIELDS -------------------- //
+
+
+    public static final int CANCELLED = -1; // player pressed B
+
+    private static final int ROW = 14;      // height of an answer
+
+    private final String[] question;        // lines of the question (null if there is no question)
+    private final String[] options;
+    private final IntConsumer whenDone;
+    private final MenuCursor cursor;
+
+
+    // -------------------- CONSTRUCTORS -------------------- //
+
+
+    public ChoiceScreen (GameContext game, String question, String[] options, IntConsumer whenDone)
     {
-        if (keys.isRepeated(Button.UP)) choice = (choice + options.length - 1) % options.length;
-        if (keys.isRepeated(Button.DOWN)) choice = (choice + 1) % options.length;
-        if (keys.isPressed(Button.A)) { game.screens.close(); whenDone.accept(choice); }
-        else if (keys.isPressed(Button.B)) { game.screens.close(); whenDone.accept(-1); }
+        super(game);
+        this.question = question == null ? null : PixelFont.wrap(PixelFont.clean(question), DialogScreen.BOX_W - 28);
+        this.options = options;
+        this.whenDone = whenDone;
+        this.cursor = new MenuCursor(options.length, 1);
     }
-    @Override public void draw (Graphics2D g)
+
+    public ChoiceScreen setStart (int index)
     {
-        int h = 30 + options.length * 14; UiBox.drawBox(g, 60, 60, 200, h); PixelFont.draw(g, question, 72, 70, UiBox.TEXT);
-        for (int i = 0; i < options.length; i++) PixelFont.draw(g, (i == choice ? "> " : "  ") + options[i], 76, 84 + i * 14, UiBox.TEXT);
+        this.cursor.setIndex(index);
+        return this;
     }
+
+
+    // -------------------- GAME LOOP -------------------- //
+
+
+    @Override
+    public void update (Keys keys)
+    {
+
+        this.cursor.update(keys);
+
+        if (keys.isPressed(Button.A)) finish(this.cursor.getIndex());
+        else if (keys.isPressed(Button.B)) finish(CANCELLED);
+
+    }
+
+    private void finish (int answer)
+    {
+        game.screens.close();
+        this.whenDone.accept(answer);
+    }
+
+    @Override
+    public boolean isOverlay ()
+    {
+        return true;
+    }
+
+
+    // -------------------- DRAWING -------------------- //
+
+
+    @Override
+    public void draw (Graphics2D g)
+    {
+
+        int bottom = 234;
+
+        if (this.question != null)
+        {
+            DialogScreen.drawTextBox(g, null);
+            for (int i = 0; i < Math.min(2, this.question.length); i++)
+            {
+                PixelFont.drawShadow(g, this.question[i], DialogScreen.BOX_X + 14, DialogScreen.BOX_Y + 10 + i * 14, UiBox.TEXT, UiBox.TEXT_SHADOW);
+            }
+            bottom = DialogScreen.BOX_Y - 2;
+        }
+
+        // the box is as wide as the longest answer
+        int width = 0;
+        for (String option : this.options) width = Math.max(width, PixelFont.width(option));
+
+        int w = width + 36;
+        int h = this.options.length * ROW + 14;
+        int x = 314 - w;
+        int y = bottom - h;
+
+        UiBox.drawBox(g, x, y, w, h);
+
+        for (int i = 0; i < this.options.length; i++)
+        {
+            int rowY = y + 9 + i * ROW;
+            if (i == this.cursor.getIndex()) UiBox.drawCursor(g, x + 11, rowY);
+            PixelFont.drawShadow(g, this.options[i], x + 21, rowY, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        }
+
+    }
+
 }

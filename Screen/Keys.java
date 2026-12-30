@@ -65,6 +65,9 @@ public class Keys extends KeyAdapter
     @Override
     public void keyPressed (KeyEvent event)
     {
+        // shortcuts of the computer (for example Cmd + S) do not belong to the game, and macOS does not always report their release
+        if (event.isMetaDown() || event.isControlDown() || event.isAltDown()) return;
+
         for (Button button : getButtons(event.getKeyCode())) press(button);
     }
 

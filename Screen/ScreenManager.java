@@ -10,6 +10,7 @@
  * replaceAll: Removes everything and opens one screen
  * getTop: Returns the top screen
  * fade: Fades to black, runs the action while the screen is black, and fades back in
+ * fadeIn: Starts with a black screen and fades in
  * battleFlash: Like fade, but with the flashes that start a battle
  * update, draw: Called by the window 60 times a second
  **/
@@ -100,6 +101,12 @@ public class ScreenManager
         this.isBattleFade = isBattle;
         this.fadeOut = 0;
         this.fadeIn = 0;
+    }
+
+    // black right now, then fade in (is used when a battle is over)
+    public void fadeIn ()
+    {
+        this.fadeIn = FADE_TIME;
     }
 
     public boolean isFading ()

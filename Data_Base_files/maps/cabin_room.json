@@ -1,0 +1,122 @@
+{
+ "title": "Mountain Cabin",
+ "indoor": true,
+ "legend": {
+  "t": "wall_log_top",
+  "b": "wall_log",
+  "s": "floor_wood_dark_shade",
+  ".": "floor_wood_dark"
+ },
+ "ground": [
+  "ttttttttttt",
+  "bbbbbbbbbbb",
+  "sssssssssss",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "objects": [
+  {
+   "name": "window_red",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "window_red",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "fireplace",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "name": "wood_pile",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "name": "bed_red",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "name": "rug_red",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "name": "sofa_red",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 0,
+   "y": 6,
+   "lines": [
+    "Hot berry tea. It smells wonderful."
+   ]
+  },
+  {
+   "name": "barrel_in",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "name": "crate_in",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "name": "plant_pot",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "name": "door_mat",
+   "x": 5,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "id": "cabin_room_hiker",
+   "name": "Hiker",
+   "sprite": "hiker",
+   "x": 7,
+   "y": 4,
+   "facing": "left",
+   "move": "look",
+   "lines": [
+    "Brrr! Warm yourself at the fire. The ICE Pokémon outside do not feel the cold.",
+    "Rock Pokémon are tough. Bring WATER or GRASS moves!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 7,
+   "map": "back"
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 5,
+  "y": 6,
+  "facing": "up"
+ }
+}
