@@ -1,0 +1,143 @@
+{
+ "title": "Forest Cabin",
+ "indoor": true,
+ "legend": {
+  "t": "wall_log_top",
+  "b": "wall_log",
+  "s": "floor_wood_shade",
+  ".": "floor_wood",
+  "l": "wall_log_left",
+  "r": "wall_log_right",
+  "u": "wall_log_bottom",
+  "m": "wall_log_corner_left",
+  "n": "wall_log_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_green_forest",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "window_green_forest",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "fireplace",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "name": "shelf_herbs",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "berry_basket",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "berry_basket",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "name": "bed_green",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "name": "rug_green",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 2,
+   "y": 5,
+   "lines": [
+    "A berry pie. There is already one slice missing."
+   ]
+  },
+  {
+   "name": "chair",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "name": "chair",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "name": "flower_box",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "name": "wood_pile",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "berry_basket",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "forest_cabin_herbalist",
+   "name": "Herbalist Hyssop",
+   "sprite": "gardener",
+   "x": 8,
+   "y": 4,
+   "facing": "left",
+   "move": "look",
+   "lines": [
+    "GRASS and BUG Pokémon love my garden, FLYING and FAIRY Pokémon love my roof.",
+    "South of here is Shadow Cave, with DARK, GHOST and PSYCHIC Pokémon. Take some Revives with you!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

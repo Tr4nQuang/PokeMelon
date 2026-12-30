@@ -1,0 +1,128 @@
+{
+ "title": "Mountain Cabin",
+ "indoor": true,
+ "legend": {
+  "t": "wall_log_top",
+  "b": "wall_log",
+  "s": "floor_wood_dark_shade",
+  ".": "floor_wood_dark",
+  "l": "wall_log_left",
+  "r": "wall_log_right",
+  "u": "wall_log_bottom",
+  "m": "wall_log_corner_left",
+  "n": "wall_log_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_red_snow",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "window_red_snow",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "fireplace",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "name": "wood_pile",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "name": "bed_red",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "name": "rug_red",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "name": "sofa_red",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 1,
+   "y": 6,
+   "lines": [
+    "Hot berry tea. It smells wonderful."
+   ]
+  },
+  {
+   "name": "barrel_in",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "crate_in",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "name": "plant_pot",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "cabin_room_hiker",
+   "name": "Hiker Hawthorn",
+   "sprite": "hiker",
+   "x": 8,
+   "y": 4,
+   "facing": "left",
+   "move": "look",
+   "lines": [
+    "Brrr! Warm yourself at the fire. The ICE Pokémon outside do not feel the cold.",
+    "The way down leads south to Berry Forest. It is warmer there, and the food is better."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "title": "Beach Hut",
+ "indoor": true,
+ "legend": {
+  "t": "wall_bamboo_top",
+  "b": "wall_bamboo",
+  "s": "floor_sand_shade",
+  ".": "floor_sand",
+  "l": "wall_bamboo_left",
+  "r": "wall_bamboo_right",
+  "u": "wall_bamboo_bottom",
+  "m": "wall_bamboo_corner_left",
+  "n": "wall_bamboo_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_green_sea",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "name": "fishing_net",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "name": "surfboard",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "surfboard",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "name": "hammock",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "name": "fridge",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "name": "shelf_shells",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "name": "palm_pot",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "name": "rug_teal",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "name": "table",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "name": "stool_blue",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "name": "palm_pot",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "crate_in",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "coconut_hut_surfer",
+   "name": "Surfer Sago",
+   "sprite": "swimmer",
+   "x": 7,
+   "y": 4,
+   "facing": "down",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "WATER and DRAGON Pokémon live here. I have seen a MAGIKARP jump higher than my board!"
+   ]
+  },
+  {
+   "id": "coconut_hut_diver",
+   "name": "Diver Lulu",
+   "sprite": "swimmer_f",
+   "x": 3,
+   "y": 5,
+   "facing": "right",
+   "move": "look",
+   "lines": [
+    "ICE moves are strong against DRAGON Pokémon. Hard to keep cold on this island, though."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

@@ -16,7 +16,7 @@ import Inventory.*;
 
 import java.util.Scanner;
 
-import Engine.Battle;
+import Engine.*;
 import Pokemon.*;
 
 
@@ -69,22 +69,20 @@ public class HealingItem extends Item
 
     // using item
     @Override
-    public boolean use (Battle battle, Pokemon playerPokemon, Scanner scan)
+    public boolean use (Battle battle, Pokemon playerPokemon, GameUI ui)
     {
 
         // if pokemon is fainted, cannot use healing item on it
         if (playerPokemon.getHp() == 0)
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
-            waitForEnter(scan);
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
             return false;
         }
 
         // if pokemon's hp is fulled, cannot use healing item on it
         if (playerPokemon.getHp() >= playerPokemon.getMaxHp())
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because its HP is full!");
-            waitForEnter(scan);
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because its HP is full!");
             return false;
         }
 
@@ -94,8 +92,8 @@ public class HealingItem extends Item
         int hpAfterHeal = playerPokemon.getHp();
 
         // display message
-        System.out.println ("\nUsed " + super.getName() + " on " + playerPokemon.getName() + " and healed " + (hpAfterHeal - hpBeforeHeal) + " HP!");
-        waitForEnter(scan);
+        ui.hpChanged(playerPokemon, true, hpBeforeHeal, hpAfterHeal, false);
+        ui.itemUsed(this, playerPokemon, "Used " + super.getName() + " on " + playerPokemon.getName() + " and healed " + (hpAfterHeal - hpBeforeHeal) + " HP!");
         return true;
 
     }

@@ -1,0 +1,136 @@
+{
+ "title": "Island Lighthouse",
+ "indoor": true,
+ "legend": {
+  "t": "wall_white_top",
+  "b": "wall_white",
+  "s": "floor_red_tile_shade",
+  ".": "floor_red_tile",
+  "l": "wall_white_left",
+  "r": "wall_white_right",
+  "u": "wall_white_bottom",
+  "m": "wall_white_corner_left",
+  "n": "wall_white_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "ship_wheel",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "name": "window_red_sea",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "lighthouse_lamp",
+   "x": 5,
+   "y": 4,
+   "lines": [
+    "The big lamp shows ships the way around the reef."
+   ]
+  },
+  {
+   "name": "shelf_shells",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "telescope",
+   "x": 10,
+   "y": 3,
+   "lines": [
+    "You can see all the islands, and far in the north Watermelon Harbor."
+   ]
+  },
+  {
+   "name": "table",
+   "x": 9,
+   "y": 6,
+   "lines": [
+    "A sea chart. Somebody wrote \"sharks?\" on it, and somebody else \"no\"."
+   ]
+  },
+  {
+   "name": "stool_red",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "name": "bed_yellow",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "palm_pot",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "name": "barrel_in",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "name": "rug_orange",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "name": "crate_in",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "id": "coconut_lighthouse_keeper",
+   "name": "Keeper Calamansi",
+   "sprite": "captain",
+   "x": 8,
+   "y": 4,
+   "facing": "left",
+   "move": "stand",
+   "lines": [
+    "This is the last light in the south. Behind it there is only water, and DRAGON Pokémon.",
+    "Follow the boardwalk north, and you are back in Watermelon Harbor."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 10,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 10,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 9,
+  "facing": "up"
+ }
+}

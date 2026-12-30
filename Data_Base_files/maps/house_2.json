@@ -1,0 +1,141 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_blue_top",
+  "b": "wall_blue",
+  "s": "floor_wood_pale_shade",
+  ".": "floor_wood_pale",
+  "l": "wall_blue_left",
+  "r": "wall_blue_right",
+  "u": "wall_blue_bottom",
+  "m": "wall_blue_corner_left",
+  "n": "wall_blue_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_blue_meadow",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "clock",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "window_blue_meadow",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "bed_blue",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "tv",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "name": "desk",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "name": "plant_pot",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "name": "rug_blue",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "name": "stool_blue",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "name": "sofa_blue",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "name": "plant_pot",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "house_2_kid",
+   "name": "Pip",
+   "sprite": "boy",
+   "x": 6,
+   "y": 4,
+   "facing": "up",
+   "move": "look",
+   "lines": [
+    "Shh! My favourite show is on. The trainer is using a FIRE move on a GRASS Pokémon!"
+   ]
+  },
+  {
+   "id": "house_2_dad",
+   "name": "Dad Dill",
+   "sprite": "man",
+   "x": 3,
+   "y": 5,
+   "facing": "right",
+   "move": "stand",
+   "lines": [
+    "Water beats Fire, Fire beats Grass, Grass beats Water. Everything else you learn by losing."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

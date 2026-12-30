@@ -17,7 +17,7 @@ import java.util.*;
 import Inventory.Item;
 import Inventory.Itemdex;
 import Pokemon.*;
-import Engine.Battle;
+import Engine.*;
 
 
 public class ExpItem extends Item
@@ -67,33 +67,30 @@ public class ExpItem extends Item
     // -------------------- OPERATIONS -------------------- //
 
     // using item
-    public boolean use (Battle battle, Pokemon playerPokemon, Scanner scan)
+    public boolean use (Battle battle, Pokemon playerPokemon, GameUI ui)
     {
 
         // if pokemon is fainted, cannot use exp item
         if (playerPokemon.getHp() == 0)
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
-            waitForEnter(scan);
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
             return false;
         }
 
         // if pokemon is in battle, cannot use exp item
         if (battle.checkBattleStatus())
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is in battle!");
-            waitForEnter(scan);
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is in battle!");
             return false;
         }
 
         // add exp to pokemon
         int expBefore = playerPokemon.getExp();
-        playerPokemon.addExp(this.expAmount, scan);
+        playerPokemon.addExp(this.expAmount, ui);
         int expAfter = playerPokemon.getExp();
 
         // display message
-        System.out.println ("\nUsed " + super.getName() + " on " + playerPokemon.getName() + " and gained " + (expAfter - expBefore) + " EXP!");
-        waitForEnter(scan);
+        ui.itemUsed(this, playerPokemon, "Used " + super.getName() + " on " + playerPokemon.getName() + " and gained " + (expAfter - expBefore) + " EXP!");
         return true;
 
     }

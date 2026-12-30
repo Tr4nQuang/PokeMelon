@@ -1,0 +1,2050 @@
+{
+ "plant_pot": {
+  "x": 400,
+  "y": 278,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "flower_vase": {
+  "x": 112,
+  "y": 408,
+  "w": 16,
+  "h": 22,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "bookshelf": {
+  "x": 64,
+  "y": 244,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Books about Pokémon, fruit, and Pokémon that eat fruit."
+  ]
+ },
+ "bookshelf_small": {
+  "x": 96,
+  "y": 244,
+  "w": 16,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A thick book: \"How to raise a strong team\"."
+  ]
+ },
+ "table": {
+  "x": 0,
+  "y": 376,
+  "w": 32,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "desk": {
+  "x": 192,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "There are notes all over the desk."
+  ]
+ },
+ "chair": {
+  "x": 192,
+  "y": 408,
+  "w": 16,
+  "h": 20,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "stool_red": {
+  "x": 216,
+  "y": 440,
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "stool_blue": {
+  "x": 232,
+  "y": 440,
+  "w": 16,
+  "h": 16,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "sofa_red": {
+  "x": 224,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "sofa_blue": {
+  "x": 256,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "sofa_green": {
+  "x": 288,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "sofa_yellow": {
+  "x": 320,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "sofa_purple": {
+  "x": 352,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "window_red_meadow": {
+  "x": 208,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_city": {
+  "x": 232,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_sea": {
+  "x": 256,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_snow": {
+  "x": 280,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_volcano": {
+  "x": 304,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_closed": {
+  "x": 328,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_meadow": {
+  "x": 352,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_city": {
+  "x": 376,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_sea": {
+  "x": 400,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_plant": {
+  "x": 424,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_meadow": {
+  "x": 448,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_city": {
+  "x": 0,
+  "y": 440,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_sea": {
+  "x": 24,
+  "y": 440,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_forest": {
+  "x": 48,
+  "y": 440,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_red": {
+  "x": 112,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_blue": {
+  "x": 160,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_green": {
+  "x": 208,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_yellow": {
+  "x": 256,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_purple": {
+  "x": 304,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_orange": {
+  "x": 352,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_teal": {
+  "x": 400,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_ball": {
+  "x": 96,
+  "y": 144,
+  "w": 64,
+  "h": 48,
+  "frames": 1,
+  "ms": 400,
+  "cols": 4,
+  "rows": 3,
+  "solid": [
+   "....",
+   "....",
+   "...."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_melon": {
+  "x": 416,
+  "y": 278,
+  "w": 48,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A rug that looks like a slice of watermelon."
+  ]
+ },
+ "door_mat": {
+  "x": 288,
+  "y": 440,
+  "w": 32,
+  "h": 14,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "tv": {
+  "x": 448,
+  "y": 244,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A show about a trainer who climbs a very tall tower."
+  ]
+ },
+ "bed_red": {
+  "x": 184,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_blue": {
+  "x": 208,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_green": {
+  "x": 232,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_yellow": {
+  "x": 256,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_purple": {
+  "x": 280,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_teal": {
+  "x": 304,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "kitchen": {
+  "x": 0,
+  "y": 310,
+  "w": 48,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "###"
+  ],
+  "door": null,
+  "lines": [
+   "It smells like melon soup."
+  ]
+ },
+ "fridge": {
+  "x": 364,
+  "y": 202,
+  "w": 16,
+  "h": 34,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The fridge is full of fruit."
+  ]
+ },
+ "painting_hill": {
+  "x": 248,
+  "y": 440,
+  "w": 20,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A painting of Persimmon Peak."
+  ]
+ },
+ "painting_melon": {
+  "x": 268,
+  "y": 440,
+  "w": 20,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A portrait of a very handsome melon."
+  ]
+ },
+ "clock": {
+  "x": 320,
+  "y": 440,
+  "w": 14,
+  "h": 22,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "poster": {
+  "x": 172,
+  "y": 440,
+  "w": 14,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "\"Heal often, travel far!\""
+  ]
+ },
+ "stairs_up": {
+  "x": 380,
+  "y": 202,
+  "w": 32,
+  "h": 34,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Upstairs is private."
+  ]
+ },
+ "centre_counter": {
+  "x": 0,
+  "y": 340,
+  "w": 96,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 6,
+  "rows": 1,
+  "solid": [
+   "######"
+  ],
+  "door": null,
+  "counter": true
+ },
+ "counter_side": {
+  "x": 336,
+  "y": 0,
+  "w": 16,
+  "h": 60,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 3,
+  "solid": [
+   "#",
+   "#",
+   "#"
+  ],
+  "door": null
+ },
+ "gym_counter_side": {
+  "x": 352,
+  "y": 0,
+  "w": 16,
+  "h": 60,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 3,
+  "solid": [
+   "#",
+   "#",
+   "#"
+  ],
+  "door": null
+ },
+ "shop_counter_side": {
+  "x": 368,
+  "y": 0,
+  "w": 16,
+  "h": 60,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 3,
+  "solid": [
+   "#",
+   "#",
+   "#"
+  ],
+  "door": null
+ },
+ "lobby_counter_side": {
+  "x": 384,
+  "y": 0,
+  "w": 16,
+  "h": 60,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 3,
+  "solid": [
+   "#",
+   "#",
+   "#"
+  ],
+  "door": null
+ },
+ "healing_machine": {
+  "x": 300,
+  "y": 202,
+  "w": 32,
+  "h": 36,
+  "frames": 2,
+  "ms": 500,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The machine hums softly. It heals 6 Pokémon at once."
+  ]
+ },
+ "pc": {
+  "x": 412,
+  "y": 202,
+  "w": 16,
+  "h": 34,
+  "frames": 2,
+  "ms": 700,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "action": "boxes"
+ },
+ "computer": {
+  "x": 444,
+  "y": 202,
+  "w": 16,
+  "h": 34,
+  "frames": 2,
+  "ms": 700,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The computer is busy with long numbers."
+  ]
+ },
+ "vending_machine": {
+  "x": 0,
+  "y": 244,
+  "w": 16,
+  "h": 34,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "Melon soda, berry soda, coconut water... all sold out!"
+  ]
+ },
+ "wall_map": {
+  "x": 384,
+  "y": 376,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "..."
+  ],
+  "door": null,
+  "flat": true,
+  "action": "map"
+ },
+ "blackboard": {
+  "x": 432,
+  "y": 376,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "..."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "\"Lesson 1: Water puts out Fire, Fire burns Grass, and Grass drinks Water.\""
+  ]
+ },
+ "wall_screen": {
+  "x": 0,
+  "y": 408,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "lab_machine": {
+  "x": 176,
+  "y": 202,
+  "w": 32,
+  "h": 38,
+  "frames": 2,
+  "ms": 600,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Something is bubbling inside. Better not touch it."
+  ]
+ },
+ "starter_table": {
+  "x": 32,
+  "y": 376,
+  "w": 48,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "###"
+  ],
+  "door": null,
+  "counter": true,
+  "lines": [
+   "Professor Melon keeps Poké Balls for new trainers here."
+  ]
+ },
+ "lab_table": {
+  "x": 80,
+  "y": 376,
+  "w": 48,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "###"
+  ],
+  "door": null,
+  "lines": [
+   "Colourful liquids. One of them is just juice."
+  ]
+ },
+ "gym_statue": {
+  "x": 160,
+  "y": 144,
+  "w": 24,
+  "h": 46,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "GYM TOWER of Fruit City. \"Only the strong reach the top.\""
+  ]
+ },
+ "gym_arena": {
+  "x": 176,
+  "y": 0,
+  "w": 160,
+  "h": 96,
+  "frames": 1,
+  "ms": 400,
+  "cols": 10,
+  "rows": 6,
+  "solid": [
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   "..........",
+   ".........."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "gym_orb_rock": {
+  "x": 48,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the ROCK floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "gym_orb_water": {
+  "x": 64,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the WATER floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "gym_orb_electric": {
+  "x": 80,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the ELECTRIC floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "gym_orb_grass": {
+  "x": 96,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the GRASS floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "gym_orb_poison": {
+  "x": 112,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the POISON floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "gym_orb_psychic": {
+  "x": 128,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the PSYCHIC floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "gym_orb_fire": {
+  "x": 144,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the FIRE floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "gym_orb_ground": {
+  "x": 160,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The orb of the GROUND floor. It is waiting for its Gym Leader."
+  ]
+ },
+ "elevator": {
+  "x": 392,
+  "y": 310,
+  "w": 32,
+  "h": 29,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The elevator goes up to the 8 floors of the Gym Leaders. It is not running yet."
+  ]
+ },
+ "gym_banner_red": {
+  "x": 96,
+  "y": 340,
+  "w": 16,
+  "h": 36,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "gym_banner_blue": {
+  "x": 112,
+  "y": 340,
+  "w": 16,
+  "h": 36,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "gym_counter": {
+  "x": 128,
+  "y": 340,
+  "w": 64,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 4,
+  "rows": 1,
+  "solid": [
+   "####"
+  ],
+  "door": null,
+  "counter": true
+ },
+ "fruit_stand_melon": {
+  "x": 192,
+  "y": 340,
+  "w": 32,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Watermelons, heavy and sweet."
+  ]
+ },
+ "fruit_stand_berry": {
+  "x": 224,
+  "y": 340,
+  "w": 32,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Fresh berries from Berry Forest."
+  ]
+ },
+ "fruit_stand_persimmon": {
+  "x": 256,
+  "y": 340,
+  "w": 32,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Persimmons from the peak."
+  ]
+ },
+ "fruit_stand_grape": {
+  "x": 288,
+  "y": 340,
+  "w": 32,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Grapes. A sign says: \"Do not taste!\""
+  ]
+ },
+ "fruit_shelf": {
+  "x": 16,
+  "y": 244,
+  "w": 32,
+  "h": 34,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Jars of jam and baskets of fruit."
+  ]
+ },
+ "shop_counter": {
+  "x": 320,
+  "y": 340,
+  "w": 64,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 4,
+  "rows": 1,
+  "solid": [
+   "####"
+  ],
+  "door": null,
+  "counter": true
+ },
+ "fireplace": {
+  "x": 328,
+  "y": 144,
+  "w": 48,
+  "h": 42,
+  "frames": 2,
+  "ms": 220,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "###"
+  ],
+  "door": null,
+  "lines": [
+   "The fire is warm."
+  ]
+ },
+ "wood_pile": {
+  "x": 48,
+  "y": 408,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "crate_in": {
+  "x": 128,
+  "y": 408,
+  "w": 16,
+  "h": 22,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "barrel_in": {
+  "x": 144,
+  "y": 408,
+  "w": 16,
+  "h": 22,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "lighthouse_lamp": {
+  "x": 0,
+  "y": 144,
+  "w": 48,
+  "h": 58,
+  "frames": 2,
+  "ms": 900,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "###",
+   "###"
+  ],
+  "door": null,
+  "lines": [
+   "The big lamp guides ships home to Watermelon Harbor."
+  ]
+ },
+ "telescope": {
+  "x": 176,
+  "y": 310,
+  "w": 24,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "You can see Coconut Ocean all the way to the horizon!"
+  ]
+ },
+ "generator_in": {
+  "x": 0,
+  "y": 202,
+  "w": 48,
+  "h": 42,
+  "frames": 2,
+  "ms": 160,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "###"
+  ],
+  "door": null,
+  "lines": [
+   "Bzzzt! The generator powers the whole region."
+  ]
+ },
+ "control_desk": {
+  "x": 200,
+  "y": 310,
+  "w": 32,
+  "h": 30,
+  "frames": 2,
+  "ms": 450,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Many buttons. None of them says \"do not press\"..."
+  ]
+ },
+ "wall_pipes": {
+  "x": 334,
+  "y": 440,
+  "w": 48,
+  "h": 22,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "mailboxes": {
+  "x": 384,
+  "y": 340,
+  "w": 32,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Mailboxes. One of them is full of pizza menus."
+  ]
+ },
+ "lobby_counter": {
+  "x": 416,
+  "y": 340,
+  "w": 64,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 4,
+  "rows": 1,
+  "solid": [
+   "####"
+  ],
+  "door": null,
+  "counter": true
+ },
+ "floor_lamp": {
+  "x": 48,
+  "y": 244,
+  "w": 16,
+  "h": 34,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "aquarium": {
+  "x": 0,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 2,
+  "ms": 600,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Two small fish swim in circles."
+  ]
+ },
+ "surfboard": {
+  "x": 240,
+  "y": 202,
+  "w": 16,
+  "h": 38,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A surfboard with sand on it."
+  ]
+ },
+ "ship_wheel": {
+  "x": 72,
+  "y": 440,
+  "w": 20,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "The wheel of an old ship."
+  ]
+ },
+ "fishing_net": {
+  "x": 186,
+  "y": 440,
+  "w": 30,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A fishing net. It has more holes than a net should have."
+  ]
+ },
+ "piano": {
+  "x": 64,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "You press a key. PLING! Everybody looks at you."
+  ]
+ },
+ "palm_pot": {
+  "x": 256,
+  "y": 202,
+  "w": 20,
+  "h": 38,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "punching_bag": {
+  "x": 96,
+  "y": 202,
+  "w": 16,
+  "h": 40,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A punching bag. It has lost every single fight."
+  ]
+ },
+ "workbench": {
+  "x": 128,
+  "y": 376,
+  "w": 32,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Hammers, saws, nails and one very old sandwich."
+  ]
+ },
+ "half_boat": {
+  "x": 96,
+  "y": 278,
+  "w": 64,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 4,
+  "rows": 1,
+  "solid": [
+   "####"
+  ],
+  "door": null,
+  "lines": [
+   "A boat without a name. Three planks are still missing."
+  ]
+ },
+ "stone_oven": {
+  "x": 112,
+  "y": 202,
+  "w": 32,
+  "h": 40,
+  "frames": 2,
+  "ms": 260,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The volcano heats this oven. The bill is always zero."
+  ]
+ },
+ "shelf_pots": {
+  "x": 160,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Hand-made pots. The volcano baked them."
+  ]
+ },
+ "shelf_bulbs": {
+  "x": 192,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 2,
+  "ms": 700,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A light bulb collection. All of them work, nobody knows why."
+  ]
+ },
+ "shelf_shells": {
+  "x": 256,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Shells from every island."
+  ]
+ },
+ "shelf_cups": {
+  "x": 288,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Trophies! Most of them say \"Second place\"."
+  ]
+ },
+ "shelf_herbs": {
+  "x": 320,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Dried herbs and berry syrup."
+  ]
+ },
+ "flower_box": {
+  "x": 160,
+  "y": 376,
+  "w": 32,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The flowers smell like honey."
+  ]
+ },
+ "berry_basket": {
+  "x": 156,
+  "y": 440,
+  "w": 16,
+  "h": 19,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A basket of fresh berries."
+  ]
+ },
+ "hammock": {
+  "x": 352,
+  "y": 278,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "###"
+  ],
+  "door": null,
+  "lines": [
+   "The hammock swings slowly."
+  ]
+ },
+ "igloo_shell": {
+  "x": 0,
+  "y": 0,
+  "w": 176,
+  "h": 144,
+  "frames": 1,
+  "ms": 400,
+  "cols": 11,
+  "rows": 9,
+  "solid": [
+   "###########",
+   "###########",
+   "###.....###",
+   "#.........#",
+   "#.........#",
+   "#.........#",
+   "#.........#",
+   "###.....###",
+   "#####..####"
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_fur": {
+  "x": 264,
+  "y": 310,
+  "w": 48,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A thick fur. Your feet are happy."
+  ]
+ },
+ "rug_fur_white": {
+  "x": 312,
+  "y": 310,
+  "w": 48,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A soft white fur. It is a little hard to see on snow."
+  ]
+ },
+ "bed_fur": {
+  "x": 276,
+  "y": 202,
+  "w": 24,
+  "h": 38,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A bed of snow blocks and warm furs."
+  ]
+ },
+ "ice_table": {
+  "x": 80,
+  "y": 408,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Hot soup on a table of ice. Eat fast, or the table gets wet."
+  ]
+ },
+ "ice_hole": {
+  "x": 92,
+  "y": 440,
+  "w": 32,
+  "h": 20,
+  "frames": 2,
+  "ms": 700,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A hole in the ice. The red float moves a little..."
+  ]
+ },
+ "fire_bowl": {
+  "x": 360,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 2,
+  "ms": 240,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A small fire. The snow blocks do not mind."
+  ]
+ },
+ "sled": {
+  "x": 160,
+  "y": 408,
+  "w": 32,
+  "h": 22,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A fast red sled."
+  ]
+ }
+}
