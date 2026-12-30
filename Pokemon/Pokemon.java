@@ -46,6 +46,7 @@
  * hasFreeMoveSlot: Returns true if at least one of the four active move slots is empty
  * updateMoveList: Makes the move list match the Pokémon's current form (used after evolving and after loading a save)
  * replaceMove: Asks the player which active move to replace with a new move
+ * replaceMoveAt: Replaces the active move at an index with a new move
  * learnNewMoves: Teaches the moves that were unlocked by levelling up or evolving
  * addMoveList: Adds a new move to the learnable move list
  * removeMoveList: Removes a move from the learnable move list
@@ -384,8 +385,13 @@ public class Pokemon {
 
     public void addExp (int inputExp, Scanner scan)
     {
+        addExp(inputExp, new TextUI(scan));
+    }
+
+    public void addExp (int inputExp, GameUI ui)
+    {
         this.exp += inputExp;
-        levelUp (new Pokedex(), scan); // after adding exp, check for level up and evolve up
+        levelUp (new Pokedex(), ui); // after adding exp, check for level up and evolve up
     }
 
     public void addHp (int inputHp)
@@ -691,7 +697,7 @@ public class Pokemon {
     }
 
     // earns exp after defeat a pokemon
-    public void takeExp (Battle inputBattle, Pokemon inputEnemy, Scanner scan)
+    public void takeExp (Battle inputBattle, Pokemon inputEnemy, GameUI ui)
     {
 
         // if level is not max yet => Can earn EXP
@@ -699,15 +705,13 @@ public class Pokemon {
         {
             int earnedExp = (int) inputEnemy.getBaseExp () * inputEnemy.getLevel () / 7;
 
-            this.displayMachine.displayFightingMenu(inputBattle);
-            System.out.printf ("\n%s gained %d EXP\n", this.name.toUpperCase(), earnedExp);
-            this.waitForEnter(scan);
+            ui.expGained(inputBattle, this, earnedExp);
 
             // earn exp
             this.exp += earnedExp;
 
             // check for level up
-            this.levelUp(new Pokedex(), scan);
+            this.levelUp(new Pokedex(), ui);
         }
 
     }
@@ -738,8 +742,7 @@ public class Pokemon {
                 int index = Integer.parseInt(choice) - 1;
                 String oldMoveName = this.moveActivated[index].getName();
 
-                removeMoveActivated(index);
-                addMoveActivated(newMove);
+                replaceMoveAt(index, newMove);
 
                 System.out.printf ("\n%s put away %s and learned %s!\n", this.name.toUpperCase(), oldMoveName.toUpperCase(), newMove.getName().toUpperCase());
                 this.waitForEnter(scan);
@@ -750,8 +753,15 @@ public class Pokemon {
 
     }
 
+    // put a new move into the place of an activated move (index: 0 -> 3)
+    public void replaceMoveAt (int index, Move newMove)
+    {
+        removeMoveActivated(index);
+        addMoveActivated(newMove);
+    }
+
     // learn the moves that are unlocked after level up (oldLevel is the level before, isEvolved is true if pokemon has just evolved)
-    public void learnNewMoves (int oldLevel, boolean isEvolved, Scanner scan)
+    public void learnNewMoves (int oldLevel, boolean isEvolved, GameUI ui)
     {
 
         // 1. fill the empty places first, starting from the latest unlocked move (go backward, because addMoveActivated removes the move from the moveList)
@@ -762,8 +772,7 @@ public class Pokemon {
             if (move.getUnlockedLevel() > this.level) continue; // is not unlocked yet => skip
 
             addMoveActivated(move);
-            System.out.printf ("\n%s learned %s!\n", this.name.toUpperCase(), move.getName().toUpperCase());
-            this.waitForEnter(scan);
+            ui.moveLearned(this, move);
 
         }
 
@@ -780,12 +789,12 @@ public class Pokemon {
         }
 
         // 3. ask player about each of them (newMoves is a separate list, because replaceMove changes the moveList)
-        for (Move m : newMoves) replaceMove(m, scan);
+        for (Move m : newMoves) ui.chooseMoveToReplace(this, m);
 
     }
 
     // evolve pokemon if possible
-    public void evolveUp (Pokedex pokedex, Scanner scan)
+    public void evolveUp (Pokedex pokedex, GameUI ui)
     {
 
         // if pokemon has next evolution (evolution level is -1 when there is none) & it satisfies the required level => Pokemon will evolute
@@ -795,12 +804,11 @@ public class Pokemon {
             Pokemon tmpPokemon = pokedex.getPokemon(this.evolutionName); // get the evolution form by its name
             if (tmpPokemon == null) return;                              // evolution form is not in the data base => cannot evolve
 
-            String oldName = this.name; // for displaying message
+            // for displaying message
+            String oldName = this.name;
+            int oldId = this.id;
 
-            // display messages
-            System.out.printf ("What? %s is evolving!\n", this.name.toUpperCase());
-            System.out.println ("...");
-            this.waitForEnter(scan);
+            ui.evolutionStarted(this);
 
             // -------------------- Operate the Evolution -------------------- //
 
@@ -829,9 +837,7 @@ public class Pokemon {
 
             // -------------------- ---------------------- -------------------- //
 
-            // displat congratulation message
-            System.out.printf ("Congratulations! Your %s evolved into %s!\n", oldName.toUpperCase(), this.name.toUpperCase());
-            this.waitForEnter(scan);
+            ui.evolved(this, oldId, oldName); // display congratulation message
 
         }
 
@@ -851,7 +857,7 @@ public class Pokemon {
     }
 
     // level up pokemon if possible (include checkLevelUp () && evolveUp (Pokedex pokedex))
-    public void levelUp (Pokedex pokedex, Scanner scan)
+    public void levelUp (Pokedex pokedex, GameUI ui)
     {
 
         // if pokemon can level up
@@ -861,6 +867,7 @@ public class Pokemon {
             // remember the level and the id before level up => to know which moves are new
             int oldLevel = this.level;
             int oldId = this.id;
+            int[] statsBefore = {this.maxHp, this.atk, this.dfs, this.spd};
 
             // level up until cannot anymore
             while (checkLevelUp ())
@@ -870,13 +877,11 @@ public class Pokemon {
             }
 
             // then, check for evolution and display message
-            evolveUp(pokedex, scan); // after level up, check for the evolution
-            System.out.printf ("\n%s grew to level %d!\n\n", this.name.toUpperCase(), this.level); // display level up message
-            displayStats(); // display new stats
-            this.waitForEnter(scan);
+            evolveUp(pokedex, ui); // after level up, check for the evolution
+            ui.levelGained(this, oldLevel, statsBefore); // display level up message and the new stats
 
             // finally, learn the new moves
-            learnNewMoves(oldLevel, this.id != oldId, scan);
+            learnNewMoves(oldLevel, this.id != oldId, ui);
         }
         
     }
