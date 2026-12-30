@@ -16,7 +16,7 @@
  * getDoor: Returns the door on a cell (null if there is none)
  * getExit: Returns the exit on a cell when leaving the map in a direction (null if there is none)
  * findExitTo: Returns the exit of this map that leads to another map
- * getObjectAt: Returns the object that covers a cell with its solid part (null if there is none)
+ * getObjectAt: Returns the object that covers a cell with its solid part, or an object with a text that can be walked over (null if there is none)
  **/
 
 
@@ -321,8 +321,15 @@ public class AreaMap
         if (!isInside(x, y)) return null;
         if (this.objectOnCell[y][x] >= 0) return this.objects[this.objectOnCell[y][x]];
 
-        // objects that do not block the way (for example, a rug) can still have a text
-        for (PlacedObject object : this.objects) if (object.x == x && object.y == y) return object;
+        // objects that do not block the way (for example, a rug or a wide picture on the wall) can still have a text, on every cell
+        for (PlacedObject object : this.objects)
+        {
+            ObjectArt art = ObjectArt.get(object.name);
+            boolean isCovering = x >= object.x && x < object.x + art.getCols() && y <= object.y && y > object.y - art.getRows();
+            boolean hasText = object.lines != null || object.action != null || art.getLines() != null || art.getAction() != null;
+            if (isCovering && hasText) return object;
+        }
+
         return null;
     }
 
