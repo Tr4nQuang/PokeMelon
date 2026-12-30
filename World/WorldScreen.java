@@ -79,7 +79,7 @@ public class WorldScreen extends GameScreen
         }
 
         savePosition();
-        if (isNewMap && !inputMap.indoor) this.painter.showTitle(inputMap.title);
+        if (isNewMap) this.painter.showTitle(inputMap.indoor ? null : inputMap.title); // rooms have no sign
 
     }
 
