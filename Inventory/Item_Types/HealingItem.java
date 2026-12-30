@@ -75,14 +75,14 @@ public class HealingItem extends Item
         // if pokemon is fainted, cannot use healing item on it
         if (playerPokemon.getHp() == 0)
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
             return false;
         }
 
         // if pokemon's hp is fulled, cannot use healing item on it
         if (playerPokemon.getHp() >= playerPokemon.getMaxHp())
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because its HP is full!");
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because its HP is full!");
             return false;
         }
 
