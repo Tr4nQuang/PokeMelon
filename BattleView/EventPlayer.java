@@ -141,7 +141,7 @@ public class EventPlayer
             case ITEM_USED:
                 // the text was written after the pokemon evolved => use the old name
                 String text = event.text;
-                if (event.pokemon != null) text = text.replace(PokemonNames.ofPokemon(event.pokemon.getName()), name);
+                if (event.pokemon != null) text = text.replace(event.pokemon.getName().toUpperCase(), name);
                 add(new MessageStep(text));
                 break;
 

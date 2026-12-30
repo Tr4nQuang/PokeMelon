@@ -42,6 +42,13 @@ import Screen.Keys;
 public class BattleScreen extends GameScreen
 {
 
+    // -------------------- CONSTANTS -------------------- //
+
+
+    private static final String GYM_TOWER = "Gym Tower";     // name of the background
+    private static final String GYM_TOWER_MAP = "gym_tower"; // the id of every map of the tower begins with this
+
+
     // -------------------- FIELDS -------------------- //
 
 
@@ -67,7 +74,7 @@ public class BattleScreen extends GameScreen
     }
 
     // trainerPicture: name of the trainer's character (e.g. "bug_catcher"), null: chosen by the name of the trainer
-    // backgroundName: name of a place (e.g. "Gym Tower"), null: the area of the player
+    // backgroundName: name of a place (e.g. "Gym Tower"), null: the Gym Tower or the area where the player stands
     public BattleScreen (GameContext game, Battle battle, String trainerPicture, String backgroundName, Consumer<BattleResult> whenDone)
     {
 
@@ -77,7 +84,9 @@ public class BattleScreen extends GameScreen
 
         Trainer trainer = battle.getIsWildPokemon() ? null : battle.getEnemy();
         Area area = game.player.getCurrentArea();
-        String place = backgroundName != null ? backgroundName : (area == null ? null : area.getName());
+        String place = backgroundName;
+        if (place == null && isInGymTower(game)) place = GYM_TOWER;
+        if (place == null && area != null) place = area.getName();
 
         this.scene = new BattleScene(place, area == null ? -1 : area.getType(), trainer);
         this.eventPlayer = new EventPlayer(game, this.scene);
@@ -88,6 +97,12 @@ public class BattleScreen extends GameScreen
         preloadPictures();
         addIntro(trainer, trainerPicture);
 
+    }
+
+    // the Gym Tower is a building of Fruit City, so its area alone would show the city
+    private static boolean isInGymTower (GameContext game)
+    {
+        return game.position.mapId != null && game.position.mapId.startsWith(GYM_TOWER_MAP);
     }
 
     // start downloading the pictures of all pokemon that can appear
@@ -261,7 +276,7 @@ public class BattleScreen extends GameScreen
             else if (next.getHp() <= 0) this.eventPlayer.add(new MessageStep(PokemonNames.ofPokemon(next.getName()) + " has fainted and cannot fight!"));
             else this.eventPlayer.play(this.battle.playSwitch(next));
 
-        }));
+        }).setActive(this.battle.getPlayerPokemon()));
 
     }
 

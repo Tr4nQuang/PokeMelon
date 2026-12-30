@@ -176,7 +176,10 @@ public class AttackStep extends BattleStep
         else if (this.type.equals("rock")) drawRocks(g, t);
         else if (this.type.equals("ground")) drawDust(g, t);
         else if (this.type.equals("normal") || this.type.equals("fighting") || this.type.equals("none")) drawHits(g, t);
-        else drawSlashes(g, t); // flying, bug, dark and steel
+        else if (this.type.equals("flying")) drawWind(g, t);
+        else if (this.type.equals("bug")) drawCrosses(g, t);
+        else if (this.type.equals("steel")) drawShine(g, t);
+        else drawClaws(g, t); // dark
 
     }
 
@@ -216,36 +219,139 @@ public class AttackStep extends BattleStep
 
     }
 
-    // 3 bright lines cut through the target
-    private void drawSlashes (Graphics2D g, int t)
+    // one curved cut from the top to the bottom. direction: 1 falls to the left, -1 falls to the right
+    private void drawCut (Graphics2D g, int middleX, int middleY, int direction, int age, int width)
     {
 
-        int direction = this.isPlayer ? 1 : -1;
+        if (age < 0 || age > 14) return;
+
+        double end = Math.min(1.0, age / 7.0);
+        double begin = Math.max(0.0, (age - 6) / 8.0);
+
+        for (double part = begin; part < end; part += 0.02)
+        {
+
+            // thick in the middle
+            int thickness = (int) (1 + width * Math.sin(part * Math.PI));
+            int x = middleX + direction * (int) (Math.sin(part * Math.PI) * 10 - part * 40 + 15);
+            int y = middleY - 30 + (int) (part * 56);
+
+            g.setColor(this.colors[1]);
+            g.fillRect(x - thickness / 2 - 1, y, thickness + 2, 2);
+            g.setColor(this.colors[2]);
+            g.fillRect(x - thickness / 2, y, Math.max(1, thickness - 1), 1);
+
+        }
+
+    }
+
+    // dark: the field gets dark and 3 claws scratch at the same time, once from each side
+    private void drawClaws (Graphics2D g, int t)
+    {
+
+        g.setColor(new Color(16, 8, 32, 90));
+        g.fillRect(0, 0, BattleScene.WIDTH, BattleScene.HEIGHT);
+
+        for (int i = 0; i < 3; i++)
+        {
+            drawCut(g, this.toX + (i - 1) * 16, this.toY, 1, t - 2 - i, 5);
+            drawCut(g, this.toX + (i - 1) * 16, this.toY, -1, t - 22 - i, 5);
+        }
+
+    }
+
+    // bug: quick cuts that cross each other, with small sparks
+    private void drawCrosses (Graphics2D g, int t)
+    {
+
+        int[] offsetsX = {-12, 12, 0};
 
         for (int i = 0; i < 3; i++)
         {
 
-            int age = t - i * 9;
+            int age = t - i * 12;
+            int x = this.toX + offsetsX[i];
+            drawCut(g, x, this.toY, 1, age, 3);
+            drawCut(g, x, this.toY, -1, age - 3, 3);
+
+            for (int spark = 0; spark < 4 && age >= 7 && age < 16; spark++)
+            {
+                double angle = Math.PI / 4 + spark * Math.PI / 2;
+                Particles.draw(g, Particles.SPARKLE, (int) (x + Math.cos(angle) * age * 1.6), (int) (this.toY + Math.sin(angle) * age * 1.6), this.colors);
+            }
+
+        }
+
+    }
+
+    // steel: one heavy cut, then the metal shines
+    private void drawShine (Graphics2D g, int t)
+    {
+
+        drawCut(g, this.toX, this.toY, this.isPlayer ? 1 : -1, t - 2, 9);
+
+        int[] offsetsX = {-20, 18, -2, 24};
+        int[] offsetsY = {-16, -22, 6, 14};
+
+        for (int i = 0; i < offsetsX.length; i++)
+        {
+
+            int age = t - 12 - i * 5;
             if (age < 0 || age > 14) continue;
 
-            double end = Math.min(1.0, age / 7.0);
-            double begin = Math.max(0.0, (age - 6) / 8.0);
-            int middleX = this.toX + (i - 1) * 13;
+            // a star with 4 long rays, it grows and disappears again
+            int x = this.toX + offsetsX[i];
+            int y = this.toY + offsetsY[i];
+            int ray = (int) (Math.sin(age / 14.0 * Math.PI) * 13);
 
-            for (double part = begin; part < end; part += 0.02)
+            g.setColor(this.colors[0]);
+            g.fillRect(x - ray - 1, y - 1, ray * 2 + 3, 3);
+            g.fillRect(x - 1, y - ray - 1, 3, ray * 2 + 3);
+            g.setColor(this.colors[2]);
+            g.fillRect(x - ray, y, ray * 2 + 1, 1);
+            g.fillRect(x, y - ray, 1, ray * 2 + 1);
+            g.fillRect(x - ray / 4, y - ray / 4, ray / 4 * 2 + 1, ray / 4 * 2 + 1);
+
+        }
+
+    }
+
+    // flying: gusts of wind blow over the target and carry feathers
+    private void drawWind (Graphics2D g, int t)
+    {
+
+        int direction = this.isPlayer ? 1 : -1;
+
+        for (int i = 0; i < 6; i++)
+        {
+
+            int age = t - i * 4;
+            if (age < 0 || age > 22) continue;
+
+            int startX = this.toX + direction * (age * 6 - 86);
+            int y = this.toY - 26 + (i * 23 % 56);
+
+            for (int k = 0; k < 44; k++)
             {
-
-                // a curve from the top to the bottom, thick in the middle
-                int thickness = (int) (1 + 5 * Math.sin(part * Math.PI));
-                int x = middleX + direction * (int) (Math.sin(part * Math.PI) * 14 - part * 26 + 13);
-                int y = this.toY - 32 + (int) (part * 60);
-
-                g.setColor(this.colors[1]);
-                g.fillRect(x - thickness / 2 - 1, y, thickness + 2, 2);
+                int x = startX + direction * k;
+                int height = y + (int) (Math.sin((k + i * 9) * 0.13) * 5);
+                g.setColor(this.colors[k < 10 ? 0 : 1]);
+                g.fillRect(x, height, 1, 3);
                 g.setColor(this.colors[2]);
-                g.fillRect(x - thickness / 2, y, Math.max(1, thickness - 1), 1);
-
+                g.fillRect(x, height + 1, 1, 1);
             }
+
+        }
+
+        for (int i = 0; i < 7; i++)
+        {
+
+            int age = t - i * 4;
+            if (age < 0 || age > 24) continue;
+
+            int x = this.toX + direction * (age * 4 - 50);
+            int y = this.toY - 24 + (i * 19 % 50) + (int) (Math.sin(age * 0.35 + i) * 7);
+            Particles.draw(g, Particles.FEATHER, x, y, this.colors);
 
         }
 
@@ -298,7 +404,7 @@ public class AttackStep extends BattleStep
             int y = age < 12 ? between(-14, ground - (i % 3) * 5, age * age / 144.0) : ground - (i % 3) * 5 - (int) (Math.sin((age - 12) / 10.0 * Math.PI) * 9);
             if (age > 12) x += (i % 2 == 0 ? 1 : -1) * (age - 12);
 
-            Particles.draw(g, Particles.ROCK, x, y, this.colors);
+            Particles.draw(g, i % 3 == 2 ? Particles.ROCK : Particles.BOULDER, x, y, this.colors);
 
         }
 
