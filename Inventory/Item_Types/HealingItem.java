@@ -90,7 +90,7 @@ public class HealingItem extends Item
 
         // heal for pokemon
         int hpBeforeHeal = playerPokemon.getHp();
-        playerPokemon.addHp (Math.min(playerPokemon.getHp() + this.healAmount, playerPokemon.getMaxHp()));
+        playerPokemon.addHp (this.healAmount); // addHp adds this to the current HP, and stops at max HP
         int hpAfterHeal = playerPokemon.getHp();
 
         // display message

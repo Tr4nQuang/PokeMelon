@@ -842,7 +842,8 @@ public class Pokemon {
     {
 
         // if level < 100 => Not reach to the max level yet => Can level up
-        if (this.level < 100) return this.exp > this.growthRate.nextLevelCalculator(this.level + 1);
+        // nextLevelCalculator already adds 1 to the level it receives, so give it the current level
+        if (this.level < 100) return this.exp >= this.growthRate.nextLevelCalculator(this.level);
 
         // if level >= 100 => Cannot level up anymore
         return false;
