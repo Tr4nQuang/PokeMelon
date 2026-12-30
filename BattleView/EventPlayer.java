@@ -116,6 +116,7 @@ public class EventPlayer
     {
 
         GameEvent event = events.get(index);
+        String name = nameOf(events, index);
 
         switch (event.type)
         {
@@ -129,15 +130,20 @@ public class EventPlayer
 
             case FAINTED:
                 add(new FaintStep(event.isPlayer));
-                add(new MessageStep(nameOf(event) + " fainted!"));
+                add(new MessageStep(fullName(event, name) + " fainted!"));
                 if (event.isPlayer) this.isPlayerOnField = false;
                 break;
 
             // changing pokemon
-            case SENT_OUT: addSentOut(event); break;
+            case SENT_OUT: addSentOut(event, name); break;
 
             // items
-            case ITEM_USED: add(new MessageStep(event.text)); break;
+            case ITEM_USED:
+                // the text was written after the pokemon evolved => use the old name
+                String text = event.text;
+                if (event.pokemon != null) text = text.replace(PokemonNames.ofPokemon(event.pokemon.getName()), name);
+                add(new MessageStep(text));
+                break;
 
             case BALL_THROWN:
                 add(new MessageStep("You threw the " + PixelFont.clean(this.game.player.getInventory().getItem(event.itemId).getName()).trim() + "!", MessageStep.SHORT_WAIT, false));
@@ -145,25 +151,27 @@ public class EventPlayer
                 break;
 
             case CAUGHT:
-                String caughtName = PokemonNames.ofPokemon(event.pokemon.getName());
-                add(new MessageStep("Gotcha! " + caughtName + " was caught!", 0, true));
-                add(new MessageStep(event.amount > 0 ? caughtName + " joined your party!" : "Your party is full, so " + caughtName + " was sent to the boxes.", 0, true));
+                add(new MessageStep("Gotcha! " + name + " was caught!", 0, true));
+                add(new MessageStep(event.amount > 0 ? name + " joined your party!" : "Your party is full, so " + name + " was sent to the boxes.", 0, true));
                 break;
 
             case BROKE_FREE: add(new MessageStep(event.text)); break;
 
             // growing
             case EXP_GAINED: addExp(event); break;
-            case LEVEL_UP: addLevelUp(event); break;
+            case LEVEL_UP:
+                // an Exp Candy has no EXP_GAINED event => fill the bar here
+                if (!hasEvent(events, EventType.EXP_GAINED)) add(new ExpStep(event.oldLevel, 0, 1));
+                addLevelUp(event);
+                break;
             case EVOLVED: add(new EvolutionStep(event.oldId, event.newId, event.oldName, event.pokemon.getName())); break;
 
             case MOVE_LEARNED:
-                add(new MessageStep(PokemonNames.ofPokemon(event.pokemon.getName()) + " learned " + PokemonNames.ofMove(event.move) + "!", 0, true));
+                add(new MessageStep(name + " learned " + PokemonNames.ofMove(event.move) + "!", 0, true));
                 break;
 
             case CHOOSE_MOVE_TO_REPLACE:
-                String learner = PokemonNames.ofPokemon(event.pokemon.getName());
-                add(new MessageStep(learner + " wants to learn " + PokemonNames.ofMove(event.move) + ", but it already has 4 moves. Which move should be replaced?", 0, true));
+                add(new MessageStep(name + " wants to learn " + PokemonNames.ofMove(event.move) + ", but it already has 4 moves. Which move should be replaced?", 0, true));
                 add(new ReplaceMoveStep(this.game, event.pokemon, event.move));
                 break;
 
@@ -185,10 +193,27 @@ public class EventPlayer
     // -------------------- HELPERS -------------------- //
 
 
-    // "PIKIPEK", "The wild PIKIPEK" or "The foe's PIKIPEK"
-    private String nameOf (GameEvent event)
+    // the name of the pokemon at the moment of the event
+    // the rules are already finished, so a pokemon that evolves later in the list has its new name by now
+    private static String nameOf (List<GameEvent> events, int index)
     {
-        String name = PokemonNames.ofPokemon(event.pokemon.getName());
+
+        Pokemon pokemon = events.get(index).pokemon;
+        if (pokemon == null) return "";
+
+        for (int i = index; i < events.size(); i++)
+        {
+            GameEvent next = events.get(i);
+            if (next.type == EventType.EVOLVED && next.pokemon == pokemon) return PokemonNames.ofPokemon(next.oldName);
+        }
+
+        return PokemonNames.ofPokemon(pokemon.getName());
+
+    }
+
+    // "PIKIPEK", "The wild PIKIPEK" or "The foe's PIKIPEK"
+    private String fullName (GameEvent event, String name)
+    {
         if (event.isPlayer) return name;
         return (this.scene.isTrainerBattle() ? "The foe's " : "The wild ") + name;
     }
@@ -217,7 +242,7 @@ public class EventPlayer
             if (next.isCritical) isCritical = true;
         }
 
-        add(new MessageStep(nameOf(event) + " used " + PokemonNames.ofMove(event.move) + "!", MessageStep.SHORT_WAIT, false));
+        add(new MessageStep(fullName(event, nameOf(events, index)) + " used " + PokemonNames.ofMove(event.move) + "!", MessageStep.SHORT_WAIT, false));
         add(new AttackStep(event.isPlayer, event.move.getType(), event.move.getPower(), isHit, isCritical));
 
     }
@@ -242,10 +267,8 @@ public class EventPlayer
         else if (event.effectiveness > 1.0) add(new MessageStep("It's super effective!"));
     }
 
-    private void addSentOut (GameEvent event)
+    private void addSentOut (GameEvent event, String name)
     {
-
-        String name = PokemonNames.ofPokemon(event.pokemon.getName());
 
         if (event.isPlayer)
         {

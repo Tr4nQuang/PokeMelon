@@ -14,6 +14,7 @@
  * getBack: Returns the picture of a Pokémon seen from behind (96 x 96)
  * getIcon: Returns a small picture of a Pokémon for lists (32 x 32)
  * isReady: Returns true if the real pictures of a Pokémon are already downloaded
+ * getStand: Returns where the lowest part of the Pokémon begins and ends (for its shadow)
  * preload: Downloads the pictures of a Pokémon before they are needed
  * downloadEverything: Slowly downloads all pictures in the background, so the game can be played without internet later
  * getFeet: Returns the lowest row of a picture that is not empty, so that a Pokémon can be placed on the ground
@@ -41,6 +42,7 @@ public class PokemonSprites
 
 
     public static final int SIZE = 96;      // width and height of every picture
+    private static final int STAND_ROWS = 14; // rows above the feet that count for the shadow
     public static final int ICON_SIZE = 32; // width and height of every icon
 
     private static final String FRONT = "front/";
@@ -59,6 +61,7 @@ public class PokemonSprites
     private static WeakHashMap<BufferedImage, BufferedImage> icons = new WeakHashMap<BufferedImage, BufferedImage>(); // small version of each picture
     private static WeakHashMap<BufferedImage, Integer> feet = new WeakHashMap<BufferedImage, Integer>();           // lowest row of each picture
     private static WeakHashMap<BufferedImage, Integer> heads = new WeakHashMap<BufferedImage, Integer>();          // highest row of each picture
+    private static WeakHashMap<BufferedImage, int[]> stands = new WeakHashMap<BufferedImage, int[]>();          // where the lowest part of each picture begins and ends
 
 
     // -------------------- GETTERS -------------------- //
@@ -110,6 +113,12 @@ public class PokemonSprites
     public static synchronized int getHead (BufferedImage picture)
     {
         return heads.computeIfAbsent(picture, key -> findRow(key, 0, 1));
+    }
+
+    // the first and last column of the lowest part of the pokemon, which is the part that throws the shadow
+    public static synchronized int[] getStand (BufferedImage picture)
+    {
+        return stands.computeIfAbsent(picture, PokemonSprites::findStand);
     }
 
 
@@ -242,6 +251,27 @@ public class PokemonSprites
         }
 
         return start;
+
+    }
+
+    private static int[] findStand (BufferedImage picture)
+    {
+
+        int lowest = findRow(picture, SIZE - 1, -1);
+        int left = SIZE;
+        int right = 0;
+
+        for (int y = Math.max(0, lowest - STAND_ROWS); y <= lowest; y++)
+        {
+            for (int x = 0; x < picture.getWidth(); x++)
+            {
+                if ((picture.getRGB(x, y) >>> 24) == 0) continue;
+                left = Math.min(left, x);
+                right = Math.max(right, x);
+            }
+        }
+
+        return new int[] {left, right};
 
     }
 

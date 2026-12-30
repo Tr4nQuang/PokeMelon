@@ -35,13 +35,14 @@ public class BattlerView
     public static final int ENEMY_X = 236;
     public static final int ENEMY_GROUND = 105;
     public static final int PLAYER_X = 74;
-    public static final int PLAYER_GROUND = BattleScene.HEIGHT;
+    public static final int PLAYER_GROUND = 165;
 
     private static final int ENEMY_BOX_X = 8, ENEMY_BOX_Y = 10, ENEMY_BOX_HEIGHT = 33;
     private static final int PLAYER_BOX_X = 180, PLAYER_BOX_Y = 120, PLAYER_BOX_HEIGHT = 51;
     private static final int BOX_WIDTH = 134;
     private static final int BAR_WIDTH = 100;
 
+    private static final int SHADOW_EDGE = 4; // the shadow is a little wider than the pokemon
     private static final Color SHADOW = new Color(0, 0, 0, 60);
     private static final Color HP_LABEL = new Color(0xe8923a);
     private static final Color EXP_LABEL = new Color(0x3f7fc8);
@@ -187,14 +188,15 @@ public class BattlerView
 
         int x = groundX() + this.offsetX - width / 2;
         int y = groundY() + this.offsetY - feet + this.sink;
-        if (this.isBreathing) y += 1; // the lowest row goes behind the message box
+        if (this.isBreathing) y += 1;
 
-        // shadow of the enemy (the player's pokemon stands behind the message box, so its shadow cannot be seen)
-        if (!this.isPlayer && this.sink == 0)
+        // shadow below the feet
+        if (this.sink == 0)
         {
-            int shadowWidth = (int) (60 * this.size);
+            int[] stand = PokemonSprites.getStand(getPicture());
+            int shadowWidth = (int) ((stand[1] - stand[0] + 1 + SHADOW_EDGE * 2) * this.size);
             g.setColor(SHADOW);
-            g.fillOval(groundX() + this.offsetX - shadowWidth / 2, groundY() - 5, shadowWidth, 9);
+            g.fillOval(x + (int) ((stand[0] - SHADOW_EDGE) * this.size), groundY() - 5, shadowWidth, 9);
         }
 
         // a fainting pokemon disappears below the line of the ground
