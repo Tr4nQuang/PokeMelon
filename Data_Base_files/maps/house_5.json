@@ -5,78 +5,84 @@
   "t": "wall_cream_top",
   "b": "wall_cream",
   "s": "floor_wood_pale_shade",
-  ".": "floor_wood_pale"
+  ".": "floor_wood_pale",
+  "l": "wall_cream_left",
+  "r": "wall_cream_right",
+  "u": "wall_cream_bottom",
+  "m": "wall_cream_corner_left",
+  "n": "wall_cream_corner_right"
  },
  "ground": [
-  "ttttttttttt",
-  "bbbbbbbbbbb",
-  "sssssssssss",
-  "...........",
-  "...........",
-  "...........",
-  "...........",
-  "..........."
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
  ],
  "objects": [
   {
    "name": "window_blue",
-   "x": 4,
+   "x": 5,
    "y": 1
   },
   {
    "name": "wall_map",
-   "x": 7,
+   "x": 8,
    "y": 1
   },
   {
    "name": "bookshelf",
-   "x": 0,
+   "x": 1,
    "y": 2
   },
   {
    "name": "bookshelf",
-   "x": 2,
+   "x": 3,
    "y": 2
   },
   {
    "name": "desk",
-   "x": 8,
+   "x": 9,
    "y": 2
   },
   {
    "name": "stool_red",
-   "x": 8,
+   "x": 9,
    "y": 3
   },
   {
    "name": "rug_blue",
-   "x": 4,
+   "x": 5,
    "y": 5
   },
   {
    "name": "table",
-   "x": 1,
+   "x": 2,
    "y": 5
   },
   {
    "name": "sofa_blue",
-   "x": 0,
+   "x": 1,
    "y": 7
   },
   {
    "name": "floor_lamp",
-   "x": 10,
+   "x": 11,
    "y": 2
   },
   {
    "name": "plant_pot",
-   "x": 10,
+   "x": 11,
    "y": 7
   },
   {
    "name": "door_mat",
-   "x": 5,
-   "y": 7
+   "x": 6,
+   "y": 8
   }
  ],
  "people": [
@@ -84,7 +90,7 @@
    "id": "house_5_teacher",
    "name": "Teacher",
    "sprite": "old_man",
-   "x": 7,
+   "x": 8,
    "y": 4,
    "facing": "left",
    "move": "look",
@@ -96,19 +102,19 @@
  ],
  "doors": [
   {
-   "x": 5,
-   "y": 7,
+   "x": 6,
+   "y": 8,
    "map": "back"
   },
   {
-   "x": 6,
-   "y": 7,
+   "x": 7,
+   "y": 8,
    "map": "back"
   }
  ],
  "spawn": {
-  "x": 5,
-  "y": 6,
+  "x": 6,
+  "y": 7,
   "facing": "up"
  }
 }

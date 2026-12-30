@@ -5,30 +5,36 @@
   "t": "wall_metal_top",
   "b": "wall_metal",
   "s": "floor_metal_in_shade",
-  ".": "floor_metal_in"
+  ".": "floor_metal_in",
+  "l": "wall_metal_left",
+  "r": "wall_metal_right",
+  "u": "wall_metal_bottom",
+  "m": "wall_metal_corner_left",
+  "n": "wall_metal_corner_right"
  },
  "ground": [
-  "tttttttttttttttt",
-  "bbbbbbbbbbbbbbbb",
-  "ssssssssssssssss",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................"
+  "lttttttttttttttttr",
+  "lbbbbbbbbbbbbbbbbr",
+  "lssssssssssssssssr",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "muuuuuuu..uuuuuuun"
  ],
  "objects": [
   {
    "name": "wall_pipes",
-   "x": 0,
+   "x": 1,
    "y": 1
   },
   {
    "name": "wall_screen",
-   "x": 4,
+   "x": 5,
    "y": 1,
    "lines": [
     "Power: 100%. Everything is fine."
@@ -36,12 +42,12 @@
   },
   {
    "name": "wall_pipes",
-   "x": 8,
+   "x": 9,
    "y": 1
   },
   {
    "name": "wall_screen",
-   "x": 12,
+   "x": 13,
    "y": 1,
    "lines": [
     "The bars go up when a Pokémon sneezes on the roof."
@@ -49,32 +55,32 @@
   },
   {
    "name": "generator_in",
-   "x": 1,
+   "x": 2,
    "y": 4
   },
   {
    "name": "generator_in",
-   "x": 5,
+   "x": 6,
    "y": 4
   },
   {
    "name": "generator_in",
-   "x": 9,
+   "x": 10,
    "y": 4
   },
   {
    "name": "control_desk",
-   "x": 13,
+   "x": 14,
    "y": 3
   },
   {
    "name": "control_desk",
-   "x": 13,
+   "x": 14,
    "y": 6
   },
   {
    "name": "pc",
-   "x": 15,
+   "x": 16,
    "y": 3,
    "action": null,
    "lines": [
@@ -83,12 +89,17 @@
   },
   {
    "name": "crate_in",
-   "x": 0,
+   "x": 1,
    "y": 10
   },
   {
    "name": "crate_in",
-   "x": 1,
+   "x": 2,
+   "y": 10
+  },
+  {
+   "name": "barrel_in",
+   "x": 16,
    "y": 10
   },
   {
@@ -97,29 +108,24 @@
    "y": 10
   },
   {
-   "name": "barrel_in",
-   "x": 14,
-   "y": 10
-  },
-  {
    "name": "crate_in",
-   "x": 0,
+   "x": 1,
    "y": 9
   },
   {
    "name": "table",
-   "x": 2,
+   "x": 3,
    "y": 8
   },
   {
    "name": "stool_blue",
-   "x": 4,
+   "x": 5,
    "y": 8
   },
   {
    "name": "door_mat",
-   "x": 7,
-   "y": 10
+   "x": 8,
+   "y": 11
   }
  ],
  "people": [
@@ -127,7 +133,7 @@
    "id": "power_plant_room_engineer",
    "name": "Engineer",
    "sprite": "worker",
-   "x": 12,
+   "x": 13,
    "y": 5,
    "facing": "right",
    "move": "look",
@@ -139,7 +145,7 @@
    "id": "power_plant_room_worker",
    "name": "Worker",
    "sprite": "worker",
-   "x": 6,
+   "x": 7,
    "y": 7,
    "facing": "down",
    "move": "wander",
@@ -151,19 +157,19 @@
  ],
  "doors": [
   {
-   "x": 7,
-   "y": 10,
+   "x": 8,
+   "y": 11,
    "map": "back"
   },
   {
-   "x": 8,
-   "y": 10,
+   "x": 9,
+   "y": 11,
    "map": "back"
   }
  ],
  "spawn": {
-  "x": 7,
-  "y": 9,
+  "x": 8,
+  "y": 10,
   "facing": "up"
  }
 }
