@@ -5,7 +5,6 @@ import java.io.*;
 import java.util.*;
 
 import Map.*;
-import Move.Move;
 import Move.Movedex;
 import Pokemon.*;
 import Engine.*;
@@ -100,7 +99,7 @@ class PokeMelon
 
 			}
 
-			if (gameChoice == 3) enterBuilding (player, displayMachine, scan);
+			if (gameChoice == 3) BuildingManager.enterBuilding(player, displayMachine, scan);
 
 			if (gameChoice == 4) takeBus(player, displayMachine, map, scan);
 
@@ -264,194 +263,6 @@ class PokeMelon
 		// create and start the battle
 		Battle battle = new Battle(player, npcTrainer, false);
 		fighting(battle, inputDisplayMachine, scan);
-
-	}
-
-
-	// -------------------- Option 3: Enter Building -------------------- //
-
-
-	public static void enterBuilding(Player player, DisplayMachine inputDisplayMachine, Scanner scan)
-	{
-		int choice = -1;
-		
-		// take the name of the city the player is currently standing in
-		String currentArea = player.getCurrentArea().getName();
-
-		while (true)
-		{
-			
-			inputDisplayMachine.displayBuildingMenu (currentArea);
-			choice = parseInt(scan.nextLine());
-
-			// choice 1: pokemon centre
-			if (choice == 1) pokemonCentre(player, inputDisplayMachine, scan);
-
-			// choice 2: gym tower (only available in Fruit City)
-			else if (choice == 2 && currentArea.equalsIgnoreCase("🏙️ Fruit City")) 
-			{
-				// Trigger your Gym Tower logic here!
-				// enterElevator(player, gymTower, scan);
-				System.out.println("\n  You step into the massive Gym Tower...");
-				waitForEnter(scan);
-			}
-
-			else if (choice == 0) break;
-
-		}
-	}
-
-	// Building 1: Pokemon Centre (Available anywhere)
-	public static void pokemonCentre (Player player, DisplayMachine inputDisplayMachine, Scanner scan)
-	{
-
-		int choice = -1;
-
-		while (true)
-		{
-
-			inputDisplayMachine.displayPokemonCentreMenu();
-			choice = parseInt(scan.nextLine());
-
-			if (choice == 1) // heal pokemons
-			{
-
-				// Heal all Pokemon in party (HP & move's PP)
-				System.out.println("Healing your Pokemon...");
-
-				for (int i = 0; i < player.getParty().getSize(); i++)
-				{
-
-					Pokemon p = player.getParty().getPokemon(i);
-
-					if (p != null)
-					{
-
-						// reset hp of pokemon
-						p.setHp(p.getMaxHp());
-						
-						// reset all the PP of activated moves
-						for (Move m : p.getMoveActivated())
-						{
-							// only reset PP once m is defined
-							if (m != null) m.setCurrentPP(m.getMaxPP());
-						}
-
-						// reset all the PP of possible moves
-						for (Move m : p.getMoveList()) m.setCurrentPP(m.getMaxPP());
-
-					}
-
-				}
-
-				System.out.println("All your Pokemon have been fully healed!");
-				waitForEnter(scan);
-
-			}
-
-			// Open Boxes
-			else if (choice == 2) displayBoxesMenu(player, inputDisplayMachine, scan);
-
-			else if (choice == 0) break;
-
-		}
-
-	}
-
-	// Building 2: Gym Tower (Only available in Fruit City)
-
-	// method for displaying and managing boxes
-	private static void displayBoxesMenu (Player player, DisplayMachine inputDisplayMachine, Scanner scan)
-	{
-
-		int choice = -1;
-
-		while (true)
-		{
-
-			inputDisplayMachine.displayBoxesMenu(player);
-			Boxes boxes = player.getBoxes();
-			ArrayList<Pokemon> boxesList = boxes.getBoxes();
-			choice = parseInt(scan.nextLine());
-
-			if (choice == 1) // Move Pokemon from Boxes to Party
-			{
-
-				// Move from boxes to party
-				if (boxesList.size() == 0)
-				{
-					System.out.println("  No Pokemon in boxes!");
-					waitForEnter(scan);
-				}
-
-				else if (player.getParty().isFull())
-				{
-					System.out.println("  Your party is full!");
-					waitForEnter(scan);
-				}
-
-				else
-				{
-
-					System.out.print("  Select Pokemon ID (1-" + boxesList.size() + "): ");
-					int pokemonId = parseInt(scan.nextLine());
-
-					if (pokemonId > 0 && pokemonId <= boxesList.size())
-					{
-
-						Pokemon p = boxesList.get(pokemonId - 1);
-						player.getParty().addPokemon(p);
-						boxes.removePokemon(p);
-						System.out.println("  " + p.getName() + " has been moved to your party!");
-						waitForEnter(scan);
-
-					}
-
-				}
-
-			}
-
-			else if (choice == 2) // Move from party to boxes
-			{
-
-				// if party is empty => display message
-				if (player.getParty().getSize() == 0)
-				{
-					System.out.println("  Your party is empty!");
-					waitForEnter(scan);
-				}
-
-				// else => do the task
-				else
-				{
-
-					System.out.print("  Select Pokemon (1-" + player.getParty().getSize() + "): ");
-					int pokemonId = parseInt(scan.nextLine());
-
-					if (pokemonId > 0 && pokemonId <= player.getParty().getSize())
-					{
-
-						Pokemon p = player.getParty().getPokemon(pokemonId - 1);
-
-						if (p != null)
-						{
-
-							boxes.addPokemon(p);
-							player.getParty().removePokemon(pokemonId - 1);
-							System.out.println("  " + p.getName() + " has been stored in your boxes!");
-							waitForEnter(scan);
-
-						}
-
-					}
-
-				}
-
-			}
-
-			else if (choice == 0) break;
-
-		}
 
 	}
 
