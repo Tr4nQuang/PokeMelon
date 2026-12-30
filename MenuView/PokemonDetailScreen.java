@@ -241,7 +241,7 @@ public class PokemonDetailScreen extends GameScreen
             Move move = this.pokemon.getMoveList().get(i);
             UiBox.drawCard(g, X + 6, y, W - 12, 29, i == this.list.getIndex());
             drawMoveRow(g, move, X + 10, y + 3, move.getUnlockedLevel() <= this.pokemon.getLevel(), true);
-            PixelFont.drawRight(g, "Lv. " + move.getUnlockedLevel(), X + W - 10, y + 18, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
+            PixelFont.drawRight(g, PokemonText.unlockLevel(move), X + W - 10, y + 18, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
         }
 
         UiBox.drawScrollMarks(g, X + W / 2, Y + 3, Y + 187, first > 0, first + LIST_ROWS < size);
