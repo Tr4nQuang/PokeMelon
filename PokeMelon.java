@@ -26,6 +26,7 @@ import java.io.*;
 import java.util.*;
 
 import Map.*;
+import Menu.*;
 import Move.Move;
 import Move.Movedex;
 import Pokemon.*;
@@ -36,14 +37,6 @@ import Player.*;
 
 class PokeMelon
 {
-
-	// -------------------- MENU OPTIONS -------------------- //
-
-
-	private static final int PARTY_CHANGE_MOVES = 3; // option in the Manage Party menu
-	private static final int CHANGE_MOVES_BACK = 0;  // go back from the Change Moves screen
-
-
 	public static void main(String[] args) {
 
 		// -------------------- FIELDS -------------------- //
@@ -104,7 +97,7 @@ class PokeMelon
 			displayMachine.displayMainMenu(player);
 			gameChoice = parseInt(scan.nextLine());
 
-			if (gameChoice == 1)
+			if (gameChoice == MenuOption.MAIN_CATCH_WILD_POKEMON)
 			{
 
 				// check the eligibility for entering battle
@@ -126,7 +119,7 @@ class PokeMelon
 
 			}
 
-			if (gameChoice == 2)
+			if (gameChoice == MenuOption.MAIN_FIGHT_NPCS)
 			{
 
 				// check the eligibility for entering battle
@@ -141,19 +134,19 @@ class PokeMelon
 
 			}
 
-			if (gameChoice == 3) BuildingManager.enterBuilding(player, displayMachine, scan);
+			if (gameChoice == MenuOption.MAIN_ENTER_BUILDING) BuildingManager.enterBuilding(player, displayMachine, scan);
 
-			if (gameChoice == 4) takeBus(player, displayMachine, map, scan);
+			if (gameChoice == MenuOption.MAIN_TAKE_BUS) takeBus(player, displayMachine, map, scan);
 
-			if (gameChoice == 5) manageParty(player, displayMachine, scan);
+			if (gameChoice == MenuOption.MAIN_MANAGE_PARTY) manageParty(player, displayMachine, scan);
 
-			if (gameChoice == 6) displayInventory(player, displayMachine, scan);
+			if (gameChoice == MenuOption.MAIN_INVENTORY) displayInventory(player, displayMachine, scan);
 
-			if (gameChoice == 7) saveGame(fileManager, player, scan);
+			if (gameChoice == MenuOption.MAIN_SAVE_GAME) saveGame(fileManager, player, scan);
 
-			if (gameChoice == 8) giftCode(player, displayMachine, scan);
+			if (gameChoice == MenuOption.MAIN_GIFT_CODE) giftCode(player, displayMachine, scan);
 
-			if (gameChoice == 0 && confirmExit(fileManager, player, scan)) break;
+			if (gameChoice == MenuOption.MAIN_EXIT_GAME && confirmExit(fileManager, player, scan)) break;
 
 		}
 
@@ -235,10 +228,10 @@ class PokeMelon
 
 				choice = parseInt(scan.nextLine());
 
-				if (choice == 1) combatMessage = inputBattle.fightOption(scan);
-				if (choice == 2) inputBattle.bagOption(scan);
-				if (choice == 3) inputBattle.pokemonOption(scan);
-				if (choice == 4) combatMessage = inputBattle.runOption();
+				if (choice == MenuOption.BATTLE_FIGHT) combatMessage = inputBattle.fightOption(scan);
+				if (choice == MenuOption.BATTLE_BAG) inputBattle.bagOption(scan);
+				if (choice == MenuOption.BATTLE_POKEMON) inputBattle.pokemonOption(scan);
+				if (choice == MenuOption.BATTLE_RUN) combatMessage = inputBattle.runOption();
 
 				inputDisplayMachine.displayBattleMenu(inputBattle, false);
 				
@@ -338,27 +331,27 @@ class PokeMelon
 			Area nextArea = null;
 			String direction = ""; // for displaying message
 
-			if (choice == 0) break; // go back to main menu
+			if (choice == MenuOption.BACK) break; // go back to main menu
 
-			else if (choice == 1) // go to the North
+			else if (choice == MenuOption.BUS_NORTH) // go to the North
 			{
 				nextArea = currentArea.north;
 				direction = "north";
 			}
 
-			else if (choice == 2) // go to the South
+			else if (choice == MenuOption.BUS_SOUTH) // go to the South
 			{
 				nextArea = currentArea.south;
 				direction = "south";
 			}
 
-			else if (choice == 3) // go to the West
+			else if (choice == MenuOption.BUS_WEST) // go to the West
 			{
 				nextArea = currentArea.west;
 				direction = "west";
 			}
 
-			else if (choice == 4) // go to the East
+			else if (choice == MenuOption.BUS_EAST) // go to the East
 			{
 				nextArea = currentArea.east;
 				direction = "east";
@@ -399,7 +392,7 @@ class PokeMelon
 			inputDisplayMachine.displayManagePartyMenu(player);
 			choice = parseInt(scan.nextLine());
 
-			if (choice == 1) // Display full detail of pokemon
+			if (choice == MenuOption.PARTY_VIEW_DETAILS) // Display full detail of pokemon
 			{
 
 				// view Pokemon details
@@ -435,7 +428,7 @@ class PokeMelon
 
 			}
 
-			else if (choice == 2) // Move pokemon
+			else if (choice == MenuOption.PARTY_MOVE_POKEMON) // Move pokemon
 			{
 
 				// Move Pokemon in party
@@ -466,7 +459,7 @@ class PokeMelon
 
 			}
 
-			else if (choice == PARTY_CHANGE_MOVES) // Change the moves of pokemon
+			else if (choice == MenuOption.PARTY_CHANGE_MOVES) // Change the moves of pokemon
 			{
 
 				System.out.print("\n  Select Pokemon (1-" + player.getParty().getSize() + "): ");
@@ -479,7 +472,7 @@ class PokeMelon
 
 			}
 
-			else if (choice == 0) break;
+			else if (choice == MenuOption.BACK) break;
 
 		}
 
@@ -502,7 +495,7 @@ class PokeMelon
 			System.out.print("\n  Select a move from the Move List to learn, or 0 to go back: ");
 			int moveId = parseInt(scan.nextLine());
 
-			if (moveId == CHANGE_MOVES_BACK) return;
+			if (moveId == MenuOption.BACK) return;
 			if (moveId < 0 || moveId > pokemon.getMoveList().size()) continue; // invalid choice => ask again
 
 			Move move = pokemon.getMoveList().get(moveId - 1);
@@ -543,7 +536,7 @@ class PokeMelon
 				System.out.print("\n  Select Pokemon (1-" + player.getParty().getSize() + ") or 0 to cancel: ");
 				int pokemonId = parseInt(scan.nextLine());
 
-				if (pokemonId == 0) continue; // Do nothing, go back to item selection
+				if (pokemonId == MenuOption.BACK) continue; // Do nothing, go back to item selection
 
 				else if (pokemonId > 0 && pokemonId <= player.getParty().getSize())
 				{
@@ -560,7 +553,7 @@ class PokeMelon
 
 			}
 
-			else if (choice == 0) break;
+			else if (choice == MenuOption.BACK) break;
 
 		}
 
@@ -590,9 +583,9 @@ class PokeMelon
 			System.out.print("> ");
 			int choice = parseInt(scan.nextLine());
 
-			if (choice == 0) return false;
+			if (choice == MenuOption.DAMAGED_SAVE_EXIT) return false;
 
-			if (choice == 1)
+			if (choice == MenuOption.DAMAGED_SAVE_NEW_GAME)
 			{
 
 				String newName = fileManager.keepDamagedSave();
@@ -631,10 +624,10 @@ class PokeMelon
 			System.out.print("> ");
 			int choice = parseInt(scan.nextLine());
 
-			if (choice == 0) return false;
-			if (choice == 2) return true;
+			if (choice == MenuOption.BACK) return false;
+			if (choice == MenuOption.EXIT_WITHOUT_SAVING) return true;
 
-			if (choice == 1)
+			if (choice == MenuOption.EXIT_SAVE)
 			{
 				if (fileManager.saveGame(player)) return true; // only leave when the game is saved successfully
 				waitForEnter(scan);

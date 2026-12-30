@@ -62,16 +62,12 @@ package Pokemon;
 import java.util.*;
 
 import Engine.*;
+import Menu.MenuOption;
 import Move.*;
 
 
 public class Pokemon {
     
-    // -------------------- MENU OPTIONS -------------------- //
-
-    private static final String KEEP_CURRENT_MOVES = "0"; // option when pokemon wants to learn a new move
-
-
     // -------------------- FIELDS -------------------- //
 
     // objects
@@ -729,14 +725,15 @@ public class Pokemon {
             System.out.print ("\nChoose a move to replace (1-4), or 0 to keep the current moves: ");
             String choice = scan.nextLine().trim();
 
-            if (choice.equals(KEEP_CURRENT_MOVES))
+            if (choice.equals(String.valueOf(MenuOption.REPLACE_KEEP_CURRENT_MOVES)))
             {
                 System.out.printf ("\n%s did not learn %s. You can still teach it in MANAGE PARTY.\n", this.name.toUpperCase(), newMove.getName().toUpperCase());
                 this.waitForEnter(scan);
                 return;
             }
 
-            if (choice.equals("1") || choice.equals("2") || choice.equals("3") || choice.equals("4"))
+            if (choice.equals(String.valueOf(MenuOption.REPLACE_MOVE_1)) || choice.equals(String.valueOf(MenuOption.REPLACE_MOVE_2))
+                || choice.equals(String.valueOf(MenuOption.REPLACE_MOVE_3)) || choice.equals(String.valueOf(MenuOption.REPLACE_MOVE_4)))
             {
                 int index = Integer.parseInt(choice) - 1;
                 String oldMoveName = this.moveActivated[index].getName();

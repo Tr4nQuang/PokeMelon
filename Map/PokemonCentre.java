@@ -2,6 +2,7 @@ package Map;
 
 import java.util.Scanner;
 import Engine.DisplayMachine;
+import Menu.MenuOption;
 import Move.Move;
 import Pokemon.Pokemon;
 import Player.Player;
@@ -16,7 +17,7 @@ public class PokemonCentre extends Building {
             displayMachine.displayPokemonCentreMenu();
             choice = parseInt(scan.nextLine());
 
-            if (choice == 1) {
+            if (choice == MenuOption.CENTRE_HEAL_POKEMON) {
                 System.out.println("Healing your Pokemon...");
 
                 for (int i = 0; i < player.getParty().getSize(); i++) {
@@ -38,9 +39,9 @@ public class PokemonCentre extends Building {
 
                 System.out.println("All your Pokemon have been fully healed!");
                 waitForEnter(scan);
-            } else if (choice == 2) {
+            } else if (choice == MenuOption.CENTRE_OPEN_BOXES) {
                 openBoxes(player, displayMachine, scan);
-            } else if (choice == 0) {
+            } else if (choice == MenuOption.BACK) {
                 break;
             }
         }
@@ -55,7 +56,7 @@ public class PokemonCentre extends Building {
             var boxesList = boxes.getBoxes();
             choice = parseInt(scan.nextLine());
 
-            if (choice == 1) {
+            if (choice == MenuOption.BOXES_MOVE_TO_PARTY) {
                 if (boxesList.size() == 0) {
                     System.out.println("  No Pokemon in boxes!");
                     waitForEnter(scan);
@@ -73,7 +74,7 @@ public class PokemonCentre extends Building {
                         waitForEnter(scan);
                     }
                 }
-            } else if (choice == 2) {
+            } else if (choice == MenuOption.BOXES_STORE_POKEMON) {
                 if (player.getParty().getSize() == 0) {
                     System.out.println("  Your party is empty!");
                     waitForEnter(scan);
@@ -90,7 +91,7 @@ public class PokemonCentre extends Building {
                         }
                     }
                 }
-            } else if (choice == 0) {
+            } else if (choice == MenuOption.BACK) {
                 break;
             }
         }
