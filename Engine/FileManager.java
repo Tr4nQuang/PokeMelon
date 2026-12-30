@@ -114,6 +114,8 @@ public class FileManager {
             pokemon.getMoveList().add(move);
         }
 
+        pokemon.updateMoveList(pokedex); // older save files can still have the move list of the form before evolving
+
         return pokemon;
 
     }
