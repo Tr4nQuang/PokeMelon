@@ -98,7 +98,7 @@
  "people": [
   {
    "id": "house_2_kid",
-   "name": "Little Boy",
+   "name": "Pip",
    "sprite": "boy",
    "x": 6,
    "y": 4,
@@ -110,7 +110,7 @@
   },
   {
    "id": "house_2_dad",
-   "name": "Dad",
+   "name": "Dad Dill",
    "sprite": "man",
    "x": 3,
    "y": 5,

@@ -79,12 +79,11 @@
    "y": 6
   },
   {
-   "name": "pc",
+   "name": "computer",
    "x": 16,
    "y": 3,
-   "action": null,
    "lines": [
-    "The computer shows: POWER 100%, PIKACHU ON THE ROOF: 3"
+    "The computer shows: POWER 100%, VOLTORB ON THE ROOF: 3"
    ]
   },
   {
@@ -131,8 +130,8 @@
  "people": [
   {
    "id": "power_plant_room_engineer",
-   "name": "Engineer",
-   "sprite": "worker",
+   "name": "Chief Chard",
+   "sprite": "engineer",
    "x": 13,
    "y": 5,
    "facing": "right",
@@ -143,7 +142,7 @@
   },
   {
    "id": "power_plant_room_worker",
-   "name": "Worker",
+   "name": "Worker Wasabi",
    "sprite": "worker",
    "x": 7,
    "y": 7,

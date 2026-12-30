@@ -26,7 +26,7 @@
  "objects": [
   {
    "name": "window_green",
-   "x": 3,
+   "x": 2,
    "y": 1
   },
   {
@@ -40,18 +40,13 @@
    "y": 1
   },
   {
-   "name": "bed_green",
+   "name": "flower_box",
    "x": 1,
-   "y": 3
+   "y": 2
   },
   {
-   "name": "bed_green",
+   "name": "flower_box",
    "x": 3,
-   "y": 3
-  },
-  {
-   "name": "fridge",
-   "x": 6,
    "y": 2
   },
   {
@@ -60,14 +55,19 @@
    "y": 2
   },
   {
-   "name": "floor_lamp",
+   "name": "fridge",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "name": "plant_pot",
    "x": 11,
    "y": 2
   },
   {
    "name": "rug_green",
-   "x": 4,
-   "y": 6
+   "x": 5,
+   "y": 5
   },
   {
    "name": "table",
@@ -76,22 +76,17 @@
   },
   {
    "name": "chair",
-   "x": 7,
-   "y": 5
-  },
-  {
-   "name": "chair",
    "x": 10,
    "y": 5
   },
   {
-   "name": "crate_in",
+   "name": "flower_box",
    "x": 1,
-   "y": 7
+   "y": 5
   },
   {
-   "name": "crate_in",
-   "x": 2,
+   "name": "bookshelf_small",
+   "x": 1,
    "y": 7
   },
   {
@@ -107,16 +102,17 @@
  ],
  "people": [
   {
-   "id": "house_4_farmer",
-   "name": "Farmer Joe",
-   "sprite": "man",
-   "x": 6,
+   "id": "fruit_house_1_gardener",
+   "name": "Gardener Moss",
+   "sprite": "gardener",
+   "x": 4,
    "y": 4,
    "facing": "down",
    "move": "wander",
    "range": 2,
    "lines": [
-    "My fields are full of wild Pokémon again. Please catch a few of them!"
+    "NORMAL, FIGHTING, POISON and STEEL Pokémon live in this city.",
+    "They all sleep in my flower boxes. The STEEL ones are heavy!"
    ]
   }
  ],

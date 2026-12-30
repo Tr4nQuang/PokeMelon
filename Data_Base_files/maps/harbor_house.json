@@ -1,16 +1,16 @@
 {
- "title": "House",
+ "title": "Fisher's House",
  "indoor": true,
  "legend": {
-  "t": "wall_wood_top",
-  "b": "wall_wood",
+  "t": "wall_sea_top",
+  "b": "wall_sea",
   "s": "floor_wood_shade",
   ".": "floor_wood",
-  "l": "wall_wood_left",
-  "r": "wall_wood_right",
-  "u": "wall_wood_bottom",
-  "m": "wall_wood_corner_left",
-  "n": "wall_wood_corner_right"
+  "l": "wall_sea_left",
+  "r": "wall_sea_right",
+  "u": "wall_sea_bottom",
+  "m": "wall_sea_corner_left",
+  "n": "wall_sea_corner_right"
  },
  "ground": [
   "lttttttttttr",
@@ -27,11 +27,6 @@
   {
    "name": "window_red",
    "x": 2,
-   "y": 1
-  },
-  {
-   "name": "clock",
-   "x": 4,
    "y": 1
   },
   {
@@ -92,15 +87,15 @@
  ],
  "people": [
   {
-   "id": "house_6_fisher",
-   "name": "Old Fisher",
+   "id": "harbor_house_fisher",
+   "name": "Salty Saffron",
    "sprite": "old_man",
    "x": 7,
    "y": 4,
    "facing": "down",
    "move": "stand",
    "lines": [
-    "There is an ocean south of the harbor. The strongest WATER Pokémon live there."
+    "WATER and BUG Pokémon hide in the reeds. GRASS and ELECTRIC moves are good against the wet ones."
    ]
   }
  ],

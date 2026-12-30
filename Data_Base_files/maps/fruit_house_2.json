@@ -4,8 +4,8 @@
  "legend": {
   "t": "wall_cream_top",
   "b": "wall_cream",
-  "s": "floor_wood_pale_shade",
-  ".": "floor_wood_pale",
+  "s": "floor_check_shade",
+  ".": "floor_check",
   "l": "wall_cream_left",
   "r": "wall_cream_right",
   "u": "wall_cream_bottom",
@@ -25,23 +25,18 @@
  ],
  "objects": [
   {
-   "name": "window_blue",
-   "x": 5,
+   "name": "blackboard",
+   "x": 4,
    "y": 1
   },
   {
-   "name": "wall_map",
+   "name": "window_blue",
    "x": 8,
    "y": 1
   },
   {
    "name": "bookshelf",
    "x": 1,
-   "y": 2
-  },
-  {
-   "name": "bookshelf",
-   "x": 3,
    "y": 2
   },
   {
@@ -87,8 +82,8 @@
  ],
  "people": [
   {
-   "id": "house_5_teacher",
-   "name": "Teacher",
+   "id": "fruit_house_2_teacher",
+   "name": "Teacher Quince",
    "sprite": "old_man",
    "x": 8,
    "y": 4,

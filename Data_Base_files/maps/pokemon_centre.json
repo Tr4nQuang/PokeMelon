@@ -170,7 +170,7 @@
   },
   {
    "id": "pokemon_centre_visitor",
-   "name": "Traveler",
+   "name": "Traveller",
    "sprite": "woman",
    "x": 3,
    "y": 6,
@@ -182,7 +182,7 @@
   },
   {
    "id": "pokemon_centre_boy",
-   "name": "Boy",
+   "name": "Curious boy",
    "sprite": "boy",
    "x": 12,
    "y": 7,

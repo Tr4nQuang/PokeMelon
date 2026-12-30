@@ -1,7 +1,7 @@
 {
  "plant_pot": {
-  "x": 224,
-  "y": 138,
+  "x": 400,
+  "y": 278,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -14,8 +14,8 @@
   "door": null
  },
  "flower_vase": {
-  "x": 128,
-  "y": 238,
+  "x": 112,
+  "y": 408,
   "w": 16,
   "h": 22,
   "frames": 1,
@@ -28,8 +28,8 @@
   "door": null
  },
  "bookshelf": {
-  "x": 0,
-  "y": 138,
+  "x": 64,
+  "y": 244,
   "w": 32,
   "h": 32,
   "frames": 1,
@@ -45,8 +45,8 @@
   ]
  },
  "bookshelf_small": {
-  "x": 32,
-  "y": 138,
+  "x": 96,
+  "y": 244,
   "w": 16,
   "h": 32,
   "frames": 1,
@@ -62,8 +62,8 @@
   ]
  },
  "table": {
-  "x": 160,
-  "y": 206,
+  "x": 0,
+  "y": 376,
   "w": 32,
   "h": 26,
   "frames": 1,
@@ -76,8 +76,8 @@
   "door": null
  },
  "desk": {
-  "x": 288,
-  "y": 206,
+  "x": 192,
+  "y": 376,
   "w": 32,
   "h": 24,
   "frames": 1,
@@ -93,8 +93,8 @@
   ]
  },
  "chair": {
-  "x": 176,
-  "y": 238,
+  "x": 192,
+  "y": 408,
   "w": 16,
   "h": 20,
   "frames": 1,
@@ -107,8 +107,8 @@
   "door": null
  },
  "stool_red": {
-  "x": 278,
-  "y": 238,
+  "x": 424,
+  "y": 408,
   "w": 16,
   "h": 16,
   "frames": 1,
@@ -122,8 +122,8 @@
   "flat": true
  },
  "stool_blue": {
-  "x": 294,
-  "y": 238,
+  "x": 440,
+  "y": 408,
   "w": 16,
   "h": 16,
   "frames": 1,
@@ -137,8 +137,8 @@
   "flat": true
  },
  "sofa_red": {
-  "x": 320,
-  "y": 206,
+  "x": 224,
+  "y": 376,
   "w": 32,
   "h": 24,
   "frames": 1,
@@ -151,8 +151,8 @@
   "door": null
  },
  "sofa_blue": {
-  "x": 352,
-  "y": 206,
+  "x": 256,
+  "y": 376,
   "w": 32,
   "h": 24,
   "frames": 1,
@@ -165,8 +165,36 @@
   "door": null
  },
  "sofa_green": {
-  "x": 384,
-  "y": 206,
+  "x": 288,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "sofa_yellow": {
+  "x": 320,
+  "y": 376,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null
+ },
+ "sofa_purple": {
+  "x": 352,
+  "y": 376,
   "w": 32,
   "h": 24,
   "frames": 1,
@@ -179,8 +207,8 @@
   "door": null
  },
  "window_red": {
-  "x": 192,
-  "y": 238,
+  "x": 208,
+  "y": 408,
   "w": 24,
   "h": 28,
   "frames": 1,
@@ -194,8 +222,8 @@
   "flat": true
  },
  "window_blue": {
-  "x": 216,
-  "y": 238,
+  "x": 232,
+  "y": 408,
   "w": 24,
   "h": 28,
   "frames": 1,
@@ -209,8 +237,8 @@
   "flat": true
  },
  "window_green": {
-  "x": 240,
-  "y": 238,
+  "x": 256,
+  "y": 408,
   "w": 24,
   "h": 28,
   "frames": 1,
@@ -224,8 +252,8 @@
   "flat": true
  },
  "rug_red": {
-  "x": 48,
-  "y": 138,
+  "x": 112,
+  "y": 244,
   "w": 48,
   "h": 32,
   "frames": 1,
@@ -240,8 +268,8 @@
   "flat": true
  },
  "rug_blue": {
-  "x": 96,
-  "y": 138,
+  "x": 160,
+  "y": 244,
   "w": 48,
   "h": 32,
   "frames": 1,
@@ -256,8 +284,72 @@
   "flat": true
  },
  "rug_green": {
-  "x": 144,
-  "y": 138,
+  "x": 208,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_yellow": {
+  "x": 256,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_purple": {
+  "x": 304,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_orange": {
+  "x": 352,
+  "y": 244,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_teal": {
+  "x": 400,
+  "y": 244,
   "w": 48,
   "h": 32,
   "frames": 1,
@@ -272,8 +364,8 @@
   "flat": true
  },
  "rug_ball": {
-  "x": 320,
-  "y": 0,
+  "x": 96,
+  "y": 144,
   "w": 64,
   "h": 48,
   "frames": 1,
@@ -289,8 +381,8 @@
   "flat": true
  },
  "rug_melon": {
-  "x": 240,
-  "y": 138,
+  "x": 416,
+  "y": 278,
   "w": 48,
   "h": 30,
   "frames": 1,
@@ -308,8 +400,8 @@
   ]
  },
  "door_mat": {
-  "x": 350,
-  "y": 238,
+  "x": 20,
+  "y": 440,
   "w": 32,
   "h": 14,
   "frames": 1,
@@ -323,8 +415,8 @@
   "flat": true
  },
  "tv": {
-  "x": 192,
-  "y": 138,
+  "x": 448,
+  "y": 244,
   "w": 32,
   "h": 32,
   "frames": 1,
@@ -340,8 +432,8 @@
   ]
  },
  "bed_red": {
-  "x": 408,
-  "y": 0,
+  "x": 184,
+  "y": 144,
   "w": 24,
   "h": 42,
   "frames": 1,
@@ -358,8 +450,8 @@
   ]
  },
  "bed_blue": {
-  "x": 432,
-  "y": 0,
+  "x": 208,
+  "y": 144,
   "w": 24,
   "h": 42,
   "frames": 1,
@@ -376,8 +468,62 @@
   ]
  },
  "bed_green": {
-  "x": 456,
-  "y": 0,
+  "x": 232,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_yellow": {
+  "x": 256,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_purple": {
+  "x": 280,
+  "y": 144,
+  "w": 24,
+  "h": 42,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The bed looks soft. No time to sleep now!"
+  ]
+ },
+ "bed_teal": {
+  "x": 304,
+  "y": 144,
   "w": 24,
   "h": 42,
   "frames": 1,
@@ -394,8 +540,8 @@
   ]
  },
  "kitchen": {
-  "x": 288,
-  "y": 138,
+  "x": 0,
+  "y": 310,
   "w": 48,
   "h": 30,
   "frames": 1,
@@ -411,8 +557,8 @@
   ]
  },
  "fridge": {
-  "x": 320,
-  "y": 96,
+  "x": 364,
+  "y": 202,
   "w": 16,
   "h": 34,
   "frames": 1,
@@ -428,8 +574,8 @@
   ]
  },
  "painting_hill": {
-  "x": 310,
-  "y": 238,
+  "x": 456,
+  "y": 408,
   "w": 20,
   "h": 24,
   "frames": 1,
@@ -446,8 +592,8 @@
   ]
  },
  "painting_melon": {
-  "x": 330,
-  "y": 238,
+  "x": 0,
+  "y": 440,
   "w": 20,
   "h": 24,
   "frames": 1,
@@ -464,8 +610,8 @@
   ]
  },
  "clock": {
-  "x": 382,
-  "y": 238,
+  "x": 52,
+  "y": 440,
   "w": 14,
   "h": 22,
   "frames": 1,
@@ -479,8 +625,8 @@
   "flat": true
  },
  "poster": {
-  "x": 264,
-  "y": 238,
+  "x": 380,
+  "y": 408,
   "w": 14,
   "h": 26,
   "frames": 1,
@@ -497,8 +643,8 @@
   ]
  },
  "stairs_up": {
-  "x": 336,
-  "y": 96,
+  "x": 380,
+  "y": 202,
   "w": 32,
   "h": 34,
   "frames": 1,
@@ -515,8 +661,8 @@
   ]
  },
  "centre_counter": {
-  "x": 120,
-  "y": 170,
+  "x": 0,
+  "y": 340,
   "w": 96,
   "h": 28,
   "frames": 1,
@@ -530,7 +676,7 @@
   "counter": true
  },
  "counter_side": {
-  "x": 160,
+  "x": 336,
   "y": 0,
   "w": 16,
   "h": 60,
@@ -546,7 +692,7 @@
   "door": null
  },
  "gym_counter_side": {
-  "x": 176,
+  "x": 352,
   "y": 0,
   "w": 16,
   "h": 60,
@@ -562,7 +708,7 @@
   "door": null
  },
  "shop_counter_side": {
-  "x": 192,
+  "x": 368,
   "y": 0,
   "w": 16,
   "h": 60,
@@ -578,7 +724,7 @@
   "door": null
  },
  "lobby_counter_side": {
-  "x": 208,
+  "x": 384,
   "y": 0,
   "w": 16,
   "h": 60,
@@ -594,8 +740,8 @@
   "door": null
  },
  "healing_machine": {
-  "x": 256,
-  "y": 96,
+  "x": 300,
+  "y": 202,
   "w": 32,
   "h": 36,
   "frames": 2,
@@ -611,8 +757,8 @@
   ]
  },
  "pc": {
-  "x": 368,
-  "y": 96,
+  "x": 412,
+  "y": 202,
   "w": 16,
   "h": 34,
   "frames": 2,
@@ -625,9 +771,26 @@
   "door": null,
   "action": "boxes"
  },
+ "computer": {
+  "x": 444,
+  "y": 202,
+  "w": 16,
+  "h": 34,
+  "frames": 2,
+  "ms": 700,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "The computer is busy with long numbers."
+  ]
+ },
  "vending_machine": {
-  "x": 400,
-  "y": 96,
+  "x": 0,
+  "y": 244,
   "w": 16,
   "h": 34,
   "frames": 1,
@@ -643,8 +806,8 @@
   ]
  },
  "wall_map": {
-  "x": 416,
-  "y": 206,
+  "x": 384,
+  "y": 376,
   "w": 48,
   "h": 32,
   "frames": 1,
@@ -659,8 +822,8 @@
   "action": "map"
  },
  "blackboard": {
-  "x": 0,
-  "y": 238,
+  "x": 432,
+  "y": 376,
   "w": 48,
   "h": 32,
   "frames": 1,
@@ -677,8 +840,8 @@
   ]
  },
  "wall_screen": {
-  "x": 48,
-  "y": 238,
+  "x": 0,
+  "y": 408,
   "w": 48,
   "h": 32,
   "frames": 1,
@@ -692,8 +855,8 @@
   "flat": true
  },
  "lab_machine": {
-  "x": 192,
-  "y": 96,
+  "x": 176,
+  "y": 202,
   "w": 32,
   "h": 38,
   "frames": 2,
@@ -709,8 +872,8 @@
   ]
  },
  "starter_table": {
-  "x": 192,
-  "y": 206,
+  "x": 32,
+  "y": 376,
   "w": 48,
   "h": 26,
   "frames": 1,
@@ -726,8 +889,8 @@
   ]
  },
  "lab_table": {
-  "x": 240,
-  "y": 206,
+  "x": 80,
+  "y": 376,
   "w": 48,
   "h": 26,
   "frames": 1,
@@ -743,8 +906,8 @@
   ]
  },
  "gym_statue": {
-  "x": 384,
-  "y": 0,
+  "x": 160,
+  "y": 144,
   "w": 24,
   "h": 46,
   "frames": 1,
@@ -760,7 +923,7 @@
   ]
  },
  "gym_arena": {
-  "x": 0,
+  "x": 176,
   "y": 0,
   "w": 160,
   "h": 96,
@@ -780,8 +943,8 @@
   "flat": true
  },
  "gym_orb_rock": {
-  "x": 336,
-  "y": 138,
+  "x": 48,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -797,8 +960,8 @@
   ]
  },
  "gym_orb_water": {
-  "x": 352,
-  "y": 138,
+  "x": 64,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -814,8 +977,8 @@
   ]
  },
  "gym_orb_electric": {
-  "x": 368,
-  "y": 138,
+  "x": 80,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -831,8 +994,8 @@
   ]
  },
  "gym_orb_grass": {
-  "x": 384,
-  "y": 138,
+  "x": 96,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -848,8 +1011,8 @@
   ]
  },
  "gym_orb_poison": {
-  "x": 400,
-  "y": 138,
+  "x": 112,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -865,8 +1028,8 @@
   ]
  },
  "gym_orb_psychic": {
-  "x": 416,
-  "y": 138,
+  "x": 128,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -882,8 +1045,8 @@
   ]
  },
  "gym_orb_fire": {
-  "x": 432,
-  "y": 138,
+  "x": 144,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -899,8 +1062,8 @@
   ]
  },
  "gym_orb_ground": {
-  "x": 448,
-  "y": 138,
+  "x": 160,
+  "y": 310,
   "w": 16,
   "h": 30,
   "frames": 1,
@@ -916,8 +1079,8 @@
   ]
  },
  "elevator": {
-  "x": 88,
-  "y": 170,
+  "x": 392,
+  "y": 310,
   "w": 32,
   "h": 29,
   "frames": 1,
@@ -933,8 +1096,8 @@
   ]
  },
  "gym_banner_red": {
-  "x": 216,
-  "y": 170,
+  "x": 96,
+  "y": 340,
   "w": 16,
   "h": 36,
   "frames": 1,
@@ -948,8 +1111,8 @@
   "flat": true
  },
  "gym_banner_blue": {
-  "x": 232,
-  "y": 170,
+  "x": 112,
+  "y": 340,
   "w": 16,
   "h": 36,
   "frames": 1,
@@ -963,8 +1126,8 @@
   "flat": true
  },
  "gym_counter": {
-  "x": 248,
-  "y": 170,
+  "x": 128,
+  "y": 340,
   "w": 64,
   "h": 28,
   "frames": 1,
@@ -978,8 +1141,8 @@
   "counter": true
  },
  "fruit_stand_melon": {
-  "x": 312,
-  "y": 170,
+  "x": 192,
+  "y": 340,
   "w": 32,
   "h": 28,
   "frames": 1,
@@ -995,8 +1158,8 @@
   ]
  },
  "fruit_stand_berry": {
-  "x": 344,
-  "y": 170,
+  "x": 224,
+  "y": 340,
   "w": 32,
   "h": 28,
   "frames": 1,
@@ -1012,8 +1175,8 @@
   ]
  },
  "fruit_stand_persimmon": {
-  "x": 376,
-  "y": 170,
+  "x": 256,
+  "y": 340,
   "w": 32,
   "h": 28,
   "frames": 1,
@@ -1029,8 +1192,8 @@
   ]
  },
  "fruit_stand_grape": {
-  "x": 408,
-  "y": 170,
+  "x": 288,
+  "y": 340,
   "w": 32,
   "h": 28,
   "frames": 1,
@@ -1046,8 +1209,8 @@
   ]
  },
  "fruit_shelf": {
-  "x": 416,
-  "y": 96,
+  "x": 16,
+  "y": 244,
   "w": 32,
   "h": 34,
   "frames": 1,
@@ -1063,8 +1226,8 @@
   ]
  },
  "shop_counter": {
-  "x": 0,
-  "y": 206,
+  "x": 320,
+  "y": 340,
   "w": 64,
   "h": 28,
   "frames": 1,
@@ -1078,8 +1241,8 @@
   "counter": true
  },
  "fireplace": {
-  "x": 0,
-  "y": 96,
+  "x": 328,
+  "y": 144,
   "w": 48,
   "h": 42,
   "frames": 2,
@@ -1095,8 +1258,8 @@
   ]
  },
  "wood_pile": {
-  "x": 96,
-  "y": 238,
+  "x": 48,
+  "y": 408,
   "w": 32,
   "h": 24,
   "frames": 1,
@@ -1109,8 +1272,8 @@
   "door": null
  },
  "crate_in": {
-  "x": 144,
-  "y": 238,
+  "x": 128,
+  "y": 408,
   "w": 16,
   "h": 22,
   "frames": 1,
@@ -1123,8 +1286,8 @@
   "door": null
  },
  "barrel_in": {
-  "x": 160,
-  "y": 238,
+  "x": 144,
+  "y": 408,
   "w": 16,
   "h": 22,
   "frames": 1,
@@ -1137,8 +1300,8 @@
   "door": null
  },
  "lighthouse_lamp": {
-  "x": 224,
-  "y": 0,
+  "x": 0,
+  "y": 144,
   "w": 48,
   "h": 58,
   "frames": 2,
@@ -1155,8 +1318,8 @@
   ]
  },
  "telescope": {
-  "x": 0,
-  "y": 170,
+  "x": 176,
+  "y": 310,
   "w": 24,
   "h": 30,
   "frames": 1,
@@ -1172,8 +1335,8 @@
   ]
  },
  "generator_in": {
-  "x": 96,
-  "y": 96,
+  "x": 0,
+  "y": 202,
   "w": 48,
   "h": 42,
   "frames": 2,
@@ -1189,8 +1352,8 @@
   ]
  },
  "control_desk": {
-  "x": 24,
-  "y": 170,
+  "x": 200,
+  "y": 310,
   "w": 32,
   "h": 30,
   "frames": 2,
@@ -1206,8 +1369,8 @@
   ]
  },
  "wall_pipes": {
-  "x": 396,
-  "y": 238,
+  "x": 66,
+  "y": 440,
   "w": 48,
   "h": 22,
   "frames": 1,
@@ -1221,8 +1384,8 @@
   "flat": true
  },
  "mailboxes": {
-  "x": 64,
-  "y": 206,
+  "x": 384,
+  "y": 340,
   "w": 32,
   "h": 28,
   "frames": 1,
@@ -1238,8 +1401,8 @@
   ]
  },
  "lobby_counter": {
-  "x": 96,
-  "y": 206,
+  "x": 416,
+  "y": 340,
   "w": 64,
   "h": 28,
   "frames": 1,
@@ -1253,8 +1416,8 @@
   "counter": true
  },
  "floor_lamp": {
-  "x": 448,
-  "y": 96,
+  "x": 48,
+  "y": 244,
   "w": 16,
   "h": 34,
   "frames": 1,
@@ -1265,5 +1428,457 @@
    "#"
   ],
   "door": null
+ },
+ "aquarium": {
+  "x": 0,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 2,
+  "ms": 600,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Two small fish swim in circles."
+  ]
+ },
+ "surfboard": {
+  "x": 240,
+  "y": 202,
+  "w": 16,
+  "h": 38,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A surfboard with sand on it."
+  ]
+ },
+ "ship_wheel": {
+  "x": 280,
+  "y": 408,
+  "w": 20,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "The wheel of an old ship."
+  ]
+ },
+ "fishing_net": {
+  "x": 394,
+  "y": 408,
+  "w": 30,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A fishing net. It has more holes than a net should have."
+  ]
+ },
+ "piano": {
+  "x": 64,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "You press a key. PLING! Everybody looks at you."
+  ]
+ },
+ "palm_pot": {
+  "x": 256,
+  "y": 202,
+  "w": 20,
+  "h": 38,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null
+ },
+ "punching_bag": {
+  "x": 96,
+  "y": 202,
+  "w": 16,
+  "h": 40,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A punching bag. It has lost every single fight."
+  ]
+ },
+ "workbench": {
+  "x": 128,
+  "y": 376,
+  "w": 32,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Hammers, saws, nails and one very old sandwich."
+  ]
+ },
+ "half_boat": {
+  "x": 96,
+  "y": 278,
+  "w": 64,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 4,
+  "rows": 1,
+  "solid": [
+   "####"
+  ],
+  "door": null,
+  "lines": [
+   "A boat without a name. Three planks are still missing."
+  ]
+ },
+ "stone_oven": {
+  "x": 112,
+  "y": 202,
+  "w": 32,
+  "h": 40,
+  "frames": 2,
+  "ms": 260,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The volcano heats this oven. The bill is always zero."
+  ]
+ },
+ "shelf_pots": {
+  "x": 160,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Hand-made pots. The volcano baked them."
+  ]
+ },
+ "shelf_bulbs": {
+  "x": 192,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 2,
+  "ms": 700,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A light bulb collection. All of them work, nobody knows why."
+  ]
+ },
+ "shelf_shells": {
+  "x": 256,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Shells from every island."
+  ]
+ },
+ "shelf_cups": {
+  "x": 288,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Trophies! Most of them say \"Second place\"."
+  ]
+ },
+ "shelf_herbs": {
+  "x": 320,
+  "y": 278,
+  "w": 32,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Dried herbs and berry syrup."
+  ]
+ },
+ "flower_box": {
+  "x": 160,
+  "y": 376,
+  "w": 32,
+  "h": 26,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "The flowers smell like honey."
+  ]
+ },
+ "berry_basket": {
+  "x": 364,
+  "y": 408,
+  "w": 16,
+  "h": 19,
+  "frames": 1,
+  "ms": 400,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A basket of fresh berries."
+  ]
+ },
+ "hammock": {
+  "x": 352,
+  "y": 278,
+  "w": 48,
+  "h": 32,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 1,
+  "solid": [
+   "###"
+  ],
+  "door": null,
+  "lines": [
+   "The hammock swings slowly."
+  ]
+ },
+ "igloo_shell": {
+  "x": 0,
+  "y": 0,
+  "w": 176,
+  "h": 144,
+  "frames": 1,
+  "ms": 400,
+  "cols": 11,
+  "rows": 9,
+  "solid": [
+   "###########",
+   "###########",
+   "###.....###",
+   "#.........#",
+   "#.........#",
+   "#.........#",
+   "#.........#",
+   "###.....###",
+   "#####..####"
+  ],
+  "door": null,
+  "flat": true
+ },
+ "rug_fur": {
+  "x": 264,
+  "y": 310,
+  "w": 48,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A thick fur. Your feet are happy."
+  ]
+ },
+ "rug_fur_white": {
+  "x": 312,
+  "y": 310,
+  "w": 48,
+  "h": 30,
+  "frames": 1,
+  "ms": 400,
+  "cols": 3,
+  "rows": 2,
+  "solid": [
+   "...",
+   "..."
+  ],
+  "door": null,
+  "flat": true,
+  "lines": [
+   "A soft white fur. It is a little hard to see on snow."
+  ]
+ },
+ "bed_fur": {
+  "x": 276,
+  "y": 202,
+  "w": 24,
+  "h": 38,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 2,
+  "solid": [
+   "##",
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A bed of snow blocks and warm furs."
+  ]
+ },
+ "ice_table": {
+  "x": 80,
+  "y": 408,
+  "w": 32,
+  "h": 24,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "Hot soup on a table of ice. Eat fast, or the table gets wet."
+  ]
+ },
+ "ice_hole": {
+  "x": 300,
+  "y": 408,
+  "w": 32,
+  "h": 20,
+  "frames": 2,
+  "ms": 700,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A hole in the ice. The red float moves a little..."
+  ]
+ },
+ "fire_bowl": {
+  "x": 360,
+  "y": 310,
+  "w": 16,
+  "h": 30,
+  "frames": 2,
+  "ms": 240,
+  "cols": 1,
+  "rows": 1,
+  "solid": [
+   "#"
+  ],
+  "door": null,
+  "lines": [
+   "A small fire. The snow blocks do not mind."
+  ]
+ },
+ "sled": {
+  "x": 160,
+  "y": 408,
+  "w": 32,
+  "h": 22,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   "##"
+  ],
+  "door": null,
+  "lines": [
+   "A fast red sled."
+  ]
  }
 }

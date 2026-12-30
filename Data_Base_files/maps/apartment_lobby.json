@@ -107,7 +107,7 @@
  "people": [
   {
    "id": "apartment_lobby_porter",
-   "name": "Porter",
+   "name": "Porter Parsnip",
    "sprite": "man",
    "x": 3,
    "y": 4,
@@ -119,7 +119,7 @@
   },
   {
    "id": "apartment_lobby_neighbour",
-   "name": "Neighbour",
+   "name": "Granny Ginger",
    "sprite": "old_woman",
    "x": 10,
    "y": 4,

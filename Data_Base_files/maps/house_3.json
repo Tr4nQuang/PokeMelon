@@ -98,7 +98,7 @@
  "people": [
   {
    "id": "house_3_woman",
-   "name": "Berta",
+   "name": "Auntie Berta",
    "sprite": "woman",
    "x": 7,
    "y": 5,
@@ -106,19 +106,19 @@
    "move": "wander",
    "range": 2,
    "lines": [
-    "Shadow Cave gives me goosebumps. Take some Revives with you!"
+    "GRASS, BUG, FLYING and FAIRY Pokémon live around our village. They eat my flowers, all of them!"
    ]
   },
   {
    "id": "house_3_girl",
-   "name": "Lily",
+   "name": "Rosie",
    "sprite": "girl",
    "x": 3,
    "y": 5,
    "facing": "right",
    "move": "stand",
    "lines": [
-    "I want a pink Pokémon. Any pink Pokémon!"
+    "I want a pink Pokémon. A CLEFAIRY would be perfect!"
    ]
   }
  ],

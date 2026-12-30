@@ -1,7 +1,29 @@
 {
  "terrains": {
-  "floor_carpet_blue": {
+  "floor_ash": {
    "x": 0,
+   "y": 0,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_ash_shade": {
+   "x": 16,
+   "y": 0,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_carpet_blue": {
+   "x": 32,
    "y": 0,
    "variants": 1,
    "frames": 1,
@@ -12,7 +34,7 @@
    "solid": false
   },
   "floor_carpet_blue_shade": {
-   "x": 16,
+   "x": 48,
    "y": 0,
    "variants": 1,
    "frames": 1,
@@ -23,7 +45,7 @@
    "solid": false
   },
   "floor_carpet_green": {
-   "x": 32,
+   "x": 64,
    "y": 0,
    "variants": 1,
    "frames": 1,
@@ -34,7 +56,7 @@
    "solid": false
   },
   "floor_carpet_green_shade": {
-   "x": 48,
+   "x": 80,
    "y": 0,
    "variants": 1,
    "frames": 1,
@@ -45,7 +67,7 @@
    "solid": false
   },
   "floor_carpet_red": {
-   "x": 64,
+   "x": 96,
    "y": 0,
    "variants": 1,
    "frames": 1,
@@ -56,7 +78,7 @@
    "solid": false
   },
   "floor_carpet_red_shade": {
-   "x": 80,
+   "x": 112,
    "y": 0,
    "variants": 1,
    "frames": 1,
@@ -67,8 +89,8 @@
    "solid": false
   },
   "floor_centre": {
-   "x": 96,
-   "y": 0,
+   "x": 0,
+   "y": 16,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -78,8 +100,30 @@
    "solid": false
   },
   "floor_centre_shade": {
-   "x": 112,
-   "y": 0,
+   "x": 16,
+   "y": 16,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_check": {
+   "x": 32,
+   "y": 16,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_check_shade": {
+   "x": 48,
+   "y": 16,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -89,7 +133,7 @@
    "solid": false
   },
   "floor_gym": {
-   "x": 0,
+   "x": 64,
    "y": 16,
    "variants": 1,
    "frames": 1,
@@ -100,7 +144,7 @@
    "solid": false
   },
   "floor_gym_dark": {
-   "x": 16,
+   "x": 80,
    "y": 16,
    "variants": 1,
    "frames": 1,
@@ -111,7 +155,7 @@
    "solid": false
   },
   "floor_gym_dark_shade": {
-   "x": 32,
+   "x": 96,
    "y": 16,
    "variants": 1,
    "frames": 1,
@@ -122,7 +166,7 @@
    "solid": false
   },
   "floor_gym_shade": {
-   "x": 48,
+   "x": 112,
    "y": 16,
    "variants": 1,
    "frames": 1,
@@ -133,8 +177,8 @@
    "solid": false
   },
   "floor_lab": {
-   "x": 64,
-   "y": 16,
+   "x": 0,
+   "y": 32,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -144,8 +188,8 @@
    "solid": false
   },
   "floor_lab_shade": {
-   "x": 80,
-   "y": 16,
+   "x": 16,
+   "y": 32,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -155,8 +199,8 @@
    "solid": false
   },
   "floor_lobby": {
-   "x": 96,
-   "y": 16,
+   "x": 32,
+   "y": 32,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -166,8 +210,8 @@
    "solid": false
   },
   "floor_lobby_shade": {
-   "x": 112,
-   "y": 16,
+   "x": 48,
+   "y": 32,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -177,7 +221,7 @@
    "solid": false
   },
   "floor_metal_in": {
-   "x": 0,
+   "x": 64,
    "y": 32,
    "variants": 1,
    "frames": 1,
@@ -188,8 +232,52 @@
    "solid": false
   },
   "floor_metal_in_shade": {
-   "x": 16,
+   "x": 80,
    "y": 32,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_red_tile": {
+   "x": 96,
+   "y": 32,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_red_tile_shade": {
+   "x": 112,
+   "y": 32,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_sand": {
+   "x": 0,
+   "y": 48,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_sand_shade": {
+   "x": 16,
+   "y": 48,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -200,7 +288,7 @@
   },
   "floor_shop": {
    "x": 32,
-   "y": 32,
+   "y": 48,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -211,7 +299,29 @@
   },
   "floor_shop_shade": {
    "x": 48,
-   "y": 32,
+   "y": 48,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_snow": {
+   "x": 64,
+   "y": 48,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_snow_shade": {
+   "x": 80,
+   "y": 48,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -221,8 +331,8 @@
    "solid": false
   },
   "floor_stone_in": {
-   "x": 64,
-   "y": 32,
+   "x": 96,
+   "y": 48,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -232,8 +342,30 @@
    "solid": false
   },
   "floor_stone_in_shade": {
-   "x": 80,
-   "y": 32,
+   "x": 112,
+   "y": 48,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_straw": {
+   "x": 0,
+   "y": 64,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": false
+  },
+  "floor_straw_shade": {
+   "x": 16,
+   "y": 64,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -243,8 +375,8 @@
    "solid": false
   },
   "floor_wood": {
-   "x": 96,
-   "y": 32,
+   "x": 32,
+   "y": 64,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -254,8 +386,8 @@
    "solid": false
   },
   "floor_wood_dark": {
-   "x": 112,
-   "y": 32,
+   "x": 48,
+   "y": 64,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -265,8 +397,8 @@
    "solid": false
   },
   "floor_wood_dark_shade": {
-   "x": 0,
-   "y": 48,
+   "x": 64,
+   "y": 64,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -276,8 +408,8 @@
    "solid": false
   },
   "floor_wood_pale": {
-   "x": 16,
-   "y": 48,
+   "x": 80,
+   "y": 64,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -287,8 +419,8 @@
    "solid": false
   },
   "floor_wood_pale_shade": {
-   "x": 32,
-   "y": 48,
+   "x": 96,
+   "y": 64,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -298,8 +430,8 @@
    "solid": false
   },
   "floor_wood_shade": {
-   "x": 48,
-   "y": 48,
+   "x": 112,
+   "y": 64,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -309,8 +441,85 @@
    "solid": false
   },
   "room_dark": {
+   "x": 0,
+   "y": 80,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_bamboo": {
+   "x": 16,
+   "y": 80,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_bamboo_bottom": {
+   "x": 32,
+   "y": 80,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_bamboo_corner_left": {
+   "x": 48,
+   "y": 80,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_bamboo_corner_right": {
    "x": 64,
-   "y": 48,
+   "y": 80,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_bamboo_left": {
+   "x": 80,
+   "y": 80,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_bamboo_right": {
+   "x": 96,
+   "y": 80,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_bamboo_top": {
+   "x": 112,
+   "y": 80,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -320,8 +529,8 @@
    "solid": true
   },
   "wall_blue": {
-   "x": 80,
-   "y": 48,
+   "x": 0,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -331,8 +540,8 @@
    "solid": true
   },
   "wall_blue_bottom": {
-   "x": 96,
-   "y": 48,
+   "x": 16,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -342,8 +551,8 @@
    "solid": true
   },
   "wall_blue_corner_left": {
-   "x": 112,
-   "y": 48,
+   "x": 32,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -353,8 +562,8 @@
    "solid": true
   },
   "wall_blue_corner_right": {
-   "x": 0,
-   "y": 64,
+   "x": 48,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -364,8 +573,8 @@
    "solid": true
   },
   "wall_blue_left": {
-   "x": 16,
-   "y": 64,
+   "x": 64,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -375,8 +584,8 @@
    "solid": true
   },
   "wall_blue_right": {
-   "x": 32,
-   "y": 64,
+   "x": 80,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -386,8 +595,8 @@
    "solid": true
   },
   "wall_blue_top": {
-   "x": 48,
-   "y": 64,
+   "x": 96,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -397,8 +606,8 @@
    "solid": true
   },
   "wall_centre": {
-   "x": 64,
-   "y": 64,
+   "x": 112,
+   "y": 96,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -408,8 +617,8 @@
    "solid": true
   },
   "wall_centre_bottom": {
-   "x": 80,
-   "y": 64,
+   "x": 0,
+   "y": 112,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -419,8 +628,8 @@
    "solid": true
   },
   "wall_centre_corner_left": {
-   "x": 96,
-   "y": 64,
+   "x": 16,
+   "y": 112,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -430,8 +639,8 @@
    "solid": true
   },
   "wall_centre_corner_right": {
-   "x": 112,
-   "y": 64,
+   "x": 32,
+   "y": 112,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -441,8 +650,8 @@
    "solid": true
   },
   "wall_centre_left": {
-   "x": 0,
-   "y": 80,
+   "x": 48,
+   "y": 112,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -452,8 +661,8 @@
    "solid": true
   },
   "wall_centre_right": {
-   "x": 16,
-   "y": 80,
+   "x": 64,
+   "y": 112,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -463,8 +672,85 @@
    "solid": true
   },
   "wall_centre_top": {
+   "x": 80,
+   "y": 112,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_coral": {
+   "x": 96,
+   "y": 112,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_coral_bottom": {
+   "x": 112,
+   "y": 112,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_coral_corner_left": {
+   "x": 0,
+   "y": 128,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_coral_corner_right": {
+   "x": 16,
+   "y": 128,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_coral_left": {
    "x": 32,
-   "y": 80,
+   "y": 128,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_coral_right": {
+   "x": 48,
+   "y": 128,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_coral_top": {
+   "x": 64,
+   "y": 128,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -474,8 +760,8 @@
    "solid": true
   },
   "wall_cream": {
-   "x": 48,
-   "y": 80,
+   "x": 80,
+   "y": 128,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -485,8 +771,8 @@
    "solid": true
   },
   "wall_cream_bottom": {
-   "x": 64,
-   "y": 80,
+   "x": 96,
+   "y": 128,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -496,8 +782,8 @@
    "solid": true
   },
   "wall_cream_corner_left": {
-   "x": 80,
-   "y": 80,
+   "x": 112,
+   "y": 128,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -507,8 +793,8 @@
    "solid": true
   },
   "wall_cream_corner_right": {
-   "x": 96,
-   "y": 80,
+   "x": 0,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -518,8 +804,8 @@
    "solid": true
   },
   "wall_cream_left": {
-   "x": 112,
-   "y": 80,
+   "x": 16,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -529,8 +815,8 @@
    "solid": true
   },
   "wall_cream_right": {
-   "x": 0,
-   "y": 96,
+   "x": 32,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -540,8 +826,8 @@
    "solid": true
   },
   "wall_cream_top": {
-   "x": 16,
-   "y": 96,
+   "x": 48,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -551,8 +837,8 @@
    "solid": true
   },
   "wall_green": {
-   "x": 32,
-   "y": 96,
+   "x": 64,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -562,8 +848,8 @@
    "solid": true
   },
   "wall_green_bottom": {
-   "x": 48,
-   "y": 96,
+   "x": 80,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -573,8 +859,8 @@
    "solid": true
   },
   "wall_green_corner_left": {
-   "x": 64,
-   "y": 96,
+   "x": 96,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -584,8 +870,8 @@
    "solid": true
   },
   "wall_green_corner_right": {
-   "x": 80,
-   "y": 96,
+   "x": 112,
+   "y": 144,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -595,8 +881,8 @@
    "solid": true
   },
   "wall_green_left": {
-   "x": 96,
-   "y": 96,
+   "x": 0,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -606,8 +892,8 @@
    "solid": true
   },
   "wall_green_right": {
-   "x": 112,
-   "y": 96,
+   "x": 16,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -617,8 +903,8 @@
    "solid": true
   },
   "wall_green_top": {
-   "x": 0,
-   "y": 112,
+   "x": 32,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -628,8 +914,8 @@
    "solid": true
   },
   "wall_gym": {
-   "x": 16,
-   "y": 112,
+   "x": 48,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -639,8 +925,8 @@
    "solid": true
   },
   "wall_gym_bottom": {
-   "x": 32,
-   "y": 112,
+   "x": 64,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -650,8 +936,8 @@
    "solid": true
   },
   "wall_gym_corner_left": {
-   "x": 48,
-   "y": 112,
+   "x": 80,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -661,8 +947,8 @@
    "solid": true
   },
   "wall_gym_corner_right": {
-   "x": 64,
-   "y": 112,
+   "x": 96,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -672,8 +958,8 @@
    "solid": true
   },
   "wall_gym_left": {
-   "x": 80,
-   "y": 112,
+   "x": 112,
+   "y": 160,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -683,8 +969,8 @@
    "solid": true
   },
   "wall_gym_right": {
-   "x": 96,
-   "y": 112,
+   "x": 0,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -694,8 +980,8 @@
    "solid": true
   },
   "wall_gym_top": {
-   "x": 112,
-   "y": 112,
+   "x": 16,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -705,8 +991,8 @@
    "solid": true
   },
   "wall_lab": {
-   "x": 0,
-   "y": 128,
+   "x": 32,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -716,8 +1002,8 @@
    "solid": true
   },
   "wall_lab_bottom": {
-   "x": 16,
-   "y": 128,
+   "x": 48,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -727,8 +1013,8 @@
    "solid": true
   },
   "wall_lab_corner_left": {
-   "x": 32,
-   "y": 128,
+   "x": 64,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -738,8 +1024,8 @@
    "solid": true
   },
   "wall_lab_corner_right": {
-   "x": 48,
-   "y": 128,
+   "x": 80,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -749,8 +1035,8 @@
    "solid": true
   },
   "wall_lab_left": {
-   "x": 64,
-   "y": 128,
+   "x": 96,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -760,8 +1046,8 @@
    "solid": true
   },
   "wall_lab_right": {
-   "x": 80,
-   "y": 128,
+   "x": 112,
+   "y": 176,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -771,8 +1057,162 @@
    "solid": true
   },
   "wall_lab_top": {
+   "x": 0,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lava": {
+   "x": 16,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lava_bottom": {
+   "x": 32,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lava_corner_left": {
+   "x": 48,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lava_corner_right": {
+   "x": 64,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lava_left": {
+   "x": 80,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lava_right": {
    "x": 96,
-   "y": 128,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lava_top": {
+   "x": 112,
+   "y": 192,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lilac": {
+   "x": 0,
+   "y": 208,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lilac_bottom": {
+   "x": 16,
+   "y": 208,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lilac_corner_left": {
+   "x": 32,
+   "y": 208,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lilac_corner_right": {
+   "x": 48,
+   "y": 208,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lilac_left": {
+   "x": 64,
+   "y": 208,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lilac_right": {
+   "x": 80,
+   "y": 208,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_lilac_top": {
+   "x": 96,
+   "y": 208,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -783,7 +1223,7 @@
   },
   "wall_lobby": {
    "x": 112,
-   "y": 128,
+   "y": 208,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -794,7 +1234,7 @@
   },
   "wall_lobby_bottom": {
    "x": 0,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -805,7 +1245,7 @@
   },
   "wall_lobby_corner_left": {
    "x": 16,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -816,7 +1256,7 @@
   },
   "wall_lobby_corner_right": {
    "x": 32,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -827,7 +1267,7 @@
   },
   "wall_lobby_left": {
    "x": 48,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -838,7 +1278,7 @@
   },
   "wall_lobby_right": {
    "x": 64,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -849,7 +1289,7 @@
   },
   "wall_lobby_top": {
    "x": 80,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -860,7 +1300,7 @@
   },
   "wall_log": {
    "x": 96,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -871,7 +1311,7 @@
   },
   "wall_log_bottom": {
    "x": 112,
-   "y": 144,
+   "y": 224,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -882,7 +1322,7 @@
   },
   "wall_log_corner_left": {
    "x": 0,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -893,7 +1333,7 @@
   },
   "wall_log_corner_right": {
    "x": 16,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -904,7 +1344,7 @@
   },
   "wall_log_left": {
    "x": 32,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -915,7 +1355,7 @@
   },
   "wall_log_right": {
    "x": 48,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -926,7 +1366,7 @@
   },
   "wall_log_top": {
    "x": 64,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -937,7 +1377,7 @@
   },
   "wall_metal": {
    "x": 80,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -948,7 +1388,7 @@
   },
   "wall_metal_bottom": {
    "x": 96,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -959,7 +1399,7 @@
   },
   "wall_metal_corner_left": {
    "x": 112,
-   "y": 160,
+   "y": 240,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -970,7 +1410,7 @@
   },
   "wall_metal_corner_right": {
    "x": 0,
-   "y": 176,
+   "y": 256,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -981,7 +1421,7 @@
   },
   "wall_metal_left": {
    "x": 16,
-   "y": 176,
+   "y": 256,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -992,7 +1432,7 @@
   },
   "wall_metal_right": {
    "x": 32,
-   "y": 176,
+   "y": 256,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1003,7 +1443,161 @@
   },
   "wall_metal_top": {
    "x": 48,
-   "y": 176,
+   "y": 256,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_mint": {
+   "x": 64,
+   "y": 256,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_mint_bottom": {
+   "x": 80,
+   "y": 256,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_mint_corner_left": {
+   "x": 96,
+   "y": 256,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_mint_corner_right": {
+   "x": 112,
+   "y": 256,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_mint_left": {
+   "x": 0,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_mint_right": {
+   "x": 16,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_mint_top": {
+   "x": 32,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_navy": {
+   "x": 48,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_navy_bottom": {
+   "x": 64,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_navy_corner_left": {
+   "x": 80,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_navy_corner_right": {
+   "x": 96,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_navy_left": {
+   "x": 112,
+   "y": 272,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_navy_right": {
+   "x": 0,
+   "y": 288,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_navy_top": {
+   "x": 16,
+   "y": 288,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1013,8 +1607,8 @@
    "solid": true
   },
   "wall_pink": {
-   "x": 64,
-   "y": 176,
+   "x": 32,
+   "y": 288,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1024,8 +1618,8 @@
    "solid": true
   },
   "wall_pink_bottom": {
-   "x": 80,
-   "y": 176,
+   "x": 48,
+   "y": 288,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1035,8 +1629,8 @@
    "solid": true
   },
   "wall_pink_corner_left": {
-   "x": 96,
-   "y": 176,
+   "x": 64,
+   "y": 288,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1046,8 +1640,8 @@
    "solid": true
   },
   "wall_pink_corner_right": {
-   "x": 112,
-   "y": 176,
+   "x": 80,
+   "y": 288,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1057,8 +1651,8 @@
    "solid": true
   },
   "wall_pink_left": {
-   "x": 0,
-   "y": 192,
+   "x": 96,
+   "y": 288,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1068,8 +1662,8 @@
    "solid": true
   },
   "wall_pink_right": {
-   "x": 16,
-   "y": 192,
+   "x": 112,
+   "y": 288,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1079,8 +1673,85 @@
    "solid": true
   },
   "wall_pink_top": {
+   "x": 0,
+   "y": 304,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_sea": {
+   "x": 16,
+   "y": 304,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_sea_bottom": {
    "x": 32,
-   "y": 192,
+   "y": 304,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_sea_corner_left": {
+   "x": 48,
+   "y": 304,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_sea_corner_right": {
+   "x": 64,
+   "y": 304,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_sea_left": {
+   "x": 80,
+   "y": 304,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_sea_right": {
+   "x": 96,
+   "y": 304,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_sea_top": {
+   "x": 112,
+   "y": 304,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1090,8 +1761,8 @@
    "solid": true
   },
   "wall_stone": {
-   "x": 48,
-   "y": 192,
+   "x": 0,
+   "y": 320,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1101,8 +1772,8 @@
    "solid": true
   },
   "wall_stone_bottom": {
-   "x": 64,
-   "y": 192,
+   "x": 16,
+   "y": 320,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1112,8 +1783,8 @@
    "solid": true
   },
   "wall_stone_corner_left": {
-   "x": 80,
-   "y": 192,
+   "x": 32,
+   "y": 320,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1123,8 +1794,8 @@
    "solid": true
   },
   "wall_stone_corner_right": {
-   "x": 96,
-   "y": 192,
+   "x": 48,
+   "y": 320,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1134,8 +1805,8 @@
    "solid": true
   },
   "wall_stone_left": {
-   "x": 112,
-   "y": 192,
+   "x": 64,
+   "y": 320,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1145,8 +1816,8 @@
    "solid": true
   },
   "wall_stone_right": {
-   "x": 0,
-   "y": 208,
+   "x": 80,
+   "y": 320,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1156,8 +1827,85 @@
    "solid": true
   },
   "wall_stone_top": {
+   "x": 96,
+   "y": 320,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_white": {
+   "x": 112,
+   "y": 320,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_white_bottom": {
+   "x": 0,
+   "y": 336,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_white_corner_left": {
    "x": 16,
-   "y": 208,
+   "y": 336,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_white_corner_right": {
+   "x": 32,
+   "y": 336,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_white_left": {
+   "x": 48,
+   "y": 336,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_white_right": {
+   "x": 64,
+   "y": 336,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_white_top": {
+   "x": 80,
+   "y": 336,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1167,8 +1915,8 @@
    "solid": true
   },
   "wall_wood": {
-   "x": 32,
-   "y": 208,
+   "x": 96,
+   "y": 336,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1178,8 +1926,8 @@
    "solid": true
   },
   "wall_wood_bottom": {
-   "x": 48,
-   "y": 208,
+   "x": 112,
+   "y": 336,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1189,8 +1937,8 @@
    "solid": true
   },
   "wall_wood_corner_left": {
-   "x": 64,
-   "y": 208,
+   "x": 0,
+   "y": 352,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1200,8 +1948,8 @@
    "solid": true
   },
   "wall_wood_corner_right": {
-   "x": 80,
-   "y": 208,
+   "x": 16,
+   "y": 352,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1211,8 +1959,8 @@
    "solid": true
   },
   "wall_wood_left": {
-   "x": 96,
-   "y": 208,
+   "x": 32,
+   "y": 352,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1222,8 +1970,8 @@
    "solid": true
   },
   "wall_wood_right": {
-   "x": 112,
-   "y": 208,
+   "x": 48,
+   "y": 352,
    "variants": 1,
    "frames": 1,
    "kind": "plain",
@@ -1233,8 +1981,85 @@
    "solid": true
   },
   "wall_wood_top": {
+   "x": 64,
+   "y": 352,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_yellow": {
+   "x": 80,
+   "y": 352,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_yellow_bottom": {
+   "x": 96,
+   "y": 352,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_yellow_corner_left": {
+   "x": 112,
+   "y": 352,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_yellow_corner_right": {
    "x": 0,
-   "y": 224,
+   "y": 368,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_yellow_left": {
+   "x": 16,
+   "y": 368,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_yellow_right": {
+   "x": 32,
+   "y": 368,
+   "variants": 1,
+   "frames": 1,
+   "kind": "plain",
+   "layer": "ground",
+   "priority": 50,
+   "family": "indoor",
+   "solid": true
+  },
+  "wall_yellow_top": {
+   "x": 48,
+   "y": 368,
    "variants": 1,
    "frames": 1,
    "kind": "plain",

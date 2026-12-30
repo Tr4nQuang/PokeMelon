@@ -1,0 +1,106 @@
+{
+ "title": "Igloo",
+ "indoor": true,
+ "legend": {
+  "x": "room_dark",
+  ".": "floor_snow"
+ },
+ "ground": [
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "xxxxxx..xxxxx"
+ ],
+ "objects": [
+  {
+   "name": "igloo_shell",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "name": "rug_fur_white",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "name": "bed_fur",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "name": "bed_fur",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "name": "fire_bowl",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "name": "sled",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "name": "berry_basket",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 9
+  }
+ ],
+ "people": [
+  {
+   "id": "igloo_2_father",
+   "name": "Papa Pinecone",
+   "sprite": "skier",
+   "x": 5,
+   "y": 4,
+   "facing": "down",
+   "move": "look",
+   "lines": [
+    "Snow blocks keep the wind out, and one small fire is enough. Nobody believes me until they come in."
+   ]
+  },
+  {
+   "id": "igloo_2_kid",
+   "name": "Little Lingon",
+   "sprite": "girl",
+   "x": 8,
+   "y": 5,
+   "facing": "left",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "A SNORUNT looked into our igloo yesterday. I think it wanted to move in!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 9,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 8,
+  "facing": "up"
+ }
+}
