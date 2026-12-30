@@ -5,58 +5,64 @@
   "t": "wall_cream_top",
   "b": "wall_cream",
   "s": "floor_wood_shade",
-  ".": "floor_wood"
+  ".": "floor_wood",
+  "l": "wall_cream_left",
+  "r": "wall_cream_right",
+  "u": "wall_cream_bottom",
+  "m": "wall_cream_corner_left",
+  "n": "wall_cream_corner_right"
  },
  "ground": [
-  "tttttttttttt",
-  "bbbbbbbbbbbb",
-  "ssssssssssss",
-  "............",
-  "............",
-  "............",
-  "............",
-  "............",
-  "............"
+  "lttttttttttttr",
+  "lbbbbbbbbbbbbr",
+  "lssssssssssssr",
+  "l............r",
+  "l............r",
+  "l............r",
+  "l............r",
+  "l............r",
+  "l............r",
+  "muuuuu..uuuuun"
  ],
  "objects": [
   {
    "name": "window_red",
-   "x": 1,
+   "x": 2,
    "y": 1
   },
   {
    "name": "painting_melon",
-   "x": 5,
+   "x": 6,
    "y": 1
   },
   {
    "name": "window_red",
-   "x": 7,
+   "x": 8,
    "y": 1
   },
   {
    "name": "clock",
-   "x": 4,
+   "x": 5,
    "y": 1
   },
   {
    "name": "kitchen",
-   "x": 0,
+   "x": 1,
    "y": 2
   },
   {
    "name": "fridge",
-   "x": 3,
+   "x": 4,
    "y": 2
   },
   {
    "name": "bookshelf",
-   "x": 9,
+   "x": 10,
    "y": 2
   },
   {
    "name": "stairs_up",
-   "x": 10,
+   "x": 11,
    "y": 4,
    "lines": [
     "Your room is upstairs. The bed is not made..."
@@ -64,41 +70,41 @@
   },
   {
    "name": "rug_melon",
-   "x": 4,
+   "x": 5,
    "y": 6
   },
   {
    "name": "table",
-   "x": 5,
-   "y": 5,
+   "x": 9,
+   "y": 6,
    "lines": [
     "Mom made breakfast: melon toast!"
    ]
   },
   {
    "name": "tv",
-   "x": 0,
+   "x": 1,
    "y": 5
   },
   {
    "name": "sofa_green",
-   "x": 0,
+   "x": 1,
    "y": 7
   },
   {
    "name": "plant_pot",
-   "x": 11,
+   "x": 12,
    "y": 8
   },
   {
    "name": "flower_vase",
-   "x": 11,
+   "x": 12,
    "y": 6
   },
   {
    "name": "door_mat",
-   "x": 5,
-   "y": 8
+   "x": 6,
+   "y": 9
   }
  ],
  "people": [
@@ -106,7 +112,7 @@
    "id": "player_house_mom",
    "name": "Mom",
    "sprite": "woman",
-   "x": 4,
+   "x": 5,
    "y": 4,
    "facing": "down",
    "move": "look",
@@ -118,19 +124,19 @@
  ],
  "doors": [
   {
-   "x": 5,
-   "y": 8,
+   "x": 6,
+   "y": 9,
    "map": "back"
   },
   {
-   "x": 6,
-   "y": 8,
+   "x": 7,
+   "y": 9,
    "map": "back"
   }
  ],
  "spawn": {
-  "x": 5,
-  "y": 7,
+  "x": 6,
+  "y": 8,
   "facing": "up"
  }
 }
