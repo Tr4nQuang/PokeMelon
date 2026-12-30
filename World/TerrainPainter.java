@@ -5,6 +5,7 @@ import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.IntPredicate;
 
 /**
  * Draws the ground of one map: picks the right edge and corner pieces where two grounds meet,
@@ -21,6 +22,22 @@ public class TerrainPainter {
     private static final int CLIFF_RIGHT = 3;
     private static final int CLIFF_SINGLE = 4;
     private static final int CLIFF_LIP = 5;
+
+    // The columns of the foam pictures
+    private static final int FOAM_MIDDLE = 0;
+    private static final int FOAM_LEFT = 1;
+    private static final int FOAM_RIGHT = 2;
+    private static final int FOAM_SINGLE = 3;
+
+    private static final String WATER = "water";       // the names of two families
+    private static final String LAVA = "lava";
+
+    // How deep a water is
+    private static final int NO_WATER = -1;
+    private static final int TIDAL = 0;
+    private static final int SHALLOW = 1;
+    private static final int NORMAL = 2;
+    private static final int DEEP = 3;
 
     // The 8 neighbours, clockwise from north: the order of the bits in TerrainArt.getColumn
     private static final int[] NEAR_X = {0, 1, 1, 1, 0, -1, -1, -1};
@@ -109,19 +126,32 @@ public class TerrainPainter {
             return getMissingPicture();
         }
         String under = layer == ground ? getGroundBelow(tileX, tileY, art) : null;
+        if (art.onLand != null && isLand(tileX, tileY + 1, art)) {      // the end of a dock lies flat on the beach
+            under = getName(ground, tileX, tileY + 1);
+            art = TerrainArt.get(art.onLand);
+        }
         TerrainArt moving = art.frames > 1 || under == null ? art : TerrainArt.get(under);
-        int frame = moving.frames > 1 ? (int) (timeMs / moving.ms % moving.frames) : 0;
+        int frame = getFrame(moving, timeMs);
+        String foam = layer == ground ? getFoam(tileX, tileY) : null;
+        int foamFrame = foam == null ? 0 : getFrame(TerrainArt.get(foam), timeMs);
 
-        String key = (layer == ground ? "g" : "o") + tileX + "," + tileY + "," + frame;
+        String key = (layer == ground ? "g" : "o") + tileX + "," + tileY + "," + frame + "," + foamFrame;
         BufferedImage cell = finishedCells.get(key);
         if (cell == null) {
             cell = new BufferedImage(TILE, TILE, BufferedImage.TYPE_INT_ARGB);
             Graphics2D g = cell.createGraphics();
             buildCell(g, layer, tileX, tileY, name, art, under, frame);
+            if (foam != null) {
+                drawFoam(g, tileX, tileY, TerrainArt.get(foam), foamFrame);
+            }
             g.dispose();
             finishedCells.put(key, cell);
         }
         return cell;
+    }
+
+    private static int getFrame(TerrainArt art, long timeMs) {
+        return art.frames > 1 ? (int) (timeMs / art.ms % art.frames) : 0;
     }
 
     private void buildCell(Graphics2D g, String[][] layer, int x, int y, String name, TerrainArt art, String under, int frame) {
@@ -141,7 +171,7 @@ public class TerrainPainter {
 
         BufferedImage body = getFullTile(name, x, y, frame);
         if (layer == ground) {
-            mixWaters(body, x, y, name, art, frame);
+            mixWaters(body, x, y, name, frame);
         }
         String style = getEdgeStyle(art, under);
         if (style == null) {
@@ -149,6 +179,28 @@ public class TerrainPainter {
         } else {
             drawWithEdge(g, body, style, getColumn(test), frame);
         }
+    }
+
+    // ==================== Foam under a waterfall ====================
+
+    // White water covers the foot of a fall and the water in front of it
+    private String getFoam(int x, int y) {
+        if (isWaterfall(x, y)) {
+            return isWaterfall(x, y + 1) || !WATER.equals(getFamily(ground, x, y + 1)) ? null : "waterfall_foam_top";
+        }
+        return isWaterfall(x, y - 1) && WATER.equals(getFamily(ground, x, y)) ? "waterfall_foam" : null;
+    }
+
+    private void drawFoam(Graphics2D g, int x, int y, TerrainArt foam, int frame) {
+        int fallY = isWaterfall(x, y) ? y : y - 1;
+        boolean hasLeft = isWaterfall(x - 1, fallY);
+        boolean hasRight = isWaterfall(x + 1, fallY);
+        int column = hasLeft && hasRight ? FOAM_MIDDLE : hasRight ? FOAM_LEFT : hasLeft ? FOAM_RIGHT : FOAM_SINGLE;
+        g.drawImage(cut(foam.sheet, foam.x + column * TILE, foam.y + frame * TILE), 0, 0, null);
+    }
+
+    private boolean isWaterfall(int x, int y) {
+        return "waterfall".equals(getName(ground, x, y));
     }
 
     // ==================== Cliffs ====================
@@ -188,7 +240,7 @@ public class TerrainPainter {
 
     // A waterfall runs down a cliff, so it counts as a part of it
     private boolean isCliff(int x, int y, String family) {
-        return family.equals(getFamily(ground, x, y)) || "waterfall".equals(getName(ground, x, y));
+        return family.equals(getFamily(ground, x, y)) || isWaterfall(x, y);
     }
 
     private boolean isCliffFace(int x, int y, String family) {
@@ -206,14 +258,20 @@ public class TerrainPainter {
 
     // ==================== Edges ====================
 
-    // The ground that shows through at the edge of this one: the strongest neighbour that is weaker than it
+    // The ground that shows through at the edge of this one: the strongest neighbour that is weaker than it.
+    // Lava cools on the rock, so water is only used there when nothing else is near
     private String getGroundBelow(int x, int y, TerrainArt art) {
+        String onRock = art.family.equals(LAVA) ? getStrongestBelow(x, y, art, WATER) : null;
+        return onRock != null ? onRock : getStrongestBelow(x, y, art, null);
+    }
+
+    private String getStrongestBelow(int x, int y, TerrainArt art, String skippedFamily) {
         String below = null;
         int highest = -1;
         for (int i = 0; i < NEAR_X.length; i++) {
             String name = getName(ground, x + NEAR_X[i], y + NEAR_Y[i]);
             TerrainArt near = name == null ? null : TerrainArt.get(name);
-            if (near != null && near.priority < art.priority && near.priority > highest && !near.family.equals(art.family)) {
+            if (near != null && near.priority < art.priority && near.priority > highest && !near.family.equals(art.family) && !near.family.equals(skippedFamily)) {
                 below = name;
                 highest = near.priority;
             }
@@ -226,7 +284,16 @@ public class TerrainPainter {
         if (near == null) {
             return false;
         }
+        if (art.flush != null && art.flush.contains(getName(layer, x, y))) {
+            return true;
+        }
         return near.family.equals(art.family) || (layer == ground && near.priority >= art.priority);
+    }
+
+    // Can this ground carry the end of a dock?
+    private boolean isLand(int x, int y, TerrainArt dock) {
+        String family = getFamily(ground, x, y);
+        return family != null && !family.equals(WATER) && !family.equals(LAVA) && !family.equals(dock.family);
     }
 
     private String getEdgeStyle(TerrainArt art, String under) {
@@ -255,26 +322,47 @@ public class TerrainPainter {
         g.drawImage(cut(edge.sheet, column * TILE, row + TILE), 0, 0, null);
     }
 
-    // Shallow, normal and deep water flow into each other without a shore
-    private void mixWaters(BufferedImage body, int x, int y, String name, TerrainArt art, int frame) {
-        for (String other : new String[] {"water", "shallow_water"}) {
-            TerrainArt otherArt = TerrainArt.get(other);
-            TerrainArt.Edge mix = TerrainArt.getEdge("mix_" + other);
-            if (mix == null || otherArt == null || looksLike(name, other) || !otherArt.family.equals(art.family) || otherArt.priority >= art.priority) {
-                continue;
-            }
-            int column = getColumn((dx, dy) -> !looksLike(getName(ground, x + dx, y + dy), other));
-            if (column != TerrainArt.getColumn(ALL_NEIGHBOURS)) {
-                Graphics2D g = body.createGraphics();
-                g.drawImage(cut(mix.sheet, column * TILE, mix.y + frame % mix.frames * TILE), 0, 0, null);
-                g.dispose();
-            }
+    // Waters of different depth flow into each other without a shore. Between deep and shallow water
+    // there is always a rim of normal water
+    private void mixWaters(BufferedImage body, int x, int y, String name, int frame) {
+        int depth = getDepth(name);
+        if (depth == NO_WATER || depth == NORMAL) {
+            return;
+        }
+        if (depth == TIDAL) {
+            mixWater(body, x, y, "shallow_water", near -> near == SHALLOW, frame);
+        }
+        mixWater(body, x, y, WATER, near -> depth == DEEP ? near != NO_WATER && near < DEEP : near >= NORMAL, frame);
+    }
+
+    private void mixWater(BufferedImage body, int x, int y, String other, IntPredicate isOther, int frame) {
+        TerrainArt.Edge mix = TerrainArt.getEdge("mix_" + other);
+        int column = getColumn((dx, dy) -> !isOther.test(getDepth(getName(ground, x + dx, y + dy))));
+        if (mix != null && column != TerrainArt.getColumn(ALL_NEIGHBOURS)) {
+            Graphics2D g = body.createGraphics();
+            g.drawImage(cut(mix.sheet, column * TILE, mix.y + frame % mix.frames * TILE), 0, 0, null);
+            g.dispose();
         }
     }
 
-    // Reeds stand in shallow water, so there is no change of colour between the two
-    private static boolean looksLike(String name, String water) {
-        return water.equals(name) || (water.equals("shallow_water") && "reed_shallows".equals(name));
+    private static int getDepth(String name) {
+        if (name == null) {
+            return NO_WATER;
+        }
+        switch (name) {
+            case "tidal_flat":
+                return TIDAL;
+            case "shallow_water":
+            case "reed_shallows":        // reeds stand in shallow water
+                return SHALLOW;
+            case "water":
+            case "waterfall":
+                return NORMAL;
+            case "deep_water":
+                return DEEP;
+            default:
+                return NO_WATER;
+        }
     }
 
     // ==================== Small helpers ====================
