@@ -6,6 +6,7 @@
  * Method Descriptions:
  * ChoiceScreen: Creates the question. Without a question (null), only the box with the answers is shown
  * setStart: Changes which answer is selected at the beginning (for example "No" for a dangerous question)
+ * putInTextBox: Shows the answers inside the text box, next to a short question, so they cover nothing above it
  * update: Moves the cursor. A selects an answer, B cancels. The number of the answer goes to whenDone (0 is the first one, CANCELLED is -1)
  **/
 
@@ -36,11 +37,15 @@ public class ChoiceScreen extends GameScreen
     public static final int NO = 1;
 
     private static final int ROW = 14;      // height of an answer
+    private static final int RIGHT = 314;   // right side of the answers
+    private static final int FRAME = 6;     // space for the frame of the text box
+    private static final int BOTTOM = 234;    // lowest line of the answers when nothing is below them
 
     private final String[] question;        // lines of the question (null if there is no question)
     private final String[] options;
     private final IntConsumer whenDone;
     private final MenuCursor cursor;
+    private boolean isInTextBox = false;    // answers are normally above the text box
 
 
     // -------------------- CONSTRUCTORS -------------------- //
@@ -58,6 +63,12 @@ public class ChoiceScreen extends GameScreen
     public ChoiceScreen setStart (int index)
     {
         this.cursor.setIndex(index);
+        return this;
+    }
+
+    public ChoiceScreen putInTextBox ()
+    {
+        this.isInTextBox = true;
         return this;
     }
 
@@ -96,7 +107,7 @@ public class ChoiceScreen extends GameScreen
     public void draw (Graphics2D g)
     {
 
-        int bottom = 234;
+        int bottom = BOTTOM;
 
         if (this.question != null)
         {
@@ -105,7 +116,7 @@ public class ChoiceScreen extends GameScreen
             {
                 PixelFont.drawShadow(g, this.question[i], DialogScreen.BOX_X + 14, DialogScreen.BOX_Y + 13 + i * DialogScreen.LINE_STEP, UiBox.TEXT, UiBox.TEXT_SHADOW);
             }
-            bottom = DialogScreen.BOX_Y - 2;
+            if (!this.isInTextBox) bottom = DialogScreen.BOX_Y - 2;
         }
 
         // the box is as wide as the longest answer
@@ -114,8 +125,15 @@ public class ChoiceScreen extends GameScreen
 
         int w = width + 36;
         int h = this.options.length * ROW + 14;
-        int x = 314 - w;
+        int x = RIGHT - w;
         int y = bottom - h;
+
+        // moves the answers away from the frame of the text box
+        if (this.isInTextBox)
+        {
+            x -= FRAME;
+            y = DialogScreen.BOX_Y + (DialogScreen.BOX_H - h) / 2;
+        }
 
         UiBox.drawBox(g, x, y, w, h);
 
