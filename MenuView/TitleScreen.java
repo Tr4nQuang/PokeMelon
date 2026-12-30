@@ -170,6 +170,8 @@ public class TitleScreen extends GameScreen
             return;
         }
 
+        if (game.screens.getTop() != this) return; // a question is open => hide the menu behind it
+
         int h = this.options.size() * 15 + 15;
         int y = 232 - h;
         UiBox.drawBox(g, 110, y, 100, h);
