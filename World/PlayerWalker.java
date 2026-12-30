@@ -16,6 +16,7 @@
  * settle: Moves a little bit towards the nearest cell (while a trainer is coming)
  * updateJump: Moves a little bit while jumping. Returns true in the update in which the player lands
  * stand: Stops the walking animation
+ * getLastDistance: Returns how many pixels the player walked in this update
  * isOn: Checks if the player covers a part of a cell
  **/
 
@@ -47,6 +48,7 @@ public class PlayerWalker extends Walker
 
     private boolean isWalking = false;      // has moved in this update
     private int walkedPixels = 0;           // for the walking animation
+    private int lastDistance = 0;           // pixels that the player walked in this update
     private int restTime = REST_TIME;       // updates since the player walked
     private int turnTime = 0;
     private Facing lastDirection = null;    // the direction key that was pressed last
@@ -172,6 +174,7 @@ public class PlayerWalker extends Walker
 
         this.isWalking = true;
         this.walkedPixels += distance;
+        this.lastDistance = distance;
         this.restTime = 0;
         updateCell();
 
@@ -238,6 +241,7 @@ public class PlayerWalker extends Walker
     public void stand ()
     {
         this.isWalking = false;
+        this.lastDistance = 0;
         if (this.restTime > 0) this.walkedPixels = (this.walkedPixels + TILE - 1) / TILE * TILE; // start with the other foot next time
     }
 
@@ -260,6 +264,11 @@ public class PlayerWalker extends Walker
 
     // -------------------- GETTERS -------------------- //
 
+
+    public int getLastDistance ()
+    {
+        return this.lastDistance;
+    }
 
     @Override
     public boolean isMoving ()
