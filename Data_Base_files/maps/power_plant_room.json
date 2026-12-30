@@ -1,0 +1,169 @@
+{
+ "title": "Power Plant",
+ "indoor": true,
+ "legend": {
+  "t": "wall_metal_top",
+  "b": "wall_metal",
+  "s": "floor_metal_in_shade",
+  ".": "floor_metal_in"
+ },
+ "ground": [
+  "tttttttttttttttt",
+  "bbbbbbbbbbbbbbbb",
+  "ssssssssssssssss",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................"
+ ],
+ "objects": [
+  {
+   "name": "wall_pipes",
+   "x": 0,
+   "y": 1
+  },
+  {
+   "name": "wall_screen",
+   "x": 4,
+   "y": 1,
+   "lines": [
+    "Power: 100%. Everything is fine."
+   ]
+  },
+  {
+   "name": "wall_pipes",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "wall_screen",
+   "x": 12,
+   "y": 1,
+   "lines": [
+    "The bars go up when a Pokémon sneezes on the roof."
+   ]
+  },
+  {
+   "name": "generator_in",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "name": "generator_in",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "name": "generator_in",
+   "x": 9,
+   "y": 4
+  },
+  {
+   "name": "control_desk",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "name": "control_desk",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "name": "pc",
+   "x": 15,
+   "y": 3,
+   "action": null,
+   "lines": [
+    "The computer shows: POWER 100%, PIKACHU ON THE ROOF: 3"
+   ]
+  },
+  {
+   "name": "crate_in",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "name": "crate_in",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "name": "barrel_in",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "name": "barrel_in",
+   "x": 14,
+   "y": 10
+  },
+  {
+   "name": "crate_in",
+   "x": 0,
+   "y": 9
+  },
+  {
+   "name": "table",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "name": "stool_blue",
+   "x": 4,
+   "y": 8
+  },
+  {
+   "name": "door_mat",
+   "x": 7,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "id": "power_plant_room_engineer",
+   "name": "Engineer",
+   "sprite": "worker",
+   "x": 12,
+   "y": 5,
+   "facing": "right",
+   "move": "look",
+   "lines": [
+    "Careful, do not touch anything! ELECTRIC Pokémon love this place, because the air is full of energy."
+   ]
+  },
+  {
+   "id": "power_plant_room_worker",
+   "name": "Worker",
+   "sprite": "worker",
+   "x": 6,
+   "y": 7,
+   "facing": "down",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "Follow the road to the south, and it gets hot: that is Guava Volcano."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 7,
+   "y": 10,
+   "map": "back"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 7,
+  "y": 9,
+  "facing": "up"
+ }
+}

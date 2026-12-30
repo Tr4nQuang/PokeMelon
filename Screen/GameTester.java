@@ -93,6 +93,13 @@ public class GameTester
 
         String command = words[0];
 
+        // some species are not in the data base
+        if ((command.equals("wild") || command.equals("add")) && this.game.pokedex.getPokemon(Integer.parseInt(words[1])) == null)
+        {
+            System.out.println("There is no Pokemon with the id " + words[1]);
+            return;
+        }
+
         if (command.equals("title")) this.game.screens.replaceAll(new TitleScreen(this.game));
 
         else if (command.equals("newgame"))

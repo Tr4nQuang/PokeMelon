@@ -1,0 +1,136 @@
+{
+ "title": "Your House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_cream_top",
+  "b": "wall_cream",
+  "s": "floor_wood_shade",
+  ".": "floor_wood"
+ },
+ "ground": [
+  "tttttttttttt",
+  "bbbbbbbbbbbb",
+  "ssssssssssss",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............",
+  "............"
+ ],
+ "objects": [
+  {
+   "name": "window_red",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "painting_melon",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "name": "window_red",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "name": "clock",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "kitchen",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "name": "fridge",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "bookshelf",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "name": "stairs_up",
+   "x": 10,
+   "y": 4,
+   "lines": [
+    "Your room is upstairs. The bed is not made..."
+   ]
+  },
+  {
+   "name": "rug_melon",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "name": "table",
+   "x": 5,
+   "y": 5,
+   "lines": [
+    "Mom made breakfast: melon toast!"
+   ]
+  },
+  {
+   "name": "tv",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "name": "sofa_green",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "name": "plant_pot",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "name": "flower_vase",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "name": "door_mat",
+   "x": 5,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "player_house_mom",
+   "name": "Mom",
+   "sprite": "woman",
+   "x": 4,
+   "y": 4,
+   "facing": "down",
+   "move": "look",
+   "lines": [
+    "{player}! Every trainer leaves home one day. I am proud of you!",
+    "If your Pokémon are tired, visit a Pokémon Centre. And eat fruit!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 5,
+  "y": 7,
+  "facing": "up"
+ }
+}

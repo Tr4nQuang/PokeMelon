@@ -71,7 +71,7 @@ public class RevivingItem extends Item
         // if pokemon have not been fainted yet, cannot use revive item
         if (playerPokemon.getHp() > 0)
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is not fainted!");
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is not fainted!");
             return false;
         }
 

@@ -72,28 +72,28 @@ public class CaptureItem extends Item
         // if battle is not against wild pokemon, cannot use capture item
         if (!battle.getIsWildPokemon())
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " on trainer's pokemon!");
+            ui.itemRefused(this, wildPokemon, "Cannot use " + super.getName() + " on trainer's pokemon!");
             return false;
         }
 
         // if player is NOT in battle, cannot use capture item
         if (!battle.checkBattleStatus())
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " because there is no target!");
+            ui.itemRefused(this, wildPokemon, "Cannot use " + super.getName() + " because there is no target!");
             return false;
         }
 
         // if wild pokemon does not exist => cannot use capturing item on it
         if (wildPokemon == null)
         {
-            ui.itemRefused(this, "Wild Pokemon does not exist!");
+            ui.itemRefused(this, wildPokemon, "Wild Pokemon does not exist!");
             return false;
         }
 
         // if pokemon is fainted, cannot use capturing item on it
         if (wildPokemon.getHp() == 0)
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + wildPokemon.getName() + " because it is fainted!");
+            ui.itemRefused(this, wildPokemon, "Cannot use " + super.getName() + " on " + wildPokemon.getName() + " because it is fainted!");
             return false;
         }
 
