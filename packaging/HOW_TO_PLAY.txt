@@ -1,0 +1,45 @@
+POKEMELON
+=========
+
+A game made by a student for fun. It is free.
+It is a fan game, and it is not connected to Nintendo or The Pokemon Company.
+
+
+HOW TO START ON WINDOWS
+-----------------------
+1. Right-click the downloaded zip and choose "Extract All". (The game does not start from inside of the zip.)
+2. Open the new PokeMelon folder and double-click PokeMelon.exe.
+3. If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
+
+
+HOW TO START ON A MAC
+---------------------
+1. Double-click the downloaded zip, if there is no PokeMelon app next to it yet.
+2. Double-click PokeMelon. The Mac says that it cannot check the app. Click "Done" (not "Move to Trash").
+3. Open System Settings > Privacy & Security, scroll down, and click "Open Anyway" next to PokeMelon.
+4. Confirm with "Open Anyway" and your password or fingerprint.
+
+If the app does not open at all, you may have the wrong download.
+Apple menu > About This Mac: "Chip Apple M..." needs AppleSilicon, "Processor Intel" needs Intel.
+
+
+The warning appears because the game is not from a paid developer account. You only have to do this once.
+
+
+KEYS
+----
+Arrow keys or W A S D   walk, move the cursor
+Z, Enter or Space       talk, choose
+X, Backspace or Escape  go back
+M, Tab or Escape        open the menu
+Shift (hold)            run
+
+
+GOOD TO KNOW
+------------
+- The first time, the game downloads the pictures of the Pokemon from pokeapi.co. Without internet, it shows simple pictures instead.
+- Use "Save" in the menu before you close the game.
+- The saved game is not inside of the app, so it is still there after you download a newer version:
+    Windows: press Windows + R and type  %APPDATA%\PokeMelon
+    Mac:     in Finder, press Cmd + Shift + G and type  ~/Library/Application Support/PokeMelon
+- To remove everything, delete the game and that folder.

@@ -18,6 +18,8 @@ import java.util.HashMap;
 
 import javax.imageio.ImageIO;
 
+import Engine.GameFiles;
+
 
 public class UiImages
 {
@@ -36,7 +38,7 @@ public class UiImages
 
             try
             {
-                image = ImageIO.read(new File(FOLDER + name + ".png"));
+                image = ImageIO.read(GameFiles.getGameFile(FOLDER + name + ".png"));
             }
 
             catch (Exception e)

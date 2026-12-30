@@ -1,0 +1,85 @@
+# Makes the downloads for friends: one for Windows, one for new Macs (Apple chip) and one for old Macs (Intel)
+#
+# On a pull request that changes the packaging: only builds and tests them
+# Actions tab > "Make the downloads" > Run workflow: also puts them into a DRAFT release. Only you can see a draft, until you press "Publish release"
+
+name: Make the downloads
+
+on:
+  pull_request:
+    paths: ["packaging/**", ".github/workflows/package.yml", "Engine/GameFiles.java"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version number, for example 1.0.0 (use a higher one every time)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.system }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: windows-2025,   name: PokeMelon-Windows }
+          - { system: macos-15,       name: PokeMelon-Mac-AppleSilicon }
+          - { system: macos-15-intel, name: PokeMelon-Mac-Intel }
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ inputs.version || '1.0.0' }}
+      NAME: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Build
+        run: bash packaging/build.sh "$VERSION" "$NAME"
+      - name: Test
+        run: bash packaging/test.sh "$NAME"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: packaging/output/${{ matrix.name }}.zip
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-pictures-${{ matrix.name }}
+          path: packaging/output/screens
+          retention-days: 7
+
+  draft:
+    name: Draft release
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: PokeMelon-*
+          path: downloads
+          merge-multiple: true
+      - name: Make the draft
+        run: gh release create "v$VERSION" downloads/*.zip --draft --target "$GITHUB_SHA" --title "PokeMelon $VERSION" --notes-file packaging/RELEASE_NOTES.md

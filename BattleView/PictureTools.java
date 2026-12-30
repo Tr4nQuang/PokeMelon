@@ -19,6 +19,8 @@ import java.util.HashMap;
 
 import javax.imageio.ImageIO;
 
+import Engine.GameFiles;
+
 
 public class PictureTools
 {
@@ -55,7 +57,7 @@ public class PictureTools
 
         try
         {
-            picture = ImageIO.read(new File(FOLDER + name + ".png"));
+            picture = ImageIO.read(GameFiles.getGameFile(FOLDER + name + ".png"));
         }
         catch (IOException e)
         {

@@ -44,8 +44,8 @@ public class FileManager {
 
     private static final String FLAGS_START = "flags:"; // how the last line of the save file starts
 
-    File saveFile = new File("player_save.txt");
-    File newFile = new File("player_save.txt.tmp"); // a new save is written here first
+    File saveFile = GameFiles.getPlayerFile("player_save.txt");
+    File newFile = GameFiles.getPlayerFile("player_save.txt.tmp"); // a new save is written here first
 
 
     // -------------------- HELPERS -------------------- //
@@ -213,9 +213,9 @@ public class FileManager {
 
         // find a name that is not used yet
         int number = 1;
-        while (new File("player_save_damaged_" + number + ".txt").exists()) number++;
+        while (GameFiles.getPlayerFile("player_save_damaged_" + number + ".txt").exists()) number++;
 
-        File damagedFile = new File("player_save_damaged_" + number + ".txt");
+        File damagedFile = GameFiles.getPlayerFile("player_save_damaged_" + number + ".txt");
 
         if (saveFile.renameTo(damagedFile)) return damagedFile.getName();
         return null;

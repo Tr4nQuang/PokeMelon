@@ -23,6 +23,8 @@ import javax.imageio.ImageIO;
 
 import com.google.gson.*;
 
+import Engine.GameFiles;
+
 
 public class Assets
 {
@@ -74,7 +76,7 @@ public class Assets
 
         try
         {
-            BufferedImage file = new File(path).exists() ? ImageIO.read(new File(path)) : null;
+            BufferedImage file = GameFiles.getGameFile(path).exists() ? ImageIO.read(GameFiles.getGameFile(path)) : null;
 
             // copy it into the format that Java draws the fastest
             if (file != null)
@@ -100,9 +102,9 @@ public class Assets
     public static JsonObject readJson (String path)
     {
 
-        if (!new File(path).exists()) return null;
+        if (!GameFiles.getGameFile(path).exists()) return null;
 
-        try (Reader reader = new InputStreamReader(new FileInputStream(path), StandardCharsets.UTF_8))
+        try (Reader reader = new InputStreamReader(new FileInputStream(GameFiles.getGameFile(path)), StandardCharsets.UTF_8))
         {
             return JsonParser.parseReader(reader).getAsJsonObject();
         }

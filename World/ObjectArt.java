@@ -13,6 +13,8 @@ import javax.imageio.ImageIO;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
+import Engine.GameFiles;
+
 /**
  * The picture of something that stands on the map (a tree, a house, a lamp), as described in objects.json.
  * Its footprint is the part that touches the ground. The picture can be higher than that,
@@ -57,13 +59,13 @@ public class ObjectArt {
     }
 
     private static void load(String folder) {
-        File file = new File(folder + "objects.json");
+        File file = GameFiles.getGameFile(folder + "objects.json");
         if (!file.exists()) {
             return;
         }
         try (FileReader reader = new FileReader(file, java.nio.charset.StandardCharsets.UTF_8)) {
             Map<String, ObjectArt> objects = new Gson().fromJson(reader, new TypeToken<Map<String, ObjectArt>>() { }.getType());
-            BufferedImage sheet = ImageIO.read(new File(folder + "objects.png"));
+            BufferedImage sheet = ImageIO.read(GameFiles.getGameFile(folder + "objects.png"));
             for (ObjectArt art : objects.values()) {
                 art.sheet = sheet;
             }

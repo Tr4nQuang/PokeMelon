@@ -29,6 +29,8 @@ import java.util.HashMap;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 
+import Engine.GameFiles;
+
 import Screen.PixelFont;
 
 
@@ -140,7 +142,7 @@ public class AreaMap
 
     public static boolean exists (String id)
     {
-        return new File(FOLDER + id + ".json").exists();
+        return GameFiles.getGameFile(FOLDER + id + ".json").exists();
     }
 
     public static AreaMap load (String id)
@@ -148,7 +150,7 @@ public class AreaMap
 
         if (!exists(id)) return null;
 
-        try (Reader reader = new InputStreamReader(new FileInputStream(FOLDER + id + ".json"), StandardCharsets.UTF_8))
+        try (Reader reader = new InputStreamReader(new FileInputStream(GameFiles.getGameFile(FOLDER + id + ".json")), StandardCharsets.UTF_8))
         {
             AreaMap map = new Gson().fromJson(reader, AreaMap.class);
             map.id = id;

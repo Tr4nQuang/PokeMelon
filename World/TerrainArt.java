@@ -11,6 +11,8 @@ import javax.imageio.ImageIO;
 
 import com.google.gson.Gson;
 
+import Engine.GameFiles;
+
 /**
  * One kind of ground or overlay (grass, water, a fence, ...), as described in terrain.json.
  * The pictures of all of them are in terrain.png next to it.
@@ -81,7 +83,7 @@ public class TerrainArt {
         }
         isLoaded = true;
         for (String folder : FOLDERS) {
-            File file = new File(folder + "terrain.json");
+            File file = GameFiles.getGameFile(folder + "terrain.json");
             if (file.exists()) {
                 load(folder, file);
             }
@@ -91,7 +93,7 @@ public class TerrainArt {
     private static void load(String folder, File file) {
         try (FileReader reader = new FileReader(file, java.nio.charset.StandardCharsets.UTF_8)) {
             TerrainFile data = new Gson().fromJson(reader, TerrainFile.class);
-            BufferedImage sheet = ImageIO.read(new File(folder + "terrain.png"));
+            BufferedImage sheet = ImageIO.read(GameFiles.getGameFile(folder + "terrain.png"));
             if (data.blob != null) {
                 blob = data.blob;
             }

@@ -28,6 +28,8 @@ import java.util.concurrent.*;
 
 import javax.imageio.ImageIO;
 
+import Engine.GameFiles;
+
 
 public class SpriteDownloader
 {
@@ -58,7 +60,7 @@ public class SpriteDownloader
     // name: "front/25" or "back/25"
     public File getCacheFile (String name)
     {
-        return new File(CACHE_FOLDER, name + ".png");
+        return GameFiles.getPlayerFile(CACHE_FOLDER + "/" + name + ".png");
     }
 
     public boolean isMissing (String name)

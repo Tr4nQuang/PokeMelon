@@ -11,7 +11,8 @@
 package BattleView;
 
 import java.awt.image.BufferedImage;
-import java.io.File;
+
+import Engine.GameFiles;
 
 
 public class TrainerPictures
@@ -24,7 +25,7 @@ public class TrainerPictures
     public static BufferedImage get (String character, String trainerName)
     {
 
-        if (character != null && new File("Assets/battle/trainer_" + character + ".png").exists()) return PictureTools.load("trainer_" + character);
+        if (character != null && GameFiles.getGameFile("Assets/battle/trainer_" + character + ".png").exists()) return PictureTools.load("trainer_" + character);
 
         int index = Math.floorMod(trainerName == null ? 0 : trainerName.hashCode(), DEFAULT_PICTURES.length);
         return PictureTools.load("trainer_" + DEFAULT_PICTURES[index]);
