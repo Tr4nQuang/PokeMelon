@@ -5,6 +5,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javax.imageio.ImageIO;
 
@@ -33,6 +34,8 @@ public class TerrainArt {
     String family;                  // members of a family have no hard edge between them
     String edge;                    // the usual edge style
     Map<String, String> edgeOn;     // another edge style on some grounds (water has a beach on sand)
+    List<String> flush;             // grounds it meets without an edge (the kerb is lowered at a crossing)
+    String onLand;                  // docks: the pictures to use where the dock ends on land
     String top;                     // cliffs: the ground on top
     Boolean solid;                  // missing = changes nothing
     boolean encounter;

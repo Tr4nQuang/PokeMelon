@@ -21,6 +21,9 @@ import com.google.gson.reflect.TypeToken;
 public class ObjectArt {
     private static final int TILE = 16;
     private static final char SOLID = '#';
+    private static final Color SHADOW = new Color(24, 34, 64, 80);
+    private static final int SHADOW_WIDTH = 6;       // how far a building's shadow reaches to the right
+    private static final int SHADOW_DEPTH = 4;       // and below its walls
     private static final Map<String, ObjectArt> ALL = new HashMap<>();
     private static boolean isLoaded = false;
 
@@ -31,6 +34,7 @@ public class ObjectArt {
     private int cols = 1, rows = 1;         // the footprint in tiles
     private String[] solid = {"#"};         // one text per footprint row, # = blocked
     private int[] door;                     // {column, row} in the footprint, or null
+    private int[] shadow;                   // {left, right, bottom, height} of the walls in the picture, or null
     private boolean flat;                   // drawn on the ground, under people
     private boolean counter;                // you can talk to the person behind it
     private String[] lines;
@@ -80,7 +84,23 @@ public class ObjectArt {
         int left = screenX + (cols * TILE - w) / 2;
         int top = screenY + rows * TILE - h;
         int sheetX = x + frame * w;
+        if (shadow != null) {
+            drawShadow(g, left + shadow[0], left + shadow[1], top + shadow[2], shadow[3]);
+        }
         g.drawImage(sheet, left, top, left + w, top + h, sheetX, y, sheetX + w, y + h, null);
+    }
+
+    // The light comes from the top left, so the shadow lies on the right side and below the front wall
+    private void drawShadow(Graphics2D g, int wallLeft, int wallRight, int wallBottom, int height) {
+        g.setColor(SHADOW);
+        for (int i = 0; i < SHADOW_WIDTH; i++) {
+            int top = wallBottom - height + i;
+            g.fillRect(wallRight + i, top, 1, wallBottom - top);
+        }
+        for (int i = 0; i < SHADOW_DEPTH; i++) {
+            int end = i < SHADOW_DEPTH - 1 ? SHADOW_WIDTH : SHADOW_WIDTH - 1;
+            g.fillRect(wallLeft + 1 + i, wallBottom + i, wallRight + end - wallLeft - 1 - i, 1);
+        }
     }
 
     public int getCols() {
