@@ -600,8 +600,8 @@ public class Pokemon {
     public void evolveUp (Pokedex pokedex, Scanner scan)
     {
 
-        // if pokemon has next evolution & it satisfies the required level => Pokemon will evolute
-        if (this.level >= this.evolutionLevel)
+        // if pokemon has next evolution (evolution level is -1 when there is none) & it satisfies the required level => Pokemon will evolute
+        if (this.evolutionLevel > 0 && this.level >= this.evolutionLevel)
         {
 
             // display messages
