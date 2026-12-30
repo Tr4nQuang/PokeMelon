@@ -96,7 +96,7 @@
  "people": [
   {
    "id": "cabin_room_hiker",
-   "name": "Hiker",
+   "name": "Hiker Hawthorn",
    "sprite": "hiker",
    "x": 8,
    "y": 4,
@@ -104,7 +104,7 @@
    "move": "look",
    "lines": [
     "Brrr! Warm yourself at the fire. The ICE Pokémon outside do not feel the cold.",
-    "Rock Pokémon are tough. Bring WATER or GRASS moves!"
+    "The way down leads south to Berry Forest. It is warmer there, and the food is better."
    ]
   }
  ],

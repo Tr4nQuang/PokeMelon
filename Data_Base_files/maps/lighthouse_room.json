@@ -107,16 +107,16 @@
  ],
  "people": [
   {
-   "id": "lighthouse_room_keeper",
-   "name": "Lighthouse Keeper",
-   "sprite": "sailor",
+   "id": "lighthouse_room_apprentice",
+   "name": "Apprentice Pia",
+   "sprite": "lass",
    "x": 8,
    "y": 4,
-   "facing": "right",
+   "facing": "left",
    "move": "stand",
    "lines": [
-    "Every night I light the lamp. Even LAPRAS follows it home.",
-    "South of the harbor lies Coconut Ocean. The bus can take you there."
+    "The keeper is outside, so I am in charge of the lamp. Even LAPRAS follows it home.",
+    "South of the harbor lies Coconut Ocean. You can walk along the pier or take the bus."
    ]
   }
  ],

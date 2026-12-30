@@ -1,0 +1,135 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_yellow_top",
+  "b": "wall_yellow",
+  "s": "floor_red_tile_shade",
+  ".": "floor_red_tile",
+  "l": "wall_yellow_left",
+  "r": "wall_yellow_right",
+  "u": "wall_yellow_bottom",
+  "m": "wall_yellow_corner_left",
+  "n": "wall_yellow_corner_right"
+ },
+ "ground": [
+  "lttttttttttttr",
+  "lbbbbbbbbbbbbr",
+  "lssssssssssssr",
+  "l............r",
+  "l............r",
+  "l............r",
+  "l............r",
+  "l............r",
+  "muuuuu..uuuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_red",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "window_red",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "name": "kitchen",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "kitchen",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "name": "fridge",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "name": "shelf_herbs",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "name": "crate_in",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "name": "rug_orange",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "name": "table",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "name": "chair",
+   "x": 2,
+   "y": 5
+  },
+  {
+   "name": "chair",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "name": "berry_basket",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "fruit_stand_persimmon",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "name": "barrel_in",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "fruit_house_3_cook",
+   "name": "Chef Pomelo",
+   "sprite": "cook",
+   "x": 6,
+   "y": 4,
+   "facing": "up",
+   "move": "look",
+   "lines": [
+    "My soup needs kiwis from the north, berries from the west and coconuts from the far south.",
+    "And a melon. Always a melon."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

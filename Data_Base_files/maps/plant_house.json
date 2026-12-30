@@ -1,0 +1,131 @@
+{
+ "title": "Workers' House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_white_top",
+  "b": "wall_white",
+  "s": "floor_metal_in_shade",
+  ".": "floor_metal_in",
+  "l": "wall_white_left",
+  "r": "wall_white_right",
+  "u": "wall_white_bottom",
+  "m": "wall_white_corner_left",
+  "n": "wall_white_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_blue",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "wall_screen",
+   "x": 5,
+   "y": 1,
+   "lines": [
+    "The screen shows the lunch menu. Today: toast. Tomorrow: toast."
+   ]
+  },
+  {
+   "name": "window_blue",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "shelf_bulbs",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "shelf_bulbs",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "computer",
+   "x": 8,
+   "y": 2,
+   "lines": [
+    "Somebody is writing an e-mail: \"Dear roof, please stop sparking.\""
+   ]
+  },
+  {
+   "name": "fridge",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "name": "rug_yellow",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "name": "bed_blue",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "name": "table",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "name": "stool_blue",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "name": "floor_lamp",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "plant_house_engineer",
+   "name": "Engineer Endive",
+   "sprite": "engineer",
+   "x": 6,
+   "y": 4,
+   "facing": "down",
+   "move": "look",
+   "lines": [
+    "ELECTRIC and STEEL Pokémon live between the machines. GROUND moves are strong against both!",
+    "MAGNEMITE keep my tools. I ask nicely, and sometimes one gives back a spoon."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

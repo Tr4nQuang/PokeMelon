@@ -98,14 +98,14 @@
  "people": [
   {
    "id": "house_1_grandma",
-   "name": "Grandma",
+   "name": "Grandma Kiki",
    "sprite": "old_woman",
    "x": 8,
    "y": 5,
    "facing": "left",
    "move": "stand",
    "lines": [
-    "When I was young, we walked to every town. Now there is a bus! Look for a bus stop."
+    "When I was young, we walked to every town. Now there is a bus! The stop is at the village square."
    ]
   }
  ],

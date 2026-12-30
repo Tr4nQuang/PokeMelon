@@ -1,0 +1,89 @@
+{
+ "title": "Igloo",
+ "indoor": true,
+ "legend": {
+  "x": "room_dark",
+  ".": "floor_snow"
+ },
+ "ground": [
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "x...........x",
+  "xxxxxx..xxxxx"
+ ],
+ "objects": [
+  {
+   "name": "igloo_shell",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "name": "rug_fur",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "name": "bed_fur",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "name": "ice_table",
+   "x": 5,
+   "y": 3
+  },
+  {
+   "name": "fire_bowl",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "name": "ice_hole",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 9
+  }
+ ],
+ "people": [
+  {
+   "id": "igloo_1_fisher",
+   "name": "Ice fisher Isolde",
+   "sprite": "skier_f",
+   "x": 8,
+   "y": 5,
+   "facing": "right",
+   "move": "stand",
+   "lines": [
+    "WATER Pokémon live below the ice, ICE Pokémon above it. I live in between.",
+    "FIRE, FIGHTING, ROCK and STEEL moves break the ice. Please use them outside!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 9,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 8,
+  "facing": "up"
+ }
+}
