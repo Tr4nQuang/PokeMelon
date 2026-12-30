@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "🩹 Potion",
+    "description": "Heals 20 HP",
+    "category": 1
+  },
+  {
+    "id": 2,
+    "name": "💊 Super Potion",
+    "description": "Heals 50 HP",
+    "category": 1
+  },
+  {
+    "id": 3,
+    "name": "🧪 Hyper Potion",
+    "description": "Heals 200 HP",
+    "category": 1
+  },
+  {
+    "id": 4,
+    "name": "⚗️ Max Potion",
+    "description": "Restores HP completely",
+    "category": 1
+  },
+  {
+    "id": 5,
+    "name": "⭐️ Revive",
+    "description": "Revives a fainted Pokémon and restores half of its maximum HP",
+    "category": 2
+  },
+  {
+    "id": 6,
+    "name": "🌟 Max Revive",
+    "description": "Revives a fainted Pokémon and restores its HP completely",
+    "category": 2
+  },
+  {
+    "id": 7,
+    "name": "🔴 Poké Ball",
+    "description": "1.0x Catch Rate",
+    "category": 3
+  },
+  {
+    "id": 8,
+    "name": "🔵 Great Ball",
+    "description": "1.5x Catch Rate",
+    "category": 3
+  },
+  {
+    "id": 9,
+    "name": "🟡 Ultra Ball",
+    "description": "2.0x Catch Rate",
+    "category": 3
+  },
+  {
+    "id": 10,
+    "name": "🟣 Master Ball",
+    "description": "Guaranteed Catch",
+    "category": 3
+  },
+  {
+    "id": 11,
+    "name": "🍬 Exp Candy XS",
+    "description": "Gives 100 EXP",
+    "category": 4
+  },
+  {
+    "id": 12,
+    "name": "🍭 Exp Candy S",
+    "description": "Gives 800 EXP",
+    "category": 4
+  },
+  {
+    "id": 13,
+    "name": "🍫 Exp Candy M",
+    "description": "Gives 3000 EXP",
+    "category": 4
+  },
+  {
+    "id": 14,
+    "name": "🍪 Exp Candy L",
+    "description": "Gives 10000 EXP",
+    "category": 4
+  },
+  {
+    "id": 15,
+    "name": "🍩 Exp Candy XL",
+    "description": "Gives 30000 EXP",
+    "category": 4
+  }
+]
