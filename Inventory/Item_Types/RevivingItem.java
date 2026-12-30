@@ -16,7 +16,7 @@ import java.util.*;
 
 import Inventory.*;
 import Pokemon.*;
-import Engine.Battle;
+import Engine.*;
 
 
 public class RevivingItem extends Item
@@ -65,14 +65,13 @@ public class RevivingItem extends Item
 
     // using item
     @Override
-    public boolean use (Battle battle, Pokemon playerPokemon, Scanner scan)
+    public boolean use (Battle battle, Pokemon playerPokemon, GameUI ui)
     {
 
         // if pokemon have not been fainted yet, cannot use revive item
         if (playerPokemon.getHp() > 0)
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is not fainted!");
-            waitForEnter(scan);
+            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is not fainted!");
             return false;
         }
 
@@ -80,8 +79,8 @@ public class RevivingItem extends Item
         playerPokemon.addHp (playerPokemon.getMaxHp() * percentHeal / 100);
 
         // display message
-        System.out.println ("\nUsed " + super.getName() + " on " + playerPokemon.getName() + " to revive it and healed " + playerPokemon.getHp() + " HP!");
-        waitForEnter(scan);
+        ui.hpChanged(playerPokemon, true, 0, playerPokemon.getHp(), false);
+        ui.itemUsed(this, playerPokemon, "Used " + super.getName() + " on " + playerPokemon.getName() + " to revive it and healed " + playerPokemon.getHp() + " HP!");
         return true;
 
     }

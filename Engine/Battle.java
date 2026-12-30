@@ -21,6 +21,9 @@
  * fightOption(Scanner): Manages the "Fight" menu, processing user move selection and calculating the resulting attack sequence and effectiveness
  * bagOption(Scanner): Opens the inventory, handles item category logic (healing, reviving, capturing, or EXP candy), and applies the item usage effects
  * pokemonOption(Scanner): Displays the party menu and allows the player to swap the active Pokémon with a healthy one from the party
+ * playerAttack & enemyAttack: Do one attack, and tell the GameUI what happened
+ * playMove, playEnemyTurn, playItem, playSwitch, playRun: Play one turn for the 2D version, and return the list of events
+ * getResult(): Returns how the battle ended, or null while it is still going on
  * runOption(): Determines if the player can successfully escape based on a speed comparison between the active Pokémon
  **/
 
@@ -58,6 +61,10 @@ public class Battle {
     private int turn;
     private boolean isPlayerFirst = false; // determine will player move first or not
     private boolean isWildPokemon = false; // determine whether battle is against wild pokemon or trainer
+
+    private boolean isCritical = false;    // was the last calculated damage critical?
+    private boolean isCaught = false;      // the wild pokemon was caught
+    private boolean isRanAway = false;     // the player escaped
 
     private int choice = 0; // 1: Fight | 2: Bag (Using bag) | 3: Pokemon (Change pokemon) | 4: Run
 
@@ -156,6 +163,12 @@ public class Battle {
     }
 
 
+    public void setCaught (boolean inputIsCaught)
+    {
+        this.isCaught = inputIsCaught;
+    }
+
+
     // -------------------- BATTLE SYSTEM METHODS -------------------- //
 
     
@@ -222,6 +235,8 @@ public class Battle {
         if (ran.nextInt(100) < critChance) critical = 1.5; // random 0 -> 99: if randomNumber < critChance => critical!! => set critical to 1.5
         else critical = 1.0; // if not critical => critical = 1.0
 
+        this.isCritical = critical > 1.0; // remember it for the message
+
         // calculate motifier
         motifier = random * stab * effectiveness * critical;
 
@@ -238,7 +253,7 @@ public class Battle {
     }
 
     // check if pokemon has at least 1 move that still has PP
-    private boolean hasUsableMove (Pokemon pokemon)
+    public boolean hasUsableMove (Pokemon pokemon)
     {
 
         for (Move m : pokemon.getMoveActivated())
@@ -271,8 +286,58 @@ public class Battle {
 
     }
 
-    // make enemy do attack
+    // make player do attack
+    public String playerAttack (Move move, GameUI ui)
+    {
+
+        // decrease currentPP of move by 1 (is used)
+        move.setCurrentPP(move.getCurrentPP() - 1);
+
+        // display message data before the enemy may change
+        String typeOfMove = move.getType();
+        Pokemon targetEnemy = this.enemyPokemon;
+        String effectivenessMessage = this.typeChart.getEffectiveness(this.typeChart.translateType(typeOfMove), targetEnemy);
+
+        // enemy's pokemon take damage & check if enemy's pokemon is fainted or not. If pokemon is fainted => get another pokemon
+        int hpBefore = targetEnemy.getHp();
+        boolean isFainted = targetEnemy.takeDamage(calculateDamage(this.playerPokemon, targetEnemy, move));
+
+        ui.moveUsed(this.playerPokemon, true, move);
+        ui.hpChanged(targetEnemy, false, hpBefore, targetEnemy.getHp(), this.isCritical);
+        ui.effectivenessShown(effectivenessMessage, this.typeChart.calculateEffectiveness(this.typeChart.translateType(typeOfMove), targetEnemy));
+
+        if (isFainted)
+        {
+            ui.fainted(targetEnemy, false);
+            this.playerPokemon.takeExp(this, targetEnemy, ui);
+            this.enemyPokemon = this.enemy.getLeadPokemon(); // get the next pokemon of enemy
+            if (this.enemyPokemon != null) ui.sentOut(this.enemyPokemon, false);
+        }
+
+        // if next pokemon is null => end battle as enemy run out of pokemon
+        if (this.enemyPokemon == null)
+        {
+            return String.format("%s uses %s\n%s\n\n%s", this.playerPokemon.getName().toUpperCase(), move.getName().toUpperCase(), effectivenessMessage, endBattle());
+        }
+
+        else
+        {
+            // if enemy still have pokemon => turn to next turn
+            nextTurn();
+
+            // return message
+            return String.format("%s uses %s\n%s\n", this.playerPokemon.getName().toUpperCase(), move.getName().toUpperCase(), effectivenessMessage);
+        }
+
+    }
+
+    // make enemy do attack (text version: BattleMenu prints the returned message)
     public String enemyAttack ()
+    {
+        return enemyAttack(new TextUI(null));
+    }
+
+    public String enemyAttack (GameUI ui)
     {
 
         int moveChoice = findHighestDamageMove(0, -1); // the best move (-1 if there is no usable move)
@@ -291,7 +356,19 @@ public class Battle {
         String effectivenessMessage = this.typeChart.getEffectiveness(this.typeChart.translateType(move.getType()), targetPlayer);
 
         // player's pokemon take damage & check if player's pokemon is fainted or not. If pokemon is fainted => get another pokemon
-        if (targetPlayer.takeDamage(damage)) this.playerPokemon = this.player.getLeadPokemon(); // get the next pokemon of player
+        int hpBefore = targetPlayer.getHp();
+        boolean isFainted = targetPlayer.takeDamage(damage);
+
+        ui.moveUsed(this.enemyPokemon, false, move);
+        ui.hpChanged(targetPlayer, true, hpBefore, targetPlayer.getHp(), this.isCritical);
+        ui.effectivenessShown(effectivenessMessage, this.typeChart.calculateEffectiveness(this.typeChart.translateType(move.getType()), targetPlayer));
+
+        if (isFainted)
+        {
+            ui.fainted(targetPlayer, true);
+            this.playerPokemon = this.player.getLeadPokemon(); // get the next pokemon of player
+            if (this.playerPokemon != null) ui.sentOut(this.playerPokemon, true);
+        }
 
         // if next pokemon is null => end battle as player run out of pokemon => player lose
         if (this.playerPokemon == null)
@@ -389,35 +466,7 @@ public class Battle {
             if (!move.getName().equals("undefined"))
             {
 
-                // decrease currentPP of move by 1 (is used)
-                move.setCurrentPP(move.getCurrentPP() - 1);
-
-                // display message data before the enemy may change
-                String typeOfMove = move.getType();
-                Pokemon targetEnemy = this.enemyPokemon;
-                String effectivenessMessage = this.typeChart.getEffectiveness(this.typeChart.translateType(typeOfMove), targetEnemy);
-
-                // enemy's pokemon take damage & check if enemy's pokemon is fainted or not. If pokemon is fainted => get another pokemon
-                if (targetEnemy.takeDamage(calculateDamage(this.playerPokemon, targetEnemy, move)))
-                {
-                    this.playerPokemon.takeExp(this, targetEnemy, scan);
-                    this.enemyPokemon = this.enemy.getLeadPokemon(); // get the next pokemon of enemy
-                }
-
-                // if next pokemon is null => end battle as enemy run out of pokemon
-                if (this.enemyPokemon == null)
-                {
-                    return String.format("%s uses %s\n%s\n\n%s", this.playerPokemon.getName().toUpperCase(), move.getName().toUpperCase(), effectivenessMessage, endBattle());
-                }
-
-                else
-                {
-                    // if enemy still have pokemon => turn to next turn
-                    nextTurn();
-
-                    // return message
-                    return String.format("%s uses %s\n%s\n", this.playerPokemon.getName().toUpperCase(), move.getName().toUpperCase(), effectivenessMessage);
-                }                
+                return playerAttack(move, new TextUI(scan));
 
             }
 
@@ -590,6 +639,7 @@ public class Battle {
         if (this.playerPokemon.getSpd() >= this.enemyPokemon.getSpd())
         {
             this.playerPokemon = null; // make player lose
+            this.isRanAway = true;
             endBattle();
             return ("Ran away safely!");
         }
@@ -600,6 +650,142 @@ public class Battle {
             nextTurn();
             return ("Can't escape!");
         }
+
+    }
+
+
+    // -------------------- 2D VERSION -------------------- //
+
+
+    /*
+    The 2D version cannot stop and wait for a Scanner, because it has to draw the screen 60 times a second.
+    So each method below plays one whole turn at once, and returns a list of everything that happened.
+    The battle screen then shows the list step by step.
+    */
+
+
+    public static final int STRUGGLE = -1; // the slot for playMove when pokemon has no usable move
+
+
+    // is it the player's turn? (see the table in BattleMenu)
+    public boolean isPlayerTurn ()
+    {
+        return this.isPlayerFirst == (this.turn % 2 != 0);
+    }
+
+    // how the battle ended (null if it is still going on)
+    public BattleResult getResult ()
+    {
+        if (this.isRanAway) return BattleResult.RAN_AWAY;
+        if (this.isCaught) return BattleResult.CAUGHT;
+        if (this.enemyPokemon == null) return BattleResult.WON;
+        if (this.playerPokemon == null) return BattleResult.LOST;
+        return null;
+    }
+
+    // add the last event if the battle has ended, and return the list
+    private ArrayList<GameEvent> finishTurn (EventRecorder recorder)
+    {
+
+        BattleResult result = getResult();
+
+        if (result == BattleResult.WON) recorder.add(EventType.WON, "You won the battle!", null, true);
+        if (result == BattleResult.LOST) recorder.add(EventType.LOST, "You lost the battle!", null, true);
+
+        return recorder.getEvents();
+
+    }
+
+    // slot: 0 -> 3 (or STRUGGLE)
+    public ArrayList<GameEvent> playMove (int slot)
+    {
+
+        EventRecorder recorder = new EventRecorder();
+        Move move;
+
+        if (!hasUsableMove(this.playerPokemon)) move = createStruggle();
+        else if (slot < 0 || slot > 3 || this.playerPokemon.getMoveActivated()[slot] == null) return recorder.getEvents();
+        else move = this.playerPokemon.getMoveActivated()[slot];
+
+        if (move.getCurrentPP() <= 0)
+        {
+            recorder.addMessage("There is no PP left for this move!");
+            return recorder.getEvents();
+        }
+
+        playerAttack(move, recorder);
+        return finishTurn(recorder);
+
+    }
+
+    public ArrayList<GameEvent> playEnemyTurn ()
+    {
+        EventRecorder recorder = new EventRecorder();
+        enemyAttack(recorder);
+        return finishTurn(recorder);
+    }
+
+    // use an item in battle. If it cannot be used, the player does not lose the turn
+    public ArrayList<GameEvent> playItem (int itemId, Pokemon target)
+    {
+
+        EventRecorder recorder = new EventRecorder();
+        Inventory inventory = this.player.getInventory();
+
+        if (inventory.getItemAmount(itemId) > 0 && inventory.getItem(itemId).use(this, target, recorder))
+        {
+            inventory.useItem(itemId);
+            nextTurn();
+        }
+
+        return finishTurn(recorder);
+
+    }
+
+    // use an item outside of battle
+    public static ArrayList<GameEvent> playItemOutside (Player player, int itemId, Pokemon target)
+    {
+
+        EventRecorder recorder = new EventRecorder();
+        Inventory inventory = player.getInventory();
+
+        if (inventory.getItemAmount(itemId) > 0 && inventory.getItem(itemId).use(new Battle(player, new Trainer(null), false), target, recorder))
+        {
+            inventory.useItem(itemId);
+        }
+
+        return recorder.getEvents();
+
+    }
+
+    // change the pokemon that is fighting
+    public ArrayList<GameEvent> playSwitch (Pokemon next)
+    {
+
+        EventRecorder recorder = new EventRecorder();
+
+        if (next == this.playerPokemon) recorder.addMessage(next.getName().toUpperCase() + " is already in battle!");
+        else if (next.getHp() <= 0) recorder.addMessage(next.getName().toUpperCase() + " has no HP left!");
+
+        else
+        {
+            this.playerPokemon = next;
+            recorder.sentOut(next, true);
+            nextTurn();
+        }
+
+        return recorder.getEvents();
+
+    }
+
+    public ArrayList<GameEvent> playRun ()
+    {
+
+        EventRecorder recorder = new EventRecorder();
+        String text = runOption();
+
+        recorder.add(this.isRanAway ? EventType.RAN_AWAY : EventType.RUN_FAILED, text, null, true);
+        return recorder.getEvents();
 
     }
 

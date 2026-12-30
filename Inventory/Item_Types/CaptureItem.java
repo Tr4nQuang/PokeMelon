@@ -14,7 +14,7 @@ package Inventory.Item_Types;
 
 import java.util.*;
 
-import Engine.Battle;
+import Engine.*;
 import Inventory.*;
 import Pokemon.*;
 
@@ -66,38 +66,34 @@ public class CaptureItem extends Item
 
 
     // using item
-    public boolean use (Battle battle, Pokemon wildPokemon, Scanner scan)
+    public boolean use (Battle battle, Pokemon wildPokemon, GameUI ui)
     {
 
         // if battle is not against wild pokemon, cannot use capture item
         if (!battle.getIsWildPokemon())
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " on trainer's pokemon!");
-            waitForEnter(scan);
+            ui.itemRefused(this, "Cannot use " + super.getName() + " on trainer's pokemon!");
             return false;
         }
 
         // if player is NOT in battle, cannot use capture item
         if (!battle.checkBattleStatus())
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " because there is no target!");
-            waitForEnter(scan);
+            ui.itemRefused(this, "Cannot use " + super.getName() + " because there is no target!");
             return false;
         }
 
         // if wild pokemon does not exist => cannot use capturing item on it
         if (wildPokemon == null)
         {
-            System.out.println ("\n⚠️ Wild Pokemon does not exist!");
-            waitForEnter(scan);
+            ui.itemRefused(this, "Wild Pokemon does not exist!");
             return false;
         }
 
         // if pokemon is fainted, cannot use capturing item on it
         if (wildPokemon.getHp() == 0)
         {
-            System.out.println ("\n⚠️ Cannot use " + super.getName() + " on " + wildPokemon.getName() + " because it is fainted!");
-            waitForEnter(scan);
+            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + wildPokemon.getName() + " because it is fainted!");
             return false;
         }
 
@@ -106,61 +102,44 @@ public class CaptureItem extends Item
         // OTHERWISE => work on the catching process
         double alpha = ((3.0 * wildPokemon.getMaxHp() - 2.0 * wildPokemon.getHp()) * wildPokemon.getCatchRate() * this.captureRate) / (3.0 * wildPokemon.getMaxHp());
 
-        if (alpha < 255) // if (alpha < 255) => the catch was not guaranteed => do the 4 shakes
+        boolean isGuaranteed = alpha >= 255; // the catch is guaranteed => the ball does not need to pass the 4 tests
+        int shakes = 0;                      // number of tests that the ball has passed
+
+        if (isGuaranteed) shakes = 4;
+
+        else // the catch is not guaranteed => do the 4 shakes
         {
 
-            // needed objects and variables for the next steps
             Random ran = new Random();
-
             double beta = 65536 * Math.sqrt(Math.sqrt(alpha / 255.0)); // calculate constant beta
-            int gamma;
 
-            for (int test = 1; test <= 4; test++)
-            {
+            // random a number 0 -> 65535. If it is < beta: the test passes and the ball shakes => move to the next shake
+            // otherwise: the test fails and the ball is broken
+            while (shakes < 4 && ran.nextInt(65536) < (int) beta) shakes++;
 
-                gamma = ran.nextInt(65536); // random a number 0 -> 65535
-
-                if (gamma < (int) beta) // if gamma < beta: the test passes and the ball shakes => move to the next shake
-                {
-                    if (this.id == 7) System.out.printf (" 🔴 *shake* (Check %d: PASS)\n", test);
-                    if (this.id == 8) System.out.printf (" 🔵 *shake* (Check %d: PASS)\n", test);
-                    if (this.id == 9) System.out.printf (" 🟡 *shake* (Check %d: PASS)\n", test);
-                    if (this.id == 10) System.out.printf (" 🟣 *shake* (Check %d: PASS)\n", test);
-                    
-                    continue;
-                }
-
-                else // if gamma >= beta: the test fails and the ball is broken
-                {
-
-                    System.out.print (" 💨 ");
-                    if (test == 1) System.out.println("Oh no! The Pokémon broke free!"); // fail test 1
-                    if (test == 2) System.out.println("Aww! It appeared to be caught!"); // fail test 2
-                    if (test == 3) System.out.println("Aaargh! Almost had it!");         // fail test 3
-                    if (test == 4) System.out.println("Gaaarrhhhh! So close!");          // fail test 4
-
-                    System.out.printf (" (Check %d: FAIL)\n", test);
-                    waitForEnter(scan);
-                    return true;
-
-                }
-
-            }
-            
         }
 
-        // if ALPHA >= 255 || PASS all 4 tests => Successfully catch pokemon => Add pokemon
-        System.out.printf("\n 🌟 CLICK! 🌟\n Gotcha! %s was successfully caught! 🎉\n\n", wildPokemon.getName().toUpperCase());
-            
-        // if player's party is not full yet => add catched pokemon directly into player's party
-        if (!battle.getPlayer().getParty().isFull()) battle.getPlayer().getParty().addPokemon(wildPokemon);
+        boolean isCaught = shakes == 4;
 
-        // else => add catched pokemon into player's boxes
-        else battle.getPlayer().getBoxes().addPokemon(wildPokemon);
+        boolean isInParty = !battle.getPlayer().getParty().isFull(); // is there a free place in the party?
 
-        // set wildPokemon to null after adding it to player's team / boxes
-        battle.setEnemyPokemon (null);
-        waitForEnter(scan);
+        // PASS all 4 tests => Successfully catch pokemon => Add pokemon
+        if (isCaught)
+        {
+
+            // if player's party is not full yet => add catched pokemon directly into player's party
+            if (isInParty) battle.getPlayer().getParty().addPokemon(wildPokemon);
+
+            // else => add catched pokemon into player's boxes
+            else battle.getPlayer().getBoxes().addPokemon(wildPokemon);
+
+            // the wild pokemon leaves the battle after adding it to player's team / boxes
+            battle.setEnemyPokemon (null);
+            battle.setCaught (true);
+
+        }
+
+        ui.ballThrown(this, wildPokemon, shakes, isCaught, isGuaranteed, isInParty);
         return true;
 
     }

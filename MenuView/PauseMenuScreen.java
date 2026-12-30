@@ -6,7 +6,6 @@
  * Method Descriptions:
  * update: Moves through the options. A opens one, B or MENU closes the menu
  * openOption: Opens the screen that belongs to an option
- * askExit: Asks to save before leaving, like the text version
  **/
 
 
@@ -95,26 +94,7 @@ public class PauseMenuScreen extends GameScreen
         if (option == SAVE) game.screens.open(new SaveScreen(game));
         if (option == GIFT_CODE) game.screens.open(new GiftCodeScreen(game));
         if (option == CONTROLS) game.screens.open(new ControlsScreen(game));
-        if (option == EXIT) askExit();
-
-    }
-
-    private void askExit ()
-    {
-
-        String[] answers = {"Save and exit", "Exit without saving", "Go back"};
-
-        game.screens.open(new ChoiceScreen(game, "Save before leaving?", answers, answer ->
-        {
-
-            if (answer == 1) game.quit();
-            if (answer != 0) return;
-
-            // only leave when the game is saved successfully
-            if (game.saveGame()) game.quit();
-            else game.screens.open(new DialogScreen(game, null, new String[] {SaveScreen.FAILED}, null));
-
-        }));
+        if (option == EXIT) game.requestExit(); // asks to save first
 
     }
 
