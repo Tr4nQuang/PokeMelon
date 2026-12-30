@@ -294,6 +294,7 @@
     {"name": "crate_stack", "x": 45, "y": 36},
     {"name": "barrel", "x": 52, "y": 36},
     {"name": "lighthouse", "x": 56, "y": 36},
+    {"name": "boat_small", "x": 17, "y": 37},
     {"name": "boat_small", "x": 24, "y": 38},
     {"name": "crate", "x": 40, "y": 38},
     {"name": "lamp_post", "x": 42, "y": 38},
@@ -311,6 +312,7 @@
     {"name": "mooring_post", "x": 32, "y": 43},
     {"name": "sea_rock", "x": 47, "y": 43},
     {"name": "buoy", "x": 5, "y": 44},
+    {"name": "boat_sail", "x": 12, "y": 44},
     {"name": "seagull", "x": 28, "y": 46},
     {"name": "sea_rock", "x": 55, "y": 46},
     {"name": "sea_rock", "x": 39, "y": 47}
