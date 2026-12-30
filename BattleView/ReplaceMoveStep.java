@@ -46,6 +46,12 @@ public class ReplaceMoveStep extends BattleStep
     }
 
     @Override
+    public boolean canBeSpedUp ()
+    {
+        return false;
+    }
+
+    @Override
     public boolean update (BattleScene scene, Keys keys)
     {
 

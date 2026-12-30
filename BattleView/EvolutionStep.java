@@ -16,6 +16,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 
+import Screen.Button;
 import Screen.Keys;
 
 
@@ -30,6 +31,8 @@ public class EvolutionStep extends BattleStep
     private static final int CHANGE = 190;     // the 2 shapes blink
     private static final int FLASH = 14;       // the screen becomes white
     private static final int SHOW_NEW = 70;    // the new form gets its colours
+
+    private static final int FAST_SPEED = 4;
 
     private static final int CHANGE_START = SHOW_OLD + WHITEN;
     private static final int FLASH_START = CHANGE_START + CHANGE;
@@ -73,14 +76,22 @@ public class EvolutionStep extends BattleStep
 
 
     @Override
+    public boolean canBeSpedUp ()
+    {
+        return false;
+    }
+
+    @Override
     public boolean update (BattleScene scene, Keys keys)
     {
 
         // the animation waits until the first message is read
         if (this.time == 0 && !this.before.update(scene, keys)) return false;
 
-        this.time++;
-        if (this.time == NEW_START) scene.getBattler(true).setPicture(this.newId, this.newName);
+        // hold A or B to make the animation faster
+        boolean isFast = keys.isHeld(Button.A) || keys.isHeld(Button.B);
+        this.time += isFast ? FAST_SPEED : 1;
+        if (this.time >= NEW_START) scene.getBattler(true).setPicture(this.newId, this.newName);
         if (this.time < NEW_START + SHOW_NEW || !this.after.update(scene, keys)) return false;
 
         scene.areInfosHidden = false;

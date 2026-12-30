@@ -38,7 +38,7 @@ public class BattlerView
     public static final int PLAYER_GROUND = BattleScene.HEIGHT;
 
     private static final int ENEMY_BOX_X = 8, ENEMY_BOX_Y = 10, ENEMY_BOX_HEIGHT = 33;
-    private static final int PLAYER_BOX_X = 180, PLAYER_BOX_Y = 124, PLAYER_BOX_HEIGHT = 47;
+    private static final int PLAYER_BOX_X = 180, PLAYER_BOX_Y = 120, PLAYER_BOX_HEIGHT = 51;
     private static final int BOX_WIDTH = 134;
     private static final int BAR_WIDTH = 100;
 
@@ -68,6 +68,7 @@ public class BattlerView
     public int offsetY = 0;
     public double size = 1.0;             // smaller than 1.0 while the pokemon comes out of a ball
     public Color tint = null;             // draw the pokemon in this colour only (e.g. white while it comes out of a ball)
+    public boolean isBreathing = false;   // move up and down a little (while the player thinks about the next move)
     public int sink = 0;                  // how many pixels the pokemon has sunk into the ground (fainting)
 
 
@@ -158,7 +159,9 @@ public class BattlerView
     // the middle of the pokemon's body (attacks fly from here and to here)
     public int bodyY ()
     {
-        return groundY() - (this.isPlayer ? 42 : 34);
+        BufferedImage picture = getPicture();
+        int height = PokemonSprites.getFeet(picture) - PokemonSprites.getHead(picture);
+        return groundY() - Math.max(16, height / 2);
     }
 
     private BufferedImage getPicture ()
@@ -184,6 +187,7 @@ public class BattlerView
 
         int x = groundX() + this.offsetX - width / 2;
         int y = groundY() + this.offsetY - feet + this.sink;
+        if (this.isBreathing) y += 1; // the lowest row goes behind the message box
 
         // shadow of the enemy (the player's pokemon stands behind the message box, so its shadow cannot be seen)
         if (!this.isPlayer && this.sink == 0)
@@ -227,8 +231,8 @@ public class BattlerView
         if (this.isPlayer)
         {
             PixelFont.drawRight(g, shownHp + "/" + this.maxHp, x + BOX_WIDTH - 7, y + 27, UiBox.TEXT, UiBox.TEXT_SHADOW);
-            PixelFont.draw(g, "EXP", x + 8, y + 36, EXP_LABEL);
-            UiBox.drawExpBar(g, x + BOX_WIDTH - BAR_WIDTH - 7, y + 38, BAR_WIDTH, this.expPart);
+            PixelFont.draw(g, "EXP", x + 8, y + 39, EXP_LABEL);
+            UiBox.drawExpBar(g, x + BOX_WIDTH - BAR_WIDTH - 7, y + 41, BAR_WIDTH, this.expPart);
         }
 
     }

@@ -18,7 +18,7 @@ public class TrainerPictures
 {
 
     // pictures in Assets/battle for trainers without a character
-    private static final String[] DEFAULT_PICTURES = {"bug_catcher", "lass", "hiker", "sailor", "scientist", "youngster"};
+    private static final String[] DEFAULT_PICTURES = {"youngster", "lass", "hiker", "sailor", "scientist", "gentleman", "ace_trainer", "fisherman"};
 
 
     public static BufferedImage get (String character, String trainerName)

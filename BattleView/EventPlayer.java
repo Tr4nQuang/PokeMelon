@@ -25,8 +25,10 @@ import java.util.List;
 import Engine.EventType;
 import Engine.GameEvent;
 import Pokemon.Pokemon;
+import Screen.Button;
 import Screen.GameContext;
 import Screen.Keys;
+import Screen.PixelFont;
 
 
 public class EventPlayer
@@ -34,6 +36,8 @@ public class EventPlayer
 
     // -------------------- FIELDS -------------------- //
 
+
+    private static final int FAST_SPEED = 4; // how much faster the animations are while A or B is held
 
     private GameContext game;
     private BattleScene scene;
@@ -77,7 +81,14 @@ public class EventPlayer
             this.current.start(this.scene);
         }
 
-        if (this.current.update(this.scene, keys)) this.current = null;
+        // hold A or B to make the animations faster
+        boolean isFast = this.current.canBeSpedUp() && (keys.isHeld(Button.A) || keys.isHeld(Button.B));
+        int updates = isFast ? FAST_SPEED : 1;
+
+        for (int i = 0; i < updates && this.current != null; i++)
+        {
+            if (this.current.update(this.scene, keys)) this.current = null;
+        }
 
     }
 
@@ -129,7 +140,7 @@ public class EventPlayer
             case ITEM_USED: add(new MessageStep(event.text)); break;
 
             case BALL_THROWN:
-                add(new MessageStep("You threw the " + this.game.player.getInventory().getItem(event.itemId).getName() + "!", MessageStep.SHORT_WAIT, false));
+                add(new MessageStep("You threw the " + PixelFont.clean(this.game.player.getInventory().getItem(event.itemId).getName()).trim() + "!", MessageStep.SHORT_WAIT, false));
                 add(new BallThrowStep(event.itemId, event.amount, hasEvent(events, EventType.CAUGHT)));
                 break;
 

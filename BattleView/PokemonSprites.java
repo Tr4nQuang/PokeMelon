@@ -17,6 +17,7 @@
  * preload: Downloads the pictures of a Pokémon before they are needed
  * downloadEverything: Slowly downloads all pictures in the background, so the game can be played without internet later
  * getFeet: Returns the lowest row of a picture that is not empty, so that a Pokémon can be placed on the ground
+ * getHead: Returns the highest row of a picture that is not empty
  **/
 
 
@@ -52,12 +53,12 @@ public class PokemonSprites
 
     private static SpriteIds spriteIds = new SpriteIds();
     private static SpriteDownloader downloader = new SpriteDownloader();
-    private static Pokedex pokedex = null; // is only needed for the types of the fallback creatures
 
     private static LinkedHashMap<String, BufferedImage> loaded = new LinkedHashMap<String, BufferedImage>();       // real pictures
     private static HashMap<String, BufferedImage> fallbacks = new HashMap<String, BufferedImage>();                // simple creatures
     private static WeakHashMap<BufferedImage, BufferedImage> icons = new WeakHashMap<BufferedImage, BufferedImage>(); // small version of each picture
     private static WeakHashMap<BufferedImage, Integer> feet = new WeakHashMap<BufferedImage, Integer>();           // lowest row of each picture
+    private static WeakHashMap<BufferedImage, Integer> heads = new WeakHashMap<BufferedImage, Integer>();          // highest row of each picture
 
 
     // -------------------- GETTERS -------------------- //
@@ -103,7 +104,12 @@ public class PokemonSprites
 
     public static synchronized int getFeet (BufferedImage picture)
     {
-        return feet.computeIfAbsent(picture, PokemonSprites::findFeet);
+        return feet.computeIfAbsent(picture, key -> findRow(key, SIZE - 1, -1));
+    }
+
+    public static synchronized int getHead (BufferedImage picture)
+    {
+        return heads.computeIfAbsent(picture, key -> findRow(key, 0, 1));
     }
 
 
@@ -223,11 +229,11 @@ public class PokemonSprites
 
     }
 
-    // go up from the bottom until a row that is not empty
-    private static int findFeet (BufferedImage picture)
+    // go up (step -1) or down (step 1) until a row that is not empty
+    private static int findRow (BufferedImage picture, int start, int step)
     {
 
-        for (int y = picture.getHeight() - 1; y >= 0; y--)
+        for (int y = start; y >= 0 && y < picture.getHeight(); y += step)
         {
             for (int x = 0; x < picture.getWidth(); x++)
             {
@@ -235,14 +241,14 @@ public class PokemonSprites
             }
         }
 
-        return picture.getHeight() - 1;
+        return start;
 
     }
 
+    // is only needed for the types of the fallback creatures and for the list of all pokemon
     private static Pokedex getPokedex ()
     {
-        if (pokedex == null) pokedex = new Pokedex();
-        return pokedex;
+        return Pokedex.getShared();
     }
 
 }

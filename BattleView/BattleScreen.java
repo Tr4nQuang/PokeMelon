@@ -144,6 +144,7 @@ public class BattleScreen extends GameScreen
     {
 
         if (this.isFinished) return;
+        this.scene.isWaiting = !this.eventPlayer.isBusy();
         this.scene.update();
 
         // 1. there is something to show

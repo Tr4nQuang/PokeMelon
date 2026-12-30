@@ -59,6 +59,8 @@ public class BattleScene
     private Trainer enemyTrainer = null;
     public boolean isPartyVisible = false;
 
+    public int caughtBall = 0; // id of the ball that lies on the field after a catch (0: none)
+
     // message at the bottom
     public String[] message = {"", ""};
     public boolean isArrowVisible = false;
@@ -66,6 +68,7 @@ public class BattleScene
     public boolean areInfosHidden = false; // true while an evolution covers the field
     public Color flash = null; // covers the whole field (e.g. white for a critical hit)
     public int shake = 0;      // moves the field sideways (is used for strong hits)
+    public boolean isWaiting = false; // true while the player chooses what to do
     private int time = 0;
 
 
@@ -138,6 +141,7 @@ public class BattleScene
     public void update ()
     {
         this.time++;
+        this.player.isBreathing = this.isWaiting && this.time / 24 % 2 == 1;
     }
 
     public void draw (Graphics2D g)
@@ -146,10 +150,13 @@ public class BattleScene
         g.setColor(Color.BLACK);
         g.fillRect(0, 0, WIDTH, HEIGHT);
 
-        g.translate(this.shake, 0);
+        // the first background stays in place, so that no black stripe can be seen at the side while the field shakes
         g.drawImage(this.background, 0, 0, null);
+        g.translate(this.shake, 0);
+        if (this.shake != 0) g.drawImage(this.background, 0, 0, null);
 
         if (this.enemyPerson != null) g.drawImage(this.enemyPerson, this.enemyPersonX - this.enemyPerson.getWidth() / 2, BattlerView.ENEMY_GROUND - this.enemyPerson.getHeight(), null);
+        if (this.caughtBall > 0) BallThrowStep.drawCaughtBall(g, this.caughtBall);
         this.enemy.drawPokemon(g);
 
         if (this.playerPerson != null) g.drawImage(this.playerPerson, this.playerPersonX - this.playerPerson.getWidth() / 2, BattlerView.PLAYER_GROUND - this.playerPerson.getHeight(), null);
@@ -197,14 +204,16 @@ public class BattleScene
 
         if (this.enemyTrainer == null) return;
 
-        int x = 14;
+        // a small dark label below the box of the enemy
+        UiBox.drawPanel(g, 8, 46, 6 + this.enemyTrainer.getParty().getSize() * 11, 13, UiBox.FRAME_DARK, UiBox.FRAME_DARK);
+        int x = 12;
 
         for (Pokemon pokemon : this.enemyTrainer.getParty().getParty())
         {
             if (pokemon == null) continue;
             // the enemy that is shown now can still have HP on the screen, although it is already defeated by the rules
             boolean isAlive = pokemon == this.enemy.getPokemon() ? this.enemy.hp > 0 : pokemon.getHp() > 0;
-            BallArt.drawSmall(g, x, 46, isAlive);
+            BallArt.drawSmall(g, x, 48, isAlive);
             x += 11;
         }
 

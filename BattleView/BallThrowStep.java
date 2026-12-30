@@ -9,6 +9,7 @@
  * BallThrowStep: Receives the ball, how many tests were passed (0 to 4), and if the Pokémon is caught
  * update: Goes through the phases FLY, ABSORB, FALL, SHAKE and then CLICK or BREAK
  * draw: Draws the ball in the current phase
+ * drawCaughtBall: Draws the ball after the Pokémon is caught
  **/
 
 
@@ -97,6 +98,7 @@ public class BallThrowStep extends BattleStep
         if (this.isCaught)
         {
             enemy.isInfoVisible = false;
+            scene.caughtBall = this.itemId; // the ball stays on the field until the battle ends
             return this.time >= this.endStart + CLICK_TIME;
         }
 
@@ -163,8 +165,6 @@ public class BallThrowStep extends BattleStep
         else if (this.isCaught)
         {
             int age = this.time - this.endStart;
-            drawBall(g, BALL_X, GROUND, 0, age > 4);
-
             for (int i = 0; i < 3 && age < 40; i++)
             {
                 double part = age / 40.0;
@@ -180,6 +180,14 @@ public class BallThrowStep extends BattleStep
             Particles.drawBurst(g, BALL_X, GROUND - 10, this.time - this.endStart, BREAK_TIME, Color.WHITE, LIGHT);
         }
 
+    }
+
+    // the closed ball with the caught pokemon
+    public static void drawCaughtBall (Graphics2D g, int itemId)
+    {
+        g.setColor(new Color(0, 0, 0, 70));
+        g.fillOval(BALL_X - 8, GROUND + 4, 16, 5);
+        BallArt.draw(g, itemId, BALL_X, GROUND, 0, true);
     }
 
     private void drawBall (Graphics2D g, int x, int y, double angle, boolean isDark)

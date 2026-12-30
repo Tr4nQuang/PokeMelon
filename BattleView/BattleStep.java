@@ -7,6 +7,7 @@
  * Method Descriptions:
  * start: Is called once, right before the first update
  * update: Is called 60 times a second. Returns true when the step is finished
+ * canBeSpedUp: Returns true if holding A or B makes this step faster
  * draw: Draws the extra pictures of this step on top of the field (e.g. flames)
  * drawOnTop: Draws above everything else, even above the boxes (e.g. the new stats after a level up)
  **/
@@ -27,6 +28,12 @@ public abstract class BattleStep
 
 
     public void start (BattleScene scene) { }
+
+    // can the step run faster while A or B is held? (no: steps that wait for a key, because they handle the keys themselves)
+    public boolean canBeSpedUp ()
+    {
+        return true;
+    }
 
     public abstract boolean update (BattleScene scene, Keys keys);
 
