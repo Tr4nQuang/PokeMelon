@@ -130,9 +130,9 @@ public class BusScreen extends GameScreen
             return;
         }
 
-        game.screens.open(new ChoiceScreen(game, "Take the bus to " + name + "?", new String[] {"Yes", "No"}, answer ->
+        game.screens.open(new ChoiceScreen(game, "Take the bus to " + name + "?", ChoiceScreen.YES_NO, answer ->
         {
-            if (answer != 0) return;
+            if (answer != ChoiceScreen.YES) return;
             game.screens.closeTo(game.world);
             game.world.getTravel().goToArea(this.selected);
         }));
@@ -173,11 +173,11 @@ public class BusScreen extends GameScreen
         drawSelection(g, findPlace(this.selected));
 
         // information about the selected area
-        UiBox.drawBox(g, 5, 175, 310, 48);
+        UiBox.drawBox(g, 5, 180, 310, 43);
         Place place = findPlace(this.selected);
-        PixelFont.drawShadow(g, place.name, 18, 185, UiBox.TEXT, UiBox.TEXT_SHADOW);
-        if (isHere()) PixelFont.drawRight(g, "You are here", 302, 185, UiBox.TEXT_RED, UiBox.TEXT_SHADOW);
-        PixelFont.drawShadow(g, place.text, 18, 203, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
+        PixelFont.drawShadow(g, place.name, 18, 188, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        if (isHere()) PixelFont.drawRight(g, "You are here", 302, 188, UiBox.TEXT_RED, UiBox.TEXT_SHADOW);
+        PixelFont.drawShadow(g, place.text, 18, 204, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
 
         UiBox.drawFooter(g, 320, 240, this.canTravel ? "Arrows: Follow the roads    Z: Travel    X: Back" : "Arrows: Look around    X: Back");
 

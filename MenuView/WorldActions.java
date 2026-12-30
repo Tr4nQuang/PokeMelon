@@ -98,8 +98,7 @@ public class WorldActions
     private static void enterGym (GameContext game, String guide)
     {
         game.screens.open(new DialogScreen(game, guide, new String[] {
-            "You step into the massive Gym Tower…",
-            "Welcome, {player}! 8 floors, 8 Gym Leaders, 8 badges.",
+            "Welcome, {player}! This is the massive Gym Tower: 8 floors, 8 Gym Leaders, 8 badges.",
             "The Gym Leaders are still training, so the challenges are not open yet. Come back later!"}, null));
     }
 

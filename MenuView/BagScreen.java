@@ -43,7 +43,7 @@ public class BagScreen extends GameScreen
     private static final int CATEGORY_EXP = 4;
     private static final int LAST_ITEM = 15;
 
-    private static final String[] POCKETS = {"HEALING", "REVIVE", "BALLS", "CANDY"};
+    private static final String[] POCKETS = {"HEAL", "REVIVE", "BALLS", "CANDY"};
 
     private static int lastPocket = 0; // the bag opens at the pocket that was used last
 
@@ -164,7 +164,7 @@ public class BagScreen extends GameScreen
             this.whenDone.accept(id, target);
         }
 
-        else game.screens.open(new EventScreen(game, Battle.playItemOutside(game.player, id, target), null));
+        else game.screens.open(new EventScreen(game, Battle.playItemOutside(game.player, id, target), () -> {}));
 
     }
 

@@ -73,14 +73,14 @@ public class ExpItem extends Item
         // if pokemon is fainted, cannot use exp item
         if (playerPokemon.getHp() == 0)
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is fainted!");
             return false;
         }
 
         // if pokemon is in battle, cannot use exp item
         if (battle.checkBattleStatus())
         {
-            ui.itemRefused(this, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is in battle!");
+            ui.itemRefused(this, playerPokemon, "Cannot use " + super.getName() + " on " + playerPokemon.getName() + " because it is in battle!");
             return false;
         }
 

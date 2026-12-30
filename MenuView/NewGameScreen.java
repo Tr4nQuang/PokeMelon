@@ -110,10 +110,10 @@ public class NewGameScreen extends GameScreen
 
         this.step = STEP_TALK;
 
-        game.screens.open(new ChoiceScreen(game, "So your name is " + this.name + "?", new String[] {"Yes", "No"}, answer ->
+        game.screens.open(new ChoiceScreen(game, "So your name is " + this.name + "?", ChoiceScreen.YES_NO, answer ->
         {
 
-            if (answer != 0)
+            if (answer != ChoiceScreen.YES)
             {
                 this.step = STEP_NAME;
                 return;
@@ -147,9 +147,9 @@ public class NewGameScreen extends GameScreen
 
         String pokemonName = PokemonText.name(starterPokemon(index));
 
-        game.screens.open(new ChoiceScreen(game, "Do you want " + pokemonName + ", the " + starterPokemon(index).getType1().toUpperCase() + " Pokémon?", new String[] {"Yes", "No"}, answer ->
+        game.screens.open(new ChoiceScreen(game, "Do you want " + pokemonName + ", the " + starterPokemon(index).getType1().toUpperCase() + " Pokémon?", ChoiceScreen.YES_NO, answer ->
         {
-            if (answer == 0) startJourney(index, pokemonName);
+            if (answer == ChoiceScreen.YES) startJourney(index, pokemonName);
         }));
 
     }
@@ -178,43 +178,34 @@ public class NewGameScreen extends GameScreen
 
         UiBox.drawBackground(g, 320, 240);
 
-        if (this.step == STEP_STARTER || isChoosingStarter()) drawStarters(g);
+        if (this.step == STEP_STARTER) drawStarters(g);
         else drawProfessor(g);
 
-    }
-
-    // the starters stay visible while a question is shown above them
-    private boolean isChoosingStarter ()
-    {
-        return this.step == STEP_STARTER && game.screens.getTop() != this;
     }
 
     private void drawProfessor (Graphics2D g)
     {
 
-        // a round light behind the professor
-        g.setColor(UiBox.FRAME_LIGHT);
-        g.fillOval(70, 128, 180, 40);
-
-        UiImages.draw(g, "professor", 120, 40);
+        UiImages.draw(g, "scene", 0, 0);
+        UiImages.draw(g, "professor", 120, 68);
 
         if (this.step != STEP_NAME) return;
 
-        UiBox.drawBox(g, 40, 170, 240, 52);
-        PixelFont.drawShadow(g, "Your name:", 54, 181, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
+        UiBox.drawBox(g, 40, 180, 240, 52);
+        PixelFont.drawShadow(g, "Your name:", 54, 191, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
 
         g.setColor(UiBox.CARD_EDGE);
-        g.fillRect(120, 192, 146, 1);
-        int end = PixelFont.drawShadow(g, this.name, 122, 181, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        g.fillRect(120, 202, 146, 1);
+        int end = PixelFont.drawShadow(g, this.name, 122, 191, UiBox.TEXT, UiBox.TEXT_SHADOW);
         if (this.name.endsWith(" ")) end = Math.max(end, 122);
 
         if (this.time / 25 % 2 == 0)
         {
             g.setColor(UiBox.TEXT_RED);
-            g.fillRect(end + 1, 181, 1, 8);
+            g.fillRect(end + 1, 191, 1, 8);
         }
 
-        PixelFont.draw(g, "Type a name, then press Enter", 54, 203, UiBox.TEXT_BLUE);
+        PixelFont.draw(g, "Type a name, then press Enter", 54, 213, UiBox.TEXT_BLUE);
 
     }
 

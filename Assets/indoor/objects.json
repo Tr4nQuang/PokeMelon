@@ -689,10 +689,7 @@
    "..."
   ],
   "door": null,
-  "flat": true,
-  "lines": [
-   "The screen shows a lot of numbers. They look healthy."
-  ]
+  "flat": true
  },
  "lab_machine": {
   "x": 192,

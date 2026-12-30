@@ -42,12 +42,18 @@ public class BoxesScreen extends GameScreen
 
     private static final int BOX_X = 101;
     private static final int PARTY_X = 14;
-    private static final int GRID_Y = 45;
+    private static final int GRID_Y = 43;
 
     // the sorting options, in the order of MenuOption.SORT_BY_...
     private static final String[] SORT_NAMES = {"Number", "Name", "Generation", "Rarity", "Level", "HP", "Attack", "Defense", "Speed"};
     private static final int[] SORT_OPTIONS = {MenuOption.SORT_BY_ID, MenuOption.SORT_BY_NAME, MenuOption.SORT_BY_GEN, MenuOption.SORT_BY_RARITY,
         MenuOption.SORT_BY_LEVEL, MenuOption.SORT_BY_HP, MenuOption.SORT_BY_ATTACK, MenuOption.SORT_BY_DEFENSE, MenuOption.SORT_BY_SPEED};
+
+    private static final int LOWEST_FIRST = 0; // the other order is "Highest first"
+
+    // options of a Pokémon
+    private static final int OPTION_MOVE = 0;  // store it, or move it to the party
+    private static final int OPTION_DETAILS = 1;
 
     private boolean isInParty = false; // which side the cursor is on
     private int column = 0;
@@ -173,9 +179,9 @@ public class BoxesScreen extends GameScreen
 
         game.screens.open(new ChoiceScreen(game, "What do you want to do with " + PokemonText.name(pokemon) + "?", new String[] {move, "View details", "Back"}, answer ->
         {
-            if (answer == 0 && fromParty) store(pokemon);
-            if (answer == 0 && !fromParty) take(pokemon);
-            if (answer == 1) game.screens.open(new PokemonDetailScreen(game, pokemon));
+            if (answer == OPTION_MOVE && fromParty) store(pokemon);
+            if (answer == OPTION_MOVE && !fromParty) take(pokemon);
+            if (answer == OPTION_DETAILS) game.screens.open(new PokemonDetailScreen(game, pokemon));
         }));
 
     }
@@ -222,7 +228,7 @@ public class BoxesScreen extends GameScreen
 
             game.screens.open(new ChoiceScreen(game, "In which order?", new String[] {"Lowest first (A to Z)", "Highest first (Z to A)"}, order ->
             {
-                if (order != ChoiceScreen.CANCELLED) game.player.getBoxes().sortList(SORT_OPTIONS[sortIndex], order == 0);
+                if (order != ChoiceScreen.CANCELLED) game.player.getBoxes().sortList(SORT_OPTIONS[sortIndex], order == LOWEST_FIRST);
             }));
         }));
 
@@ -242,12 +248,12 @@ public class BoxesScreen extends GameScreen
     {
 
         UiBox.drawBackground(g, 320, 240);
-        UiBox.drawHeader(g, 320, "POKéMON BOXES");
+        UiBox.drawHeader(g, 320, "POKÉMON BOXES");
         PixelFont.drawRight(g, stored().size() + " stored", 312, 5, UiBox.WHITE, UiBox.HEADER_DARK);
 
         // left side: the party
         UiBox.drawBox(g, 6, 26, 84, 156);
-        PixelFont.drawCenter(g, "Party", 48, 34, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
+        PixelFont.drawCenter(g, "Party", 48, 33, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
 
         for (int i = 0; i < PARTY_COLUMNS * PARTY_ROWS; i++)
         {
@@ -257,9 +263,9 @@ public class BoxesScreen extends GameScreen
 
         // right side: the box
         UiBox.drawBox(g, 93, 26, 221, 156);
-        PixelFont.drawCenter(g, "Box " + (this.box + 1) + " of " + boxCount(), 203, 34, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
-        if (this.box > 0) PixelFont.draw(g, "◀", 150, 34, UiBox.TEXT_RED);
-        if (this.box + 1 < boxCount()) PixelFont.draw(g, "▶", 252, 34, UiBox.TEXT_RED);
+        PixelFont.drawCenter(g, "Box " + (this.box + 1) + " of " + boxCount(), 203, 32, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
+        if (this.box > 0) PixelFont.draw(g, "◀", 150, 32, UiBox.TEXT_RED);
+        if (this.box + 1 < boxCount()) PixelFont.draw(g, "▶", 252, 32, UiBox.TEXT_RED);
 
         for (int i = 0; i < PER_BOX; i++)
         {

@@ -30,6 +30,11 @@ public class ChoiceScreen extends GameScreen
 
     public static final int CANCELLED = -1; // player pressed B
 
+    // most questions only have these 2 answers
+    public static final String[] YES_NO = {"Yes", "No"};
+    public static final int YES = 0;
+    public static final int NO = 1;
+
     private static final int ROW = 14;      // height of an answer
 
     private final String[] question;        // lines of the question (null if there is no question)
@@ -98,7 +103,7 @@ public class ChoiceScreen extends GameScreen
             DialogScreen.drawTextBox(g, null);
             for (int i = 0; i < Math.min(2, this.question.length); i++)
             {
-                PixelFont.drawShadow(g, this.question[i], DialogScreen.BOX_X + 14, DialogScreen.BOX_Y + 10 + i * 14, UiBox.TEXT, UiBox.TEXT_SHADOW);
+                PixelFont.drawShadow(g, this.question[i], DialogScreen.BOX_X + 14, DialogScreen.BOX_Y + 13 + i * DialogScreen.LINE_STEP, UiBox.TEXT, UiBox.TEXT_SHADOW);
             }
             bottom = DialogScreen.BOX_Y - 2;
         }
