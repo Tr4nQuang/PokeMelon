@@ -92,10 +92,16 @@ public class Walker
 
     public boolean updateStep ()
     {
+        return updateStep(1);
+    }
+
+    // speed: how many updates of the step are done at once
+    protected boolean updateStep (int speed)
+    {
 
         if (this.stepTime == 0) return false;
 
-        this.stepDone++;
+        this.stepDone += speed;
         if (this.stepDone < this.stepTime) return false;
 
         placeAt(this.x, this.y);
