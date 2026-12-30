@@ -260,16 +260,21 @@ public class TerrainPainter {
         for (String other : new String[] {"water", "shallow_water"}) {
             TerrainArt otherArt = TerrainArt.get(other);
             TerrainArt.Edge mix = TerrainArt.getEdge("mix_" + other);
-            if (mix == null || otherArt == null || other.equals(name) || !otherArt.family.equals(art.family) || otherArt.priority >= art.priority) {
+            if (mix == null || otherArt == null || looksLike(name, other) || !otherArt.family.equals(art.family) || otherArt.priority >= art.priority) {
                 continue;
             }
-            int column = getColumn((dx, dy) -> !other.equals(getName(ground, x + dx, y + dy)));
+            int column = getColumn((dx, dy) -> !looksLike(getName(ground, x + dx, y + dy), other));
             if (column != TerrainArt.getColumn(ALL_NEIGHBOURS)) {
                 Graphics2D g = body.createGraphics();
                 g.drawImage(cut(mix.sheet, column * TILE, mix.y + frame % mix.frames * TILE), 0, 0, null);
                 g.dispose();
             }
         }
+    }
+
+    // Reeds stand in shallow water, so there is no change of colour between the two
+    private static boolean looksLike(String name, String water) {
+        return water.equals(name) || (water.equals("shallow_water") && "reed_shallows".equals(name));
     }
 
     // ==================== Small helpers ====================
