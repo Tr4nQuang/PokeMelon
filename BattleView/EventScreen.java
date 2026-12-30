@@ -18,6 +18,8 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 import Engine.GameEvent;
+import Inventory.Item;
+import Inventory.Item_Types.ExpItem;
 import Map.Area;
 import Pokemon.Pokemon;
 import Screen.GameContext;
@@ -78,6 +80,21 @@ public class EventScreen extends GameScreen
         return null;
     }
 
+    // how much EXP the used item gave (0: it was not an Exp Candy)
+    private int getCandyExp (ArrayList<GameEvent> events)
+    {
+
+        for (GameEvent event : events)
+        {
+            if (event.type != Engine.EventType.ITEM_USED) continue;
+            Item item = this.game.player.getInventory().getItem(event.itemId);
+            if (item instanceof ExpItem) return ((ExpItem) item).getExpAmount();
+        }
+
+        return 0;
+
+    }
+
     // the pokemon object is already changed by the rules => go back to how it looked before
     private void showPokemonBefore (Pokemon pokemon, ArrayList<GameEvent> events)
     {
@@ -85,6 +102,8 @@ public class EventScreen extends GameScreen
         BattlerView battler = this.scene.getBattler(true);
         battler.show(pokemon, pokemon.getHp(), pokemon.getMaxHp());
         boolean isFirstLevelUp = true;
+        int oldExp = pokemon.getExp() - getCandyExp(events);
+        battler.expPart = BattlerView.expPart(pokemon, pokemon.getLevel(), oldExp);
 
         for (GameEvent event : events)
         {
@@ -100,7 +119,7 @@ public class EventScreen extends GameScreen
             {
                 isFirstLevelUp = false;
                 battler.level = event.oldLevel;
-                battler.expPart = 0;
+                battler.expPart = BattlerView.expPart(pokemon, event.oldLevel, oldExp);
                 battler.maxHp = event.statsBefore[0];
                 battler.hp = Math.min(event.hpBefore, event.statsBefore[0]);
             }

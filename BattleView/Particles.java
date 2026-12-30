@@ -106,6 +106,23 @@ public class Particles
         "..111222111111..",
         "....11111111...."};
 
+    public static final String[] CLOD = {
+        "..1111..",
+        ".133221.",
+        "13322221",
+        "13222221",
+        "12222211",
+        "12221211",
+        ".122111.",
+        "..1111.."};
+
+    public static final String[] SMALL_CLOD = {
+        ".111.",
+        "13221",
+        "12221",
+        "12211",
+        ".111."};
+
     public static final String[] FEATHER = {
         "........111",
         "......11331",

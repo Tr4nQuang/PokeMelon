@@ -24,6 +24,7 @@ import java.util.List;
 
 import Engine.EventType;
 import Engine.GameEvent;
+import Inventory.Item_Types.ExpItem;
 import Pokemon.Pokemon;
 import Screen.Button;
 import Screen.GameContext;
@@ -143,6 +144,7 @@ public class EventPlayer
                 String text = event.text;
                 if (event.pokemon != null) text = text.replace(event.pokemon.getName().toUpperCase(), name);
                 add(new MessageStep(text));
+                if (!hasEvent(events, EventType.LEVEL_UP)) addCandyExp(event);
                 break;
 
             case BALL_THROWN:
@@ -161,7 +163,7 @@ public class EventPlayer
             case EXP_GAINED: addExp(event); break;
             case LEVEL_UP:
                 // an Exp Candy has no EXP_GAINED event => fill the bar here
-                if (!hasEvent(events, EventType.EXP_GAINED)) add(new ExpStep(event.oldLevel, 0, 1));
+                if (!hasEvent(events, EventType.EXP_GAINED)) add(new ExpStep(event.oldLevel, this.scene.getBattler(true).expPart, 1));
                 addLevelUp(event);
                 break;
             case EVOLVED: add(new EvolutionStep(event.oldId, event.newId, event.oldName, event.pokemon.getName())); break;
@@ -310,6 +312,17 @@ public class EventPlayer
         double from = BattlerView.expPart(event.pokemon, event.level, event.expBefore);
         double to = BattlerView.expPart(event.pokemon, event.level, event.expAfter);
         add(new ExpStep(event.level, from, to));
+
+    }
+
+    // an Exp Candy without a level up: only the bar moves
+    private void addCandyExp (GameEvent event)
+    {
+
+        if (!(this.game.player.getInventory().getItem(event.itemId) instanceof ExpItem)) return;
+
+        int level = event.pokemon.getLevel();
+        add(new ExpStep(level, this.scene.getBattler(true).expPart, BattlerView.expPart(event.pokemon, level, event.pokemon.getExp())));
 
     }
 
