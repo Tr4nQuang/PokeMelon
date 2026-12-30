@@ -26,6 +26,8 @@ class PokeMelon2D
     public static void main (String[] args)
     {
 
+        System.setProperty("apple.awt.application.name", "PokeMelon"); // the name in the menu bar of macOS
+
         // Swing wants everything about windows to happen on its own thread
         SwingUtilities.invokeLater(() ->
         {

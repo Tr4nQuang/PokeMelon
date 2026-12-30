@@ -5,6 +5,7 @@
 
  * Method Descriptions:
  * update: Lets the person look around or wander
+ * walkHome: Lets a trainer go back to the old place after a battle
  * canSee: Checks if a trainer looks at the player, and nothing is in between
  * getText: Returns what the person says
  **/
@@ -29,8 +30,10 @@ public class MapPerson extends Walker
 
     public final AreaMap.PersonData data;
     public final boolean isTrainer;
-    public boolean isDefeated = false;
+    public boolean isDefeated = false;  // has lost against the player
+    public boolean isResting = false;   // has just fought => does not stop the player again before the player leaves the map
 
+    private boolean isGoingHome = false;
     private int wait = SHORTEST_WAIT + random.nextInt(LONGEST_WAIT);
 
 
@@ -53,7 +56,19 @@ public class MapPerson extends Walker
 
         if (isMoving())
         {
-            updateStep();
+            // back at home => look in the same direction as before
+            if (updateStep() && this.isGoingHome && isAtHome())
+            {
+                setFacing(Facing.fromName(this.data.facing));
+                this.isGoingHome = false;
+            }
+
+            return;
+        }
+
+        if (this.isTrainer && !isAtHome())
+        {
+            walkHome(world);
             return;
         }
 
@@ -73,10 +88,31 @@ public class MapPerson extends Walker
 
     }
 
+    private boolean isAtHome ()
+    {
+        return this.x == this.data.x && this.y == this.data.y;
+    }
+
+    // a trainer who walked to the player goes back after the battle, so that the way is free again
+    private void walkHome (WorldScreen world)
+    {
+
+        setFacing(Facing.between(this.x, this.y, this.data.x, this.data.y));
+
+        int nextX = this.x + this.facing.dx;
+        int nextY = this.y + this.facing.dy;
+
+        if (world.isBlocked(nextX, nextY)) return; // wait until the player goes away
+
+        startStep(SLOW_WALK_TIME);
+        this.isGoingHome = true;
+
+    }
+
     public boolean canSee (WorldScreen world, int playerX, int playerY)
     {
 
-        if (!this.isTrainer || this.isDefeated || isMoving()) return false;
+        if (!this.isTrainer || this.isDefeated || this.isResting || isMoving()) return false;
 
         // look at one cell after the other
         for (int i = 1; i <= this.data.sight; i++)

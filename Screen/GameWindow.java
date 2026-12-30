@@ -88,6 +88,16 @@ public class GameWindow extends JPanel
             }
         });
 
+        // Cmd + Q on macOS closes the game without asking => ask first
+        if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.APP_QUIT_HANDLER))
+        {
+            Desktop.getDesktop().setQuitHandler((event, response) ->
+            {
+                response.cancelQuit();
+                game.requestExit();
+            });
+        }
+
         frame.add(this);
         frame.pack();
         frame.setMinimumSize(new Dimension(GameScreen.WIDTH + 20, GameScreen.HEIGHT + 40));
