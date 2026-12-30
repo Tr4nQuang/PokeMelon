@@ -4,6 +4,6 @@
 🌊 Coconut Ocean, 3, ⚓️ Watermelon Harbor, none, none, none
 🏔️ Persimmon Peak, 7, none, 🌲 Berry Forest, none, none
 🌲 Berry Forest, 8, 🏔️ Persimmon Peak, 🕳️ Shadow Cave, none, 🏙️ Fruit City
-🕳️ Shadow Cave, 4, 🌲 Dark Forest, none, none, none
+🕳️ Shadow Cave, 4, 🌲 Berry Forest, none, none, none
 ⚡️ Power Plant, 6, none, 🌋 Guava Volcano, 🏙️ Fruit City, none
 🌋 Guava Volcano, 5, ⚡️ Power Plant, none, none, none
