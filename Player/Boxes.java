@@ -18,6 +18,7 @@ package Player;
 
 import java.util.ArrayList;
 
+import Menu.MenuOption;
 import Engine.SortingMachine;
 import Pokemon.Pokemon;
 
@@ -97,15 +98,15 @@ public class Boxes {
         9: Speed
         */
 
-        if (inputChoice == 1) sortingMachine.sortId(this.boxes, isIncrease);
-        if (inputChoice == 2) sortingMachine.sortName(this.boxes, isIncrease);
-        if (inputChoice == 3) sortingMachine.sortGen(this.boxes, isIncrease);
-        if (inputChoice == 4) sortingMachine.sortRarity(this.boxes, isIncrease);
-        if (inputChoice == 5) sortingMachine.sortLevel(this.boxes, isIncrease);
-        if (inputChoice == 6) sortingMachine.sortHp(this.boxes, isIncrease);
-        if (inputChoice == 7) sortingMachine.sortAtk(this.boxes, isIncrease);
-        if (inputChoice == 8) sortingMachine.sortDfs(this.boxes, isIncrease);
-        if (inputChoice == 9) sortingMachine.sortSpd(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_ID) sortingMachine.sortId(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_NAME) sortingMachine.sortName(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_GEN) sortingMachine.sortGen(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_RARITY) sortingMachine.sortRarity(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_LEVEL) sortingMachine.sortLevel(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_HP) sortingMachine.sortHp(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_ATTACK) sortingMachine.sortAtk(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_DEFENSE) sortingMachine.sortDfs(this.boxes, isIncrease);
+        if (inputChoice == MenuOption.SORT_BY_SPEED) sortingMachine.sortSpd(this.boxes, isIncrease);
 
     }
 

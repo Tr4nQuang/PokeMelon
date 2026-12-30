@@ -15,6 +15,7 @@ import java.util.*;
 
 import Map.Area;
 import Map.GameMap;
+import Menu.MenuOption;
 import Player.Player;
 import Pokemon.*;
 
@@ -84,9 +85,9 @@ public class NewGameEngine
             String choice = scan.nextLine().trim();
             Pokemon starter = null;
             
-            if (choice.equals("1")) starter = new Pokemon(pokedex, 1, 5); 
-            else if (choice.equals("2")) starter = new Pokemon(pokedex, 4, 5);
-            else if (choice.equals("3")) starter = new Pokemon(pokedex, 7, 5);
+            if (choice.equals(String.valueOf(MenuOption.STARTER_BULBASAUR))) starter = new Pokemon(pokedex, 1, 5); 
+            else if (choice.equals(String.valueOf(MenuOption.STARTER_CHARMANDER))) starter = new Pokemon(pokedex, 4, 5);
+            else if (choice.equals(String.valueOf(MenuOption.STARTER_SQUIRTLE))) starter = new Pokemon(pokedex, 7, 5);
             else continue;
             
             // after picking a starter pokemon successfully => add new pokemon into the party

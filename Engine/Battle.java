@@ -31,6 +31,7 @@ import java.util.*;
 
 import Inventory.Inventory;
 import Inventory.Itemdex;
+import Menu.MenuOption;
 import Player.*;
 import Pokemon.*;
 import Move.*;
@@ -373,15 +374,15 @@ public class Battle {
                 displayMachine.displayFightingMenu(this);
                 choice = parseInt(scan.nextLine());
 
-                // choice == 0 => exit the fighting option
-                if (choice == 0) return "";
+                // choice == BACK => exit the fighting option
+                if (choice == MenuOption.BACK) return "";
             }
 
             // assign the input to Move move (check if move is empty or not && if move's currentPP > 0 or not)
-            if (choice == 1 && this.playerPokemon.getMoveActivated()[0] != null && this.playerPokemon.getMoveActivated()[0].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[0];
-            if (choice == 2 && this.playerPokemon.getMoveActivated()[1] != null && this.playerPokemon.getMoveActivated()[1].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[1];
-            if (choice == 3 && this.playerPokemon.getMoveActivated()[2] != null && this.playerPokemon.getMoveActivated()[2].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[2];
-            if (choice == 4 && this.playerPokemon.getMoveActivated()[3] != null && this.playerPokemon.getMoveActivated()[3].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[3];
+            if (choice == MenuOption.FIGHT_MOVE_1 && this.playerPokemon.getMoveActivated()[0] != null && this.playerPokemon.getMoveActivated()[0].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[0];
+            if (choice == MenuOption.FIGHT_MOVE_2 && this.playerPokemon.getMoveActivated()[1] != null && this.playerPokemon.getMoveActivated()[1].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[1];
+            if (choice == MenuOption.FIGHT_MOVE_3 && this.playerPokemon.getMoveActivated()[2] != null && this.playerPokemon.getMoveActivated()[2].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[2];
+            if (choice == MenuOption.FIGHT_MOVE_4 && this.playerPokemon.getMoveActivated()[3] != null && this.playerPokemon.getMoveActivated()[3].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[3];
 
 
             // if move is valid (move is defined) => do the attack
@@ -440,8 +441,8 @@ public class Battle {
             choice = parseInt(scan.nextLine());
 
 
-            // if choice == 0 => Exit the bag option
-            if (choice == 0) return;
+            // if choice == BACK => Exit the bag option
+            if (choice == MenuOption.BACK) return;
 
             if (choice < 0 || choice > 15) continue;
 
@@ -459,7 +460,7 @@ public class Battle {
                     int choosePokemon = parseInt(scan.nextLine());
 
                     // press 0 to go back (exit the while loop) & go back to the choosing item menu
-                    if (choosePokemon == 0) break;
+                    if (choosePokemon == MenuOption.BACK) break;
 
                     // if choosePokemon is valid (1->6) && pokemon at index [choosePokemon] != null && the item can be used successfully => decrease amount of item by 1 & go to next turn & end the method
                     else if (1 <= choosePokemon && choosePokemon <= 6 && (tmp = this.player.getParty().getPokemon(choosePokemon - 1)) != null && tmpInventory.getItem(choice).use(this, tmp, scan))
@@ -489,7 +490,7 @@ public class Battle {
                     int choosePokemon = parseInt(scan.nextLine());
 
                     // press 0 to go back (exit the while loop) & go back to the choosing item menu
-                    if (choosePokemon == 0) break;
+                    if (choosePokemon == MenuOption.BACK) break;
 
                     // if choosePokemon is valid (1->6) && pokemon at index [choosePokemon] != null && the item can be used successfully => decrease amount of item by 1 & go to next turn & end the method
                     else if (1 <= choosePokemon && choosePokemon <= 6 && (tmp = this.player.getParty().getPokemon(choosePokemon - 1)) != null && tmpInventory.getItem(choice).use(this, tmp, scan))
@@ -533,7 +534,7 @@ public class Battle {
                     int choosePokemon = parseInt(scan.nextLine());
 
                     // press 0 to go back (exit the while loop) & go back to the choosing item menu
-                    if (choosePokemon == 0) break;
+                    if (choosePokemon == MenuOption.BACK) break;
 
                     // if choosePokemon is valid (1->6) && pokemon at index [choosePokemon] != null && the item can be used successfully => decrease amount of item by 1 & go to next turn & end the method
                     else if (1 <= choosePokemon && choosePokemon <= 6 && (tmp = this.player.getParty().getPokemon(choosePokemon - 1)) != null && tmpInventory.getItem(choice).use(this, tmp, scan))
@@ -565,7 +566,7 @@ public class Battle {
             int choosePokemon = parseInt(scan.nextLine());
 
             // press 0 to go back (exit the while loop) & go back to the choosing item menu
-            if (choosePokemon == 0) return;
+            if (choosePokemon == MenuOption.BACK) return;
 
             // if choosePokemon is valid (1->6) && pokemon at index [choosePokemon] != null && pokemon's hp > 0 => change playerPokemon to tmp & skip turn
             else if (1 <= choosePokemon && choosePokemon <= 6 && (tmp = this.player.getParty().getPokemon(choosePokemon - 1)) != null && tmp.getHp() > 0)

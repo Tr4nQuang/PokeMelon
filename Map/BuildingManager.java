@@ -3,6 +3,7 @@ package Map;
 import java.util.Scanner;
 
 import Engine.DisplayMachine;
+import Menu.MenuOption;
 import Player.Player;
 
 public class BuildingManager {
@@ -22,11 +23,11 @@ public class BuildingManager {
             inputDisplayMachine.displayBuildingMenu(currentArea);
             int choice = parseInt(scan.nextLine());
 
-            if (choice == 1) {
+            if (choice == MenuOption.BUILDING_POKEMON_CENTRE) {
                 pokemonCentre.enter(player, inputDisplayMachine, scan);
-            } else if (choice == 2 && currentArea.equalsIgnoreCase("🏙️ Fruit City")) {
+            } else if (choice == MenuOption.BUILDING_GYM_TOWER && currentArea.equalsIgnoreCase("🏙️ Fruit City")) {
                 gymTower.enter(player, inputDisplayMachine, scan);
-            } else if (choice == 0) {
+            } else if (choice == MenuOption.BACK) {
                 break;
             }
         }
