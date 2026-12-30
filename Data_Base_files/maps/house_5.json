@@ -20,17 +20,12 @@
  "objects": [
   {
    "name": "window_blue",
-   "x": 1,
-   "y": 1
-  },
-  {
-   "name": "wall_map",
    "x": 4,
    "y": 1
   },
   {
-   "name": "window_blue",
-   "x": 8,
+   "name": "wall_map",
+   "x": 7,
    "y": 1
   },
   {
@@ -41,11 +36,6 @@
   {
    "name": "bookshelf",
    "x": 2,
-   "y": 2
-  },
-  {
-   "name": "bookshelf",
-   "x": 4,
    "y": 2
   },
   {

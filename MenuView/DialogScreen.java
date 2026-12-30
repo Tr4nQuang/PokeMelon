@@ -31,13 +31,13 @@ public class DialogScreen extends GameScreen
 
     // position of the box
     public static final int BOX_X = 6;
-    public static final int BOX_Y = 190;
+    public static final int BOX_Y = 184;
     public static final int BOX_W = 308;
-    public static final int BOX_H = 44;
+    public static final int BOX_H = 54;
 
     private static final int LINES_PER_PAGE = 2;
     private static final int LETTERS_PER_UPDATE = 1;
-    private static final int LINE_STEP = 14;
+    static final int LINE_STEP = 16;
 
     private final String speaker;             // null if nobody is speaking (signs, messages)
     private final ArrayList<String[]> pages;
@@ -154,7 +154,7 @@ public class DialogScreen extends GameScreen
         for (int i = 0; i < rows.length; i++)
         {
             String part = rows[i].substring(0, Math.max(0, Math.min(left, rows[i].length())));
-            PixelFont.drawShadow(g, part, BOX_X + 14, BOX_Y + 10 + i * LINE_STEP, UiBox.TEXT, UiBox.TEXT_SHADOW);
+            PixelFont.drawShadow(g, part, BOX_X + 14, BOX_Y + 13 + i * LINE_STEP, UiBox.TEXT, UiBox.TEXT_SHADOW);
             left -= rows[i].length();
         }
 

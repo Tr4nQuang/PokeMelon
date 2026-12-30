@@ -50,10 +50,7 @@
   {
    "name": "wall_screen",
    "x": 7,
-   "y": 1,
-   "lines": [
-    "The screen shows a Poké Ball and the words \"WE HEAL ALL\"."
-   ]
+   "y": 1
   },
   {
    "name": "clock",

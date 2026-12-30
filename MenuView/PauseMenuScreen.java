@@ -38,10 +38,10 @@ public class PauseMenuScreen extends GameScreen
 
     private static final String[] NAMES = {"Party", "Bag", "Trainer card", "Map", "Save", "Gift code", "Controls", "Exit game"};
     private static final String[] TEXTS = {
-        "Look at your Pokémon, change their order and their moves.",
+        "See your Pokémon, change their order and moves.",
         "Use potions, revives and candies.",
         "See your money and your badges.",
-        "See where you are. Take a bus at a bus stop to travel.",
+        "See where you are. To travel, find a bus stop.",
         "Write your adventure to the save file.",
         "Enter a code to receive a gift.",
         "See which keys the game uses.",
