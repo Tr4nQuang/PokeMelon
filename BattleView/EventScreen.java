@@ -6,18 +6,19 @@
  * Method Descriptions:
  * EventScreen: Receives the events that Battle.playItemOutside returned
  * update: Plays the events, then closes the screen
- * draw: Draws the Pokémon on a quiet background
+ * draw: Draws the Pokémon in the area of the player, looking at the player
  **/
 
 
 package BattleView;
 
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 import Engine.GameEvent;
-import MenuView.UiBox;
+import Map.Area;
 import Pokemon.Pokemon;
 import Screen.GameContext;
 import Screen.GameScreen;
@@ -30,15 +31,15 @@ public class EventScreen extends GameScreen
     // -------------------- CONSTANTS -------------------- //
 
 
-    private static final int CENTER_X = 92;
-    private static final int GROUND = 128;
+    private static final Color SHADOW = new Color(0, 0, 0, 60);
+    private static final int SHADOW_EDGE = 4; // the shadow is a little wider than the pokemon
 
 
     // -------------------- FIELDS -------------------- //
 
 
     private Runnable whenDone;
-    private BattleScene scene = new BattleScene(null, -1, null);
+    private BattleScene scene;
     private EventPlayer eventPlayer;
     private boolean isClosed = false;
 
@@ -51,6 +52,9 @@ public class EventScreen extends GameScreen
 
         super(game);
         this.whenDone = whenDone;
+
+        Area area = game.player.getCurrentArea();
+        this.scene = new BattleScene(area == null ? null : area.getName(), area == null ? -1 : area.getType(), null);
         this.eventPlayer = new EventPlayer(game, this.scene);
 
         Pokemon pokemon = findPokemon(events);
@@ -137,17 +141,18 @@ public class EventScreen extends GameScreen
     public void draw (Graphics2D g)
     {
 
-        UiBox.drawBackground(g, BattleScene.WIDTH, BattleScene.HEIGHT);
+        this.scene.draw(g);
         BattlerView battler = this.scene.getBattler(true);
 
         if (battler.getPokemon() != null)
         {
-            UiBox.drawPanel(g, 24, 20, 136, 124, UiBox.PAPER, UiBox.FRAME_DARK);
-            g.setColor(UiBox.FRAME_LIGHT);
-            g.fillOval(CENTER_X - 50, GROUND - 9, 100, 18);
-
             BufferedImage picture = PokemonSprites.getFront(battler.getPictureId());
-            g.drawImage(picture, CENTER_X - picture.getWidth() / 2, GROUND - PokemonSprites.getFeet(picture) - 1, null);
+            int[] stand = PokemonSprites.getStand(picture);
+            int x = battler.groundX() - picture.getWidth() / 2;
+
+            g.setColor(SHADOW);
+            g.fillOval(x + stand[0] - SHADOW_EDGE, battler.groundY() - 5, stand[1] - stand[0] + 1 + SHADOW_EDGE * 2, 9);
+            g.drawImage(picture, x, battler.groundY() - PokemonSprites.getFeet(picture) - 1, null);
         }
 
         this.eventPlayer.draw(g);
