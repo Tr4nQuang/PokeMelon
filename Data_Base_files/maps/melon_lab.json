@@ -155,11 +155,7 @@
    "y": 4,
    "facing": "down",
    "move": "stand",
-   "lines": [
-    "Ah, {player}! How is your adventure?",
-    "Each area is home to other types of Pokémon. Take a look at the map in your menu!",
-    "Fight often: Pokémon learn new moves when they grow, and some of them evolve."
-   ]
+   "action": "professor"
   },
   {
    "id": "melon_lab_aide",

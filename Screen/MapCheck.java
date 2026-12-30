@@ -25,7 +25,7 @@ public class MapCheck
     // -------------------- FIELDS -------------------- //
 
 
-    private static final HashSet<String> ACTIONS = new HashSet<String>(Arrays.asList("heal", "nurse", "boxes", "bus", "gym"));
+    private static final HashSet<String> ACTIONS = new HashSet<String>(Arrays.asList("heal", "nurse", "boxes", "bus", "gym", "professor"));
 
     private static int mistakes = 0;
     private static String current = "";
