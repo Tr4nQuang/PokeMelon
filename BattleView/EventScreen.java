@@ -21,7 +21,7 @@ public class EventScreen extends GameScreen
     @Override public void update (Keys keys)
     {
         while (!events.isEmpty()) { GameEvent e = events.remove(0); if (!e.text.isEmpty()) { game.openDialog(PixelFont.clean(e.text)); return; } }
-        game.screens.close(); whenDone.run();
+        game.screens.close(); if (whenDone != null) whenDone.run();
     }
     @Override public void draw (Graphics2D g) {}
 }
