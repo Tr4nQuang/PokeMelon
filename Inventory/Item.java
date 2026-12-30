@@ -20,7 +20,7 @@ package Inventory;
 import java.util.*;
 
 import Pokemon.Pokemon;
-import Engine.Battle;
+import Engine.*;
 
 
 public abstract class Item 
@@ -124,6 +124,12 @@ public abstract class Item
     }
 
     // return true: item is used | false: item is not used
-    public abstract boolean use (Battle battle, Pokemon pokemon, Scanner scan);
+    public abstract boolean use (Battle battle, Pokemon pokemon, GameUI ui);
+
+    // text version of the game: messages are printed in the terminal
+    public boolean use (Battle battle, Pokemon pokemon, Scanner scan)
+    {
+        return use(battle, pokemon, new TextUI(scan));
+    }
 
 }

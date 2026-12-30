@@ -15,13 +15,15 @@
  * setMoney: Updates the player's current money balance
  * getPositionX: Returns the player's X-coordinate on the current map
  * getPositionY: Returns the player's Y-coordinate on the current map
+ * setPosition & getMapPosition: The position on the map of the 2D version
+ * getFlags: Returns the names of the things that can only happen once and already happened
  * addMoney: Increments the player's money balance by a specified amount
  **/
 
 
 package Player;
 
-import java.util.ArrayList;
+import java.util.*;
 
 import Inventory.Inventory;
 import Map.Area;
@@ -40,6 +42,8 @@ public class Player extends Trainer {
     private Area currentArea;     // current area of player
     private int positionX;        // X position of player on the map
     private int positionY;        // Y position of player on the map
+    private String mapPosition = "";                      // the rest of the position (map, direction, ...). Only the 2D version uses it, see World/MapState
+    private TreeSet<String> flags = new TreeSet<String>(); // names of things that can only happen once (for example, an item on the ground that was picked up)
 
 
     // -------------------- CONSTRUCTORS -------------------- //
@@ -120,6 +124,23 @@ public class Player extends Trainer {
     public int getPositionY ()
     {
         return this.positionY;
+    }
+
+    public String getMapPosition ()
+    {
+        return this.mapPosition;
+    }
+
+    public void setPosition (int inputPositionX, int inputPositionY, String inputMapPosition)
+    {
+        this.positionX = inputPositionX;
+        this.positionY = inputPositionY;
+        this.mapPosition = inputMapPosition;
+    }
+
+    public TreeSet<String> getFlags ()
+    {
+        return this.flags;
     }
 
 
