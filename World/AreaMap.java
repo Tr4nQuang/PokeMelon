@@ -92,6 +92,15 @@ public class AreaMap
         public String action;
     }
 
+    // a car that drives around (it starts at x, y, which must be a cell of its round trip)
+    public static class CarData
+    {
+        public String name;            // name of the picture that looks to the left. There is also one with "_up" and one with "_down"
+        public int x;
+        public int y;
+        public Spot[] route;           // the corners of the round trip. They can be outside of the map: then the car drives away and comes back
+    }
+
     // an item that lies on the ground
     public static class GroundItem
     {
@@ -127,6 +136,7 @@ public class AreaMap
     public HashMap<String, Spot> points;
     public PersonData[] people;
     public PersonData[] trainers;
+    public CarData[] cars;
     public GroundItem[] items;
 
     // calculated after reading ("transient" tells Gson to ignore them)
@@ -195,6 +205,7 @@ public class AreaMap
         if (this.doors == null) this.doors = new Door[0];
         if (this.people == null) this.people = new PersonData[0];
         if (this.trainers == null) this.trainers = new PersonData[0];
+        if (this.cars == null) this.cars = new CarData[0];
         if (this.items == null) this.items = new GroundItem[0];
         if (this.points == null) this.points = new HashMap<String, Spot>();
         if (this.title == null) this.title = this.id;

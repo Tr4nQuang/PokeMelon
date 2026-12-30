@@ -6,11 +6,13 @@
  * Method Descriptions:
  * setMap: Changes the map and places the player on it
  * makeRoomForPlayer: Moves a person away who stands on the cell of the player when the map opens
- * isBlocked: Checks if nobody can walk on a cell (walls, water, people)
+ * isBlocked: Checks if nobody can walk on a cell (walls, water, people, cars)
+ * isBlockedForCar: Checks if somebody or another car is on a cell of the road
  * update: Does one step of the game (60 times a second)
- * arrive: Is called when the player finishes a step: doors, trainers, wild Pokémon
+ * arrive: Is called when the player arrives on a new cell: doors, trainers
+ * walkThroughGrass: Gives wild Pokémon a chance to appear after every 16 pixels in tall grass
  * interact: Is called when the player presses A: people, signs, items on the ground
- * getMap, getPlayer, getPeople, getTravel: Return the parts of the map screen
+ * getMap, getPlayer, getPeople, getCars, getTravel: Return the parts of the map screen
  * setEncountersOn: Turns the wild Pokémon off and on (is only used for testing)
 
  * The drawing is done by WorldPainter, the battles are started by WorldBattles, and changing the map is done by Travel
@@ -38,12 +40,14 @@ public class WorldScreen extends GameScreen
     private AreaMap map;
     private PlayerWalker player;
     private ArrayList<MapPerson> people = new ArrayList<MapPerson>();
+    private ArrayList<MapCar> cars = new ArrayList<MapCar>();
 
     private final Travel travel;
     private final WorldBattles battles;
     private final WorldPainter painter;
 
     private long time = 0;                   // updates since the map screen was opened (for the animations)
+    private int grassDistance = 0;           // pixels walked in tall grass since the last chance to meet a wild Pokémon
     private boolean isEncountersOn = true;
 
 
@@ -81,7 +85,9 @@ public class WorldScreen extends GameScreen
             this.people.add(trainer);
         }
 
+        this.cars.clear();
         makeRoomForPlayer();
+        addCars();
         savePosition();
         if (isNewMap) this.painter.showTitle(inputMap.indoor ? null : inputMap.title); // rooms have no sign
 
@@ -111,6 +117,17 @@ public class WorldScreen extends GameScreen
 
     }
 
+    // nobody can stand on the place where a car starts => the car starts a little bit farther on its way
+    private void addCars ()
+    {
+        for (AreaMap.CarData data : this.map.cars)
+        {
+            MapCar car = new MapCar(data);
+            car.moveToFreePlace(this);
+            this.cars.add(car);
+        }
+    }
+
     // copy the position into the game, so that saving works at any time
     private void savePosition ()
     {
@@ -122,13 +139,30 @@ public class WorldScreen extends GameScreen
 
     public boolean isBlocked (int x, int y)
     {
-        return this.map.isSolid(x, y) || this.player.isOn(x, y) || getPersonAt(x, y) != null || getItemAt(x, y) != null;
+        return this.player.isOn(x, y) || isBlockedForPlayer(x, y);
+    }
+
+    public boolean isBlockedForPlayer (int x, int y)
+    {
+        return this.map.isSolid(x, y) || getPersonAt(x, y) != null || getItemAt(x, y) != null || isCarOn(x, y, null);
     }
 
     public MapPerson getPersonAt (int x, int y)
     {
         for (MapPerson person : this.people) if (person.isOn(x, y)) return person;
         return null;
+    }
+
+    public boolean isBlockedForCar (MapCar car, int x, int y)
+    {
+        return this.player.isOn(x, y) || getPersonAt(x, y) != null || isCarOn(x, y, car);
+    }
+
+    // ignored: the car that is asking (null: look at all cars)
+    private boolean isCarOn (int x, int y, MapCar ignored)
+    {
+        for (MapCar car : this.cars) if (car != ignored && car.isOn(x, y)) return true;
+        return false;
     }
 
     // an item on the ground that was not picked up yet
@@ -153,22 +187,22 @@ public class WorldScreen extends GameScreen
 
         this.time++;
         this.painter.update();
+        this.player.stand();
 
         // a trainer has seen the player => the player has to wait
         if (this.battles.isTrainerComing())
         {
+            this.player.settle();
             this.battles.updateTrainer();
             return;
         }
 
         for (MapPerson person : this.people) person.update(this);
+        for (MapCar car : this.cars) car.update(this);
 
-        boolean hasArrived = false;
-
-        if (this.player.isMoving())
+        if (this.player.isJumping())
         {
-            hasArrived = this.player.updateStep(keys);
-            if (!hasArrived) return;
+            if (!this.player.updateJump()) return;
             savePosition();
             if (arrive()) return;
         }
@@ -188,12 +222,14 @@ public class WorldScreen extends GameScreen
             return;
         }
 
-        this.player.updateWalking(keys, this, hasArrived);
+        boolean hasArrived = this.player.updateWalking(keys, this);
         savePosition();
+        if (hasArrived && arrive()) return;
+        walkThroughGrass();
 
     }
 
-    // return true if something happened, so the player stops walking
+    // return true if something happened
     private boolean arrive ()
     {
 
@@ -207,13 +243,22 @@ public class WorldScreen extends GameScreen
 
         if (this.battles.lookForPlayer()) return true;
 
-        if (this.map.isEncounter(this.player.getX(), this.player.getY()))
-        {
-            this.painter.showGrassRustle(this.player.getX(), this.player.getY());
-            if (this.isEncountersOn && this.battles.rollWildPokemon(this.map.encounterRate)) return true;
-        }
-
+        if (this.map.isEncounter(this.player.getX(), this.player.getY())) this.painter.showGrassRustle(this.player.getX(), this.player.getY());
         return false;
+
+    }
+
+    // Only the distance counts, not the cells. So a wild Pokémon also finds a player who walks in small circles or makes very short steps
+    private void walkThroughGrass ()
+    {
+
+        if (!this.map.isEncounter(this.player.getX(), this.player.getY())) return;
+
+        this.grassDistance += this.player.getLastDistance();
+        if (this.grassDistance < Walker.TILE) return;
+
+        this.grassDistance -= Walker.TILE;
+        if (this.isEncountersOn) this.battles.rollWildPokemon(this.map.encounterRate);
 
     }
 
@@ -329,6 +374,11 @@ public class WorldScreen extends GameScreen
     public ArrayList<MapPerson> getPeople ()
     {
         return this.people;
+    }
+
+    public ArrayList<MapCar> getCars ()
+    {
+        return this.cars;
     }
 
     public Travel getTravel ()

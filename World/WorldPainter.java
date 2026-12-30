@@ -4,7 +4,7 @@
  * Description: Draws the map screen: ground, objects, people, weather, darkness, and the sign with the name of the area
 
  * The order matters, because everything that is drawn later covers the things that were drawn before:
- * 1. ground | 2. flat objects & items | 3. objects & people from the top to the bottom | 4. weather, darkness, sign
+ * 1. ground | 2. flat objects & items | 3. objects, people & cars from the top to the bottom | 4. weather, darkness, sign
 
  * Method Descriptions:
  * update: Moves the animations forward
@@ -166,6 +166,8 @@ public class WorldPainter
 
         for (MapPerson person : this.world.getPeople()) standing.add(new Standing(person.getPixelY() + TILE, () -> drawWalker(g, person, cameraX, cameraY, time)));
 
+        for (MapCar car : this.world.getCars()) standing.add(new Standing(car.getBottom(), () -> car.draw(g, cameraX, cameraY, time)));
+
         // +1: the player is drawn over a person at the same height
         PlayerWalker player = this.world.getPlayer();
         standing.add(new Standing(player.getPixelY() + TILE + 1, () -> drawWalker(g, player, cameraX, cameraY, time)));
@@ -211,9 +213,14 @@ public class WorldPainter
         walker.draw(g, cameraX, cameraY);
         if (walker.isJumping()) return;
 
-        // the grass covers the feet (while walking, there are 2 cells that can cover them)
-        coverFeet(g, walker, walker.getX(), walker.getY(), cameraX, cameraY, time);
-        if (walker.isMoving()) coverFeet(g, walker, walker.getFromX(), walker.getFromY(), cameraX, cameraY, time);
+        // the grass covers the feet (while walking, there are several cells that can cover them)
+        int lastX = Math.floorDiv(walker.getPixelX() + TILE - 1, TILE);
+        int lastY = Math.floorDiv(walker.getPixelY() + TILE - 1, TILE);
+
+        for (int y = Math.floorDiv(walker.getPixelY(), TILE); y <= lastY; y++)
+        {
+            for (int x = Math.floorDiv(walker.getPixelX(), TILE); x <= lastX; x++) coverFeet(g, walker, x, y, cameraX, cameraY, time);
+        }
 
     }
 

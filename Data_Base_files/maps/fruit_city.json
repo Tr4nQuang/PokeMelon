@@ -223,7 +223,6 @@
     {"name": "bush", "x": 2, "y": 10},
     {"name": "tree_oak", "x": 58, "y": 10},
     {"name": "bush", "x": 2, "y": 11},
-    {"name": "car_red", "x": 17, "y": 11},
     {"name": "tree_oak", "x": 62, "y": 11},
     {"name": "tree_oak", "x": 0, "y": 12},
     {"name": "tree_blossom", "x": 0, "y": 13},
@@ -310,12 +309,8 @@
     {"name": "bench", "x": 45, "y": 28},
     {"name": "lamp_city", "x": 58, "y": 28},
     {"name": "tree_forest", "x": 61, "y": 28},
-    {"name": "car_blue", "x": 17, "y": 30},
-    {"name": "car_red", "x": 37, "y": 30},
-    {"name": "car_blue", "x": 57, "y": 30},
     {"name": "manhole", "x": 18, "y": 32},
     {"name": "manhole", "x": 45, "y": 32},
-    {"name": "car_red", "x": 6, "y": 33},
     {"name": "bus", "x": 21, "y": 33},
     {"name": "lamp_city", "x": 5, "y": 34},
     {"name": "manhole", "x": 12, "y": 34},
@@ -373,7 +368,6 @@
     {"name": "tree_forest", "x": 0, "y": 48},
     {"name": "bush_flower", "x": 3, "y": 48},
     {"name": "tree_berry", "x": 5, "y": 48},
-    {"name": "car_blue", "x": 44, "y": 48},
     {"name": "tree_berry", "x": 58, "y": 48},
     {"name": "tree_pine", "x": 0, "y": 49},
     {"name": "bush_flower", "x": 8, "y": 49},
@@ -506,5 +500,16 @@
     {"id": "fruit_city_item_2", "x": 61, "y": 55, "item": 2, "amount": 1},
     {"id": "fruit_city_item_3", "x": 22, "y": 39, "item": 1, "amount": 1},
     {"id": "fruit_city_item_4", "x": 3, "y": 49, "item": 5, "amount": 1}
+  ],
+  "cars": [
+    {"name": "car_red", "x": 17, "y": 11, "route": [{"x": 11, "y": 11}, {"x": 11, "y": 48}, {"x": 52, "y": 48}, {"x": 52, "y": 11}]},
+    {"name": "car_blue", "x": 44, "y": 48, "route": [{"x": 11, "y": 11}, {"x": 11, "y": 48}, {"x": 52, "y": 48}, {"x": 52, "y": 11}]},
+    {"name": "car_blue", "x": 17, "y": 30, "route": [{"x": 13, "y": 13}, {"x": 30, "y": 13}, {"x": 30, "y": 30}, {"x": 13, "y": 30}]},
+    {"name": "car_red", "x": 37, "y": 30, "route": [{"x": 32, "y": 13}, {"x": 50, "y": 13}, {"x": 50, "y": 30}, {"x": 32, "y": 30}]},
+    {"name": "car_blue", "x": 40, "y": 32, "route": [{"x": 32, "y": 32}, {"x": 50, "y": 32}, {"x": 50, "y": 46}, {"x": 32, "y": 46}]},
+    {"name": "car_red", "x": 52, "y": 30, "route": [{"x": 11, "y": 11}, {"x": 11, "y": 48}, {"x": 52, "y": 48}, {"x": 52, "y": 11}]},
+    {"name": "car_red", "x": 30, "y": 20, "route": [{"x": 13, "y": 13}, {"x": 30, "y": 13}, {"x": 30, "y": 30}, {"x": 13, "y": 30}]},
+    {"name": "car_blue", "x": 32, "y": 18, "route": [{"x": 32, "y": 13}, {"x": 50, "y": 13}, {"x": 50, "y": 30}, {"x": 32, "y": 30}]},
+    {"name": "car_red", "x": 32, "y": 40, "route": [{"x": 32, "y": 32}, {"x": 50, "y": 32}, {"x": 50, "y": 46}, {"x": 32, "y": 46}]}
   ]
 }

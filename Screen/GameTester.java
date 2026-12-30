@@ -258,6 +258,12 @@ public class GameTester
         }
     }
 
+    // the player can also stand between 2 cells
+    private static boolean isOnWholeCell (PlayerWalker player)
+    {
+        return player.getPixelX() % Walker.TILE == 0 && player.getPixelY() % Walker.TILE == 0;
+    }
+
     // walk step by step, until the player arrives or something else happens (a door, a trainer, a wild Pokemon)
     private boolean walkTo (int goalX, int goalY)
     {
@@ -277,10 +283,10 @@ public class GameTester
                 int startX = player.getX();
                 int startY = player.getY();
                 this.keys.press(next.button);
-                for (int i = 0; i < 30 && player.getX() == startX && player.getY() == startY; i++) tick(1);
+                for (int i = 0; i < 40 && (player.getX() == startX && player.getY() == startY || !isOnWholeCell(player)); i++) tick(1);
                 this.keys.release(next.button);
             }
-            tick(next == null ? 30 : 17); // no way: somebody can be in the way, wait until they walk on
+            tick(next == null ? 30 : 1); // no way: somebody can be in the way, wait until they walk on
 
             // a trainer or a wild Pokemon is in the way => fight
             if (this.game.screens.getTop() != world || this.game.screens.isFading() || world.getBattles().isTrainerComing())
