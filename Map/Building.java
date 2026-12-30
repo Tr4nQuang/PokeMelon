@@ -9,6 +9,9 @@ public abstract class Building {
     public abstract void enter(Player player, DisplayMachine displayMachine, Scanner scan);
 
     protected static int parseInt(String inpuString) {
+        // empty input (just pressing Enter) or a lonely "-" is not a number => invalid
+        if (inpuString.isEmpty() || inpuString.equals("-")) return -1;
+
         int ans = 0;
         int coef = 1;
 

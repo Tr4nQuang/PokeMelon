@@ -12,6 +12,8 @@
  * takeBus: Manages map navigation and changing the player's current area
  * manageParty: Provides an interface for viewing Pokémon stats and reordering the party sequence
  * displayInventory: Handles item selection and usage on party Pokémon outside of combat
+ * keepDamagedSave: Asks what to do when the save file cannot be loaded, and keeps the damaged file under another name
+ * confirmExit: Asks the player to save before leaving the game
  * saveGame: Triggers the FileManager to persist the player's current game state to a file
  * giftCode: Validates input codes to grant rewards like money and items to the player
  **/
@@ -68,7 +70,19 @@ class PokeMelon
 		if (!fileManager.checkSaveFile()) player = newGameEngine.startNewJourney(map);
 
 		// if save file exists => load player from save file
-		else player = fileManager.loadGame(map);
+		else
+		{
+
+			player = fileManager.loadGame(map);
+
+			// if save file is damaged => ask to start a new game
+			if (player == null)
+			{
+				if (!keepDamagedSave(fileManager, scan)) return; // player chooses to exit
+				player = newGameEngine.startNewJourney(map);
+			}
+
+		}
 
 
 		// start the game loop
@@ -129,7 +143,7 @@ class PokeMelon
 
 			if (gameChoice == 8) giftCode(player, displayMachine, scan);
 
-			if (gameChoice == 0) break;
+			if (gameChoice == 0 && confirmExit(fileManager, player, scan)) break;
 
 		}
 
@@ -143,6 +157,9 @@ class PokeMelon
 
 	public static int parseInt (String inpuString)
     {
+
+        // empty input (just pressing Enter) or a lonely "-" is not a number => invalid
+        if (inpuString.isEmpty() || inpuString.equals("-")) return -1;
 
         int ans = 0;
         int coef = 1;
@@ -497,6 +514,75 @@ class PokeMelon
 	{
 		fileManager.saveGame(player);
 		waitForEnter(scan);
+	}
+
+
+	// ask what to do with a damaged save file. Return true => start a new game, return false => exit the game
+	public static boolean keepDamagedSave (FileManager fileManager, Scanner scan)
+	{
+
+		while (true)
+		{
+
+			System.out.println("\n  Your save file is damaged and cannot be loaded.");
+			System.out.println("  [1] Start a new game (the damaged file will be kept under another name)");
+			System.out.println("  [0] Exit without changing anything");
+			System.out.print("> ");
+			int choice = parseInt(scan.nextLine());
+
+			if (choice == 0) return false;
+
+			if (choice == 1)
+			{
+
+				String newName = fileManager.keepDamagedSave();
+
+				if (newName == null)
+				{
+					System.out.println("  The damaged file could not be renamed, so no new game was started.");
+					return false;
+				}
+
+				System.out.println("  The damaged file is now called " + newName);
+				waitForEnter(scan);
+				return true;
+
+			}
+
+		}
+
+	}
+
+
+	// -------------------- Option 0: Exit -------------------- //
+
+
+	// ask the player to save before leaving. Return true => leave the game, return false => go back to the main menu
+	public static boolean confirmExit (FileManager fileManager, Player player, Scanner scan)
+	{
+
+		while (true)
+		{
+
+			System.out.println("\n  Save before leaving?");
+			System.out.println("  [1] Save and exit");
+			System.out.println("  [2] Exit without saving");
+			System.out.println("  [0] Go back");
+			System.out.print("> ");
+			int choice = parseInt(scan.nextLine());
+
+			if (choice == 0) return false;
+			if (choice == 2) return true;
+
+			if (choice == 1)
+			{
+				if (fileManager.saveGame(player)) return true; // only leave when the game is saved successfully
+				waitForEnter(scan);
+				return false;
+			}
+
+		}
+
 	}
 
 

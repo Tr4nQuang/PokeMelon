@@ -33,6 +33,9 @@ public class BuildingManager {
     }
 
     private static int parseInt(String inpuString) {
+        // empty input (just pressing Enter) or a lonely "-" is not a number => invalid
+        if (inpuString.isEmpty() || inpuString.equals("-")) return -1;
+
         int ans = 0;
         int coef = 1;
 
