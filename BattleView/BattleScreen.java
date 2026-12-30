@@ -271,7 +271,7 @@ public class BattleScreen extends GameScreen
         this.isFinished = true;
 
         this.game.screens.fade(() -> {
-            this.game.screens.close();
+            this.game.screens.close(this); // not the top one: the player can have opened something else during the fade
             this.whenDone.accept(this.battle.getResult());
         });
 

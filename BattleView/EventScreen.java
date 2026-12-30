@@ -132,7 +132,7 @@ public class EventScreen extends GameScreen
         }
 
         this.isClosed = true;
-        this.game.screens.close();
+        this.game.screens.close(this);
         if (this.whenDone != null) this.whenDone.run();
 
     }

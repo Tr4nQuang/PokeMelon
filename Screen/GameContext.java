@@ -10,6 +10,7 @@
  * enterWorld: Fades to the map
  * openDialog: Shows a text box
  * requestExit: Called when the player closes the window. Asks to save first
+ * askToSave: Opens the "Save before leaving?" question
  * quit: Closes the game
  **/
 
@@ -124,6 +125,13 @@ public class GameContext
             quit();
             return;
         }
+
+        this.screens.runAfterFade(this::askToSave);
+
+    }
+
+    private void askToSave ()
+    {
 
         this.exitQuestion = new ChoiceScreen(this, "Save before leaving?", EXIT_OPTIONS, (choice) ->
         {

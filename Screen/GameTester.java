@@ -9,9 +9,10 @@
  * Commands:
  * title | newgame <name> <1, 4 or 7> | load | save | goto <map> [x y] | press <BUTTON> [times] | hold <BUTTON> <updates> | type <text> | wait <updates>
  * shot <name> | map <name> | wild <pokemon id> <level> | trainer | gift | hurt | faint | level <n> | add <pokemon id> <level>
- * random <updates> <seed> (presses random buttons, and prints how long each screen was open)
+ * random <updates> <seed> (presses random buttons, sometimes closes the window, prints how long each screen was open, and warns if one never closes)
  * fight (presses A until the battle or the dialog is over; walk and exit do this by themselves)
  * walk <x> <y> (finds the way and walks there) | exit <north, south, west or east> (walks out of the area)
+ * closewindow (the same as a click on the close button of the window)
  * download <milliseconds> (really waits, so that the pictures of the Pokemon can be downloaded)
  * speed <updates> (prints how long it takes to update and draw the screen)
  * open <party, bag, boxes, bus, save, gift, pause> | encounters <on, off> | heal | state
@@ -46,6 +47,8 @@ public class GameTester
     private static final int SCALE = 3;
     private static final int PRESS_TIME = 3;     // updates that a button is held by "press"
     private static final int PAUSE_TIME = 6;     // updates after "press"
+    private static final int CLOSE_CHANCE = 60;   // "random" closes the window about once in this many button presses
+    private static final int STUCK_TIME = 20000; // updates on the same screen, until "random" says that it is stuck
     private static final int FADE_LIMIT = 200;   // updates to wait for a fade to end
 
     private final GameContext game = new GameContext();
@@ -160,6 +163,7 @@ public class GameTester
 
         else if (command.equals("wait")) tick(Integer.parseInt(words[1]));
         else if (command.equals("random")) playRandom(Integer.parseInt(words[1]), Long.parseLong(words[2]));
+        else if (command.equals("closewindow")) this.game.requestExit();
         else if (command.equals("speed")) measureSpeed(Integer.parseInt(words[1]));
         else if (command.equals("walk")) walkTo(Integer.parseInt(words[1]), Integer.parseInt(words[2]));
         else if (command.equals("fight")) fight();
@@ -371,6 +375,8 @@ public class GameTester
         java.util.TreeMap<String, Integer> visits = new java.util.TreeMap<String, Integer>();
 
         int restarts = 0;
+        GameScreen lowest = null; // the screen on top of the map
+        int timeOnScreen = 0;
 
         for (int done = 0; done < updates;)
         {
@@ -384,6 +390,7 @@ public class GameTester
             if (random.nextInt(20) == 0) this.keys.type("" + (char) (32 + random.nextInt(95)));
             tick(time);
             this.keys.release(button);
+            if (random.nextInt(CLOSE_CHANCE) == 0 || (this.game.screens.isFading() && random.nextInt(4) == 0)) this.game.requestExit();
             tick(1);
             done += time + 1;
 
@@ -394,6 +401,17 @@ public class GameTester
                 restarts++;
                 if (!this.game.loadGame()) this.game.startNewGame("Random", 1);
                 enterWorld();
+            }
+
+            // a screen that never closes, whatever the player presses, is a bug
+            GameScreen now = this.game.screens.getAbove(this.game.world);
+            timeOnScreen = now == lowest && now != null ? timeOnScreen + time + 1 : 0;
+            lowest = now;
+
+            if (timeOnScreen > STUCK_TIME)
+            {
+                System.out.println("random " + seed + ": STUCK on " + now.getClass().getSimpleName());
+                return;
             }
 
             String place = this.game.screens.getTop().getClass().getSimpleName();
