@@ -29,7 +29,7 @@ public class GiftCodeScreen extends GameScreen
 
     private static final int MAX_LENGTH = 20;
 
-    private String code = "";
+    private final TextInput input = new TextInput(MAX_LENGTH);
     private int time = 0;
 
 
@@ -58,17 +58,10 @@ public class GiftCodeScreen extends GameScreen
         this.time++;
 
         // the codes only have capital letters, so small letters are fine too
-        for (char c : keys.getTyped().toUpperCase().toCharArray())
-        {
-            if (this.code.length() < MAX_LENGTH && c != ' ' && PixelFont.canDraw(c)) this.code += c;
-        }
+        this.input.update(keys);
+        this.input.setText(this.input.getText().toUpperCase().replace(" ", ""));
 
         if (keys.isPressed(Button.ESCAPE)) game.screens.close();
-
-        else if (keys.isRepeated(Button.BACKSPACE))
-        {
-            if (!this.code.isEmpty()) this.code = this.code.substring(0, this.code.length() - 1);
-        }
 
         else if (keys.isPressed(Button.ENTER)) checkCode();
 
@@ -77,9 +70,10 @@ public class GiftCodeScreen extends GameScreen
     private void checkCode ()
     {
 
-        if (this.code.isEmpty()) return;
+        String code = this.input.getText();
+        if (code.isEmpty()) return;
 
-        if (GiftCodeMenu.redeem(game.player, this.code))
+        if (GiftCodeMenu.redeem(game.player, code))
         {
             String[] lines = {"The code is right! You've received 20 of each item and 100,000 PokéCoins!"};
             game.screens.open(new DialogScreen(game, null, lines, () -> game.screens.close()));
@@ -87,7 +81,8 @@ public class GiftCodeScreen extends GameScreen
 
         else
         {
-            this.code = "";
+            this.input.setText("");
+            this.input.waitForRelease();
             game.screens.open(new DialogScreen(game, null, new String[] {"This code does not work. Check the letters and try again."}, null));
         }
 
@@ -105,7 +100,7 @@ public class GiftCodeScreen extends GameScreen
         PixelFont.drawCenter(g, "GIFT CODE", 160, 85, UiBox.TEXT_BLUE, UiBox.TEXT_SHADOW);
 
         UiBox.drawPanel(g, 56, 101, 208, 20, UiBox.SELECTED, UiBox.SELECTED_EDGE);
-        int end = PixelFont.drawShadow(g, this.code, 64, 107, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        int end = PixelFont.drawShadow(g, this.input.getText(), 64, 107, UiBox.TEXT, UiBox.TEXT_SHADOW);
 
         if (this.time / 25 % 2 == 0)
         {

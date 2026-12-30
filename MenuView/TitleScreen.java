@@ -7,7 +7,7 @@
  * TitleScreen: Creates the menu. "Continue" is only there when a save file exists
  * update: Waits for a key first, then moves through the menu
  * continueGame: Loads the save file, or asks about it when it is damaged
- * askNewGame: Warns the player before a new game when there is already a save file
+ * askNewGame: Warns the player before a new game when there is already a save file (another question comes when it is damaged)
  * askDamagedSave: The same question as in the text version. The damaged file is kept under another name
  **/
 
@@ -114,6 +114,13 @@ public class TitleScreen extends GameScreen
         if (!game.fileManager.checkSaveFile())
         {
             openNewGame();
+            return;
+        }
+
+        // only look at the file, the saved game must not be opened here
+        if (game.fileManager.loadGame(game.map) == null)
+        {
+            askDamagedSave();
             return;
         }
 
