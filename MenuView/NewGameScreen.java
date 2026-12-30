@@ -44,7 +44,8 @@ public class NewGameScreen extends GameScreen
     private static final String[] STARTER_TEXTS = {"A calm friend with a seed on its back.", "A brave friend with a flame on its tail.", "A clever friend with a hard shell."};
 
     private int step = STEP_TALK;
-    private String name = "";
+    private final TextInput nameInput = new TextInput(MAX_NAME_LENGTH);
+    private String name = "";   // the finished name
     private final MenuCursor starter = new MenuCursor(STARTERS.length, STARTERS.length);
     private int time = 0;
 
@@ -91,13 +92,7 @@ public class NewGameScreen extends GameScreen
     private void updateName (Keys keys)
     {
 
-        for (char c : keys.getTyped().toCharArray())
-        {
-            if (this.name.length() < MAX_NAME_LENGTH && PixelFont.canDraw(c)) this.name += c;
-        }
-
-        if (keys.isRepeated(Button.BACKSPACE) && !this.name.isEmpty()) this.name = this.name.substring(0, this.name.length() - 1);
-
+        this.nameInput.update(keys);
         if (keys.isPressed(Button.ENTER)) confirmName();
 
     }
@@ -105,8 +100,12 @@ public class NewGameScreen extends GameScreen
     private void confirmName ()
     {
 
-        this.name = this.name.trim();
+        this.name = this.nameInput.getText().trim();
         if (this.name.isEmpty()) this.name = DEFAULT_NAME;
+
+        // the box is shown again when the player says no
+        this.nameInput.setText(this.name);
+        this.nameInput.waitForRelease();
 
         this.step = STEP_TALK;
 
@@ -196,8 +195,9 @@ public class NewGameScreen extends GameScreen
 
         g.setColor(UiBox.CARD_EDGE);
         g.fillRect(120, 202, 146, 1);
-        int end = PixelFont.drawShadow(g, this.name, 122, 191, UiBox.TEXT, UiBox.TEXT_SHADOW);
-        if (this.name.endsWith(" ")) end = Math.max(end, 122);
+        String typedName = this.nameInput.getText();
+        int end = PixelFont.drawShadow(g, typedName, 122, 191, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        if (typedName.endsWith(" ")) end = Math.max(end, 122);
 
         if (this.time / 25 % 2 == 0)
         {
