@@ -6,7 +6,7 @@
  * Method Descriptions:
  * Pokedex: Constructor that reads pokemon_dataBase.json to initialize Pokémon and assign moves
  * getSize: Returns the total number of Pokémon currently loaded in the database
- * getPokemon: Retrieves a specific Pokemon object by its unique ID
+ * getPokemon: Retrieves a specific Pokemon object by its unique ID or by its name
  * getPokedex: Returns the full array of all loaded Pokémon objects
  * display: Iterates through the Pokedex array and prints the detailed statistics for every Pokémon
  **/
@@ -117,6 +117,19 @@ public class Pokedex {
     public Pokemon getPokemon (int inputId)
     {
         return this.pokedex[inputId];
+    }
+
+    // get a specific pokemon (using name), return null if there is no pokemon with this name
+    public Pokemon getPokemon (String inputName)
+    {
+
+        for (Pokemon pokemon : this.pokedex)
+        {
+            if (pokemon != null && pokemon.getName().equalsIgnoreCase(inputName)) return pokemon;
+        }
+
+        return null;
+
     }
 
     // get list of pokemon

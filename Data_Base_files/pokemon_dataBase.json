@@ -2879,6 +2879,37 @@
     ]
   },
   {
+    "id": 110,
+    "name": "galarian-weezing",
+    "gen": 8,
+    "rarity": "rare",
+    "type1": "poison",
+    "type2": "fairy",
+    "hp": 65,
+    "atk": 90,
+    "dfs": 120,
+    "spd": 60,
+    "catchRate": 60.0,
+    "baseExp": 172.0,
+    "growthRate": "medium_fast",
+    "evolutionLevel": -1,
+    "evolutionName": "none",
+    "moves": [
+      { "id": 33, "unlockedLevel": 1 },
+      { "id": 123, "unlockedLevel": 1 },
+      { "id": 124, "unlockedLevel": 1 },
+      { "id": 120, "unlockedLevel": 43 },
+      { "id": 153, "unlockedLevel": 53 },
+      { "id": 372, "unlockedLevel": 15 },
+      { "id": 458, "unlockedLevel": 33 },
+      { "id": 188, "unlockedLevel": 48 },
+      { "id": 499, "unlockedLevel": 19 },
+      { "id": 562, "unlockedLevel": 50 },
+      { "id": 60, "unlockedLevel": 1 },
+      { "id": 257, "unlockedLevel": 1 }
+    ]
+  },
+  {
     "id": 111,
     "name": "rhyhorn",
     "gen": 1,
@@ -7540,7 +7571,7 @@
     "baseExp": 53.0,
     "growthRate": "erratic",
     "evolutionLevel": 20,
-    "evolutionName": "shedinja",
+    "evolutionName": "ninjask",
     "moves": [
       { "id": 10, "unlockedLevel": 1 },
       { "id": 91, "unlockedLevel": 45 },
@@ -14338,6 +14369,41 @@
     ]
   },
   {
+    "id": 555,
+    "name": "darmanitan",
+    "gen": 8,
+    "rarity": "rare",
+    "type1": "ice",
+    "type2": null,
+    "hp": 105,
+    "atk": 140,
+    "dfs": 55,
+    "spd": 95,
+    "catchRate": 60.0,
+    "baseExp": 168.0,
+    "growthRate": "medium_slow",
+    "evolutionLevel": -1,
+    "evolutionName": "none",
+    "moves": [
+      { "id": 33, "unlockedLevel": 1 },
+      { "id": 99, "unlockedLevel": 1 },
+      { "id": 205, "unlockedLevel": 1 },
+      { "id": 510, "unlockedLevel": 1 },
+      { "id": 424, "unlockedLevel": 11 },
+      { "id": 29, "unlockedLevel": 14 },
+      { "id": 263, "unlockedLevel": 19 },
+      { "id": 7, "unlockedLevel": 22 },
+      { "id": 37, "unlockedLevel": 27 },
+      { "id": 394, "unlockedLevel": 33 },
+      { "id": 359, "unlockedLevel": 35 },
+      { "id": 276, "unlockedLevel": 47 },
+      { "id": 315, "unlockedLevel": 54 },
+      { "id": 44, "unlockedLevel": 1 },
+      { "id": 52, "unlockedLevel": 1 },
+      { "id": 253, "unlockedLevel": 32 }
+    ]
+  },
+  {
     "id": 556,
     "name": "maractus",
     "gen": 5,
@@ -17657,6 +17723,34 @@
     ]
   },
   {
+    "id": 678,
+    "name": "meowstic",
+    "gen": 6,
+    "rarity": "rare",
+    "type1": "psychic",
+    "type2": null,
+    "hp": 74,
+    "atk": 48,
+    "dfs": 76,
+    "spd": 104,
+    "catchRate": 75.0,
+    "baseExp": 163.0,
+    "growthRate": "medium_fast",
+    "evolutionLevel": -1,
+    "evolutionName": "none",
+    "moves": [
+      { "id": 10, "unlockedLevel": 1 },
+      { "id": 343, "unlockedLevel": 5 },
+      { "id": 93, "unlockedLevel": 9 },
+      { "id": 60, "unlockedLevel": 17 },
+      { "id": 252, "unlockedLevel": 19 },
+      { "id": 574, "unlockedLevel": 22 },
+      { "id": 473, "unlockedLevel": 25 },
+      { "id": 94, "unlockedLevel": 40 },
+      { "id": 389, "unlockedLevel": 48 }
+    ]
+  },
+  {
     "id": 679,
     "name": "honedge",
     "gen": 6,
@@ -19400,6 +19494,36 @@
       { "id": 317, "unlockedLevel": 23 },
       { "id": 431, "unlockedLevel": 45 },
       { "id": 444, "unlockedLevel": 48 }
+    ]
+  },
+  {
+    "id": 745,
+    "name": "lycanroc",
+    "gen": 7,
+    "rarity": "rare",
+    "type1": "rock",
+    "type2": null,
+    "hp": 75,
+    "atk": 115,
+    "dfs": 65,
+    "spd": 112,
+    "catchRate": 90.0,
+    "baseExp": 170.0,
+    "growthRate": "medium_fast",
+    "evolutionLevel": -1,
+    "evolutionName": "none",
+    "moves": [
+      { "id": 709, "unlockedLevel": 0 },
+      { "id": 33, "unlockedLevel": 1 },
+      { "id": 44, "unlockedLevel": 1 },
+      { "id": 98, "unlockedLevel": 1 },
+      { "id": 88, "unlockedLevel": 15 },
+      { "id": 317, "unlockedLevel": 23 },
+      { "id": 157, "unlockedLevel": 34 },
+      { "id": 242, "unlockedLevel": 40 },
+      { "id": 431, "unlockedLevel": 45 },
+      { "id": 444, "unlockedLevel": 48 },
+      { "id": 389, "unlockedLevel": 0 }
     ]
   },
   {
@@ -22050,6 +22174,37 @@
       { "id": 51, "unlockedLevel": 1 },
       { "id": 562, "unlockedLevel": 1 },
       { "id": 609, "unlockedLevel": 1 }
+    ]
+  },
+  {
+    "id": 849,
+    "name": "toxtricity",
+    "gen": 8,
+    "rarity": "rare",
+    "type1": "electric",
+    "type2": "poison",
+    "hp": 75,
+    "atk": 98,
+    "dfs": 70,
+    "spd": 75,
+    "catchRate": 45.0,
+    "baseExp": 176.0,
+    "growthRate": "medium_slow",
+    "evolutionLevel": -1,
+    "evolutionName": "none",
+    "moves": [
+      { "id": 209, "unlockedLevel": 0 },
+      { "id": 51, "unlockedLevel": 1 },
+      { "id": 84, "unlockedLevel": 1 },
+      { "id": 491, "unlockedLevel": 1 },
+      { "id": 562, "unlockedLevel": 1 },
+      { "id": 609, "unlockedLevel": 1 },
+      { "id": 351, "unlockedLevel": 8 },
+      { "id": 474, "unlockedLevel": 20 },
+      { "id": 435, "unlockedLevel": 36 },
+      { "id": 398, "unlockedLevel": 40 },
+      { "id": 786, "unlockedLevel": 44 },
+      { "id": 586, "unlockedLevel": 48 }
     ]
   },
   {

@@ -186,7 +186,9 @@ public class Pokemon {
         this.type1 = defaultPokemon.getType1();;
         this.type2 = defaultPokemon.getType2();;
 
-        this.moveList = new ArrayList<>(pokedex.getPokemon(inputId).getMoveList()); // set the move list
+        // set the move list (copy each move, so that every pokemon has its own PP)
+        for (Move m : defaultPokemon.getMoveList()) addMoveList(new Move(m, m.getUnlockedLevel()));
+
         setActivatedMove();                                                         // set the activated move list
         calculateStats(pokedex);                                                    // calculate stats for pokemon
 
@@ -659,6 +661,11 @@ public class Pokemon {
         if (this.evolutionLevel > 0 && this.level >= this.evolutionLevel)
         {
 
+            Pokemon tmpPokemon = pokedex.getPokemon(this.evolutionName); // get the evolution form by its name
+            if (tmpPokemon == null) return;                              // evolution form is not in the data base => cannot evolve
+
+            String oldName = this.name; // for displaying message
+
             // display messages
             System.out.printf ("What? %s is evolving!\n", this.name.toUpperCase());
             System.out.println ("...");
@@ -671,9 +678,7 @@ public class Pokemon {
             // 2. update base stats
             // 3. update system information
             // 4. update evolution information
-            this.id++; // increase id by 1 because all type of 1 pokemon are stored adjacent in the data base file
-            Pokemon tmpPokemon = pokedex.getPokemon(this.id); // get the evolution form
-
+            this.id = tmpPokemon.getId();
             this.name = tmpPokemon.getName();
             this.gen = tmpPokemon.getGen();
             this.rarity = tmpPokemon.getRarity();
@@ -692,7 +697,7 @@ public class Pokemon {
             // -------------------- ---------------------- -------------------- //
 
             // displat congratulation message
-            System.out.printf ("Congratulations! Your %s evolved into %s!\n", pokedex.getPokemon(this.id - 1).getName().toUpperCase(), this.name.toUpperCase());
+            System.out.printf ("Congratulations! Your %s evolved into %s!\n", oldName.toUpperCase(), this.name.toUpperCase());
             this.waitForEnter(scan);
 
         }

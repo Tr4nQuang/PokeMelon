@@ -78,11 +78,12 @@ public class GrowthRate {
         if (rate.equals("fluctuating"))
         {
 
-            if (n <= 15) return (n * n * n) * ((((n + 1) / 3) + 24) / 50);
+            // multiply first and divide by 50 last, because dividing int numbers first would round the result down to 0
+            if (n <= 15) return (n * n * n) * (((n + 1) / 3) + 24) / 50;
 
-            if (15 < n && n <= 36) return (n * n * n) * ((n + 14) / 50);
+            if (15 < n && n <= 36) return (n * n * n) * (n + 14) / 50;
 
-            if (36 < n && n <= 100) return (n * n * n) * (((n / 2) + 32) / 50);
+            if (36 < n && n <= 100) return (n * n * n) * ((n / 2) + 32) / 50;
 
         }
 
