@@ -5,6 +5,7 @@
 
  * Method Descriptions:
  * setMap: Changes the map and places the player on it
+ * makeRoomForPlayer: Moves a person away who stands on the cell of the player when the map opens
  * isBlocked: Checks if nobody can walk on a cell (walls, water, people)
  * update: Does one step of the game (60 times a second)
  * arrive: Is called when the player finishes a step: doors, trainers, wild Pokémon
@@ -31,6 +32,8 @@ public class WorldScreen extends GameScreen
 
     // -------------------- FIELDS -------------------- //
 
+
+    private static final int FARTHEST_ROOM = 3; // how far (in cells) a person is moved to make room for the player
 
     private AreaMap map;
     private PlayerWalker player;
@@ -78,8 +81,33 @@ public class WorldScreen extends GameScreen
             this.people.add(trainer);
         }
 
+        makeRoomForPlayer();
         savePosition();
         if (isNewMap) this.painter.showTitle(inputMap.indoor ? null : inputMap.title); // rooms have no sign
+
+    }
+
+    // somebody can stand on the cell of the player (for example, after loading a game that was saved there) => move them to the nearest free cell
+    private void makeRoomForPlayer ()
+    {
+
+        int playerX = this.player.getX();
+        int playerY = this.player.getY();
+        MapPerson person = getPersonAt(playerX, playerY);
+
+        for (int distance = 1; person != null && distance <= FARTHEST_ROOM; distance++)
+        {
+            for (int y = playerY - distance; y <= playerY + distance; y++)
+            {
+                for (int x = playerX - distance; x <= playerX + distance; x++)
+                {
+                    if (Math.abs(x - playerX) + Math.abs(y - playerY) != distance) continue; // look at the nearest cells first
+                    if (isBlocked(x, y) || this.map.getDoor(x, y) != null) continue;
+                    person.placeAt(x, y);
+                    return;
+                }
+            }
+        }
 
     }
 

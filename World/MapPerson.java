@@ -66,7 +66,7 @@ public class MapPerson extends Walker
             return;
         }
 
-        if (this.isTrainer && !isAtHome())
+        if (!isAtHome() && (this.isTrainer || !this.data.move.equals("wander")))
         {
             walkHome(world);
             return;
@@ -93,7 +93,7 @@ public class MapPerson extends Walker
         return this.x == this.data.x && this.y == this.data.y;
     }
 
-    // a trainer who walked to the player goes back after the battle, so that the way is free again
+    // a trainer who walked to the player (or somebody who had to make room for the player) goes back after the battle, so that the way is free again
     private void walkHome (WorldScreen world)
     {
 

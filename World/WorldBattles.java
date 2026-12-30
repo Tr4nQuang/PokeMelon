@@ -224,7 +224,11 @@ public class WorldBattles
         if (this.game.player.getLeadPokemon() == null)
         {
             this.game.openDialog(null, new String[] {"All your Pokémon have fainted!", "{player} hurried to the Pokémon Centre..."}, () ->
-                this.game.screens.fade(() -> this.world.getTravel().goToPokemonCentre()));
+                this.game.screens.fade(() ->
+                {
+                    this.world.getTravel().goToPokemonCentre();
+                    this.game.openDialog("Talk to the nurse to heal your Pokémon.");
+                }));
         }
 
     }

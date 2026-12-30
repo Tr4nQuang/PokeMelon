@@ -66,7 +66,11 @@ public class Keys extends KeyAdapter
     public void keyPressed (KeyEvent event)
     {
         // shortcuts of the computer (for example Cmd + S) do not belong to the game, and macOS does not always report their release
-        if (event.isMetaDown() || event.isControlDown() || event.isAltDown()) return;
+        if (event.isMetaDown() || event.isControlDown() || event.isAltDown())
+        {
+            releaseAll(); // also of the keys that were held before, otherwise the player could keep on walking
+            return;
+        }
 
         for (Button button : getButtons(event.getKeyCode())) press(button);
     }

@@ -8,7 +8,7 @@
 
  * Commands:
  * title | newgame <name> <1, 4 or 7> | load | save | goto <map> [x y] | press <BUTTON> [times] | hold <BUTTON> <updates> | type <text> | wait <updates>
- * shot <name> | map <name> | wild <pokemon id> <level> | trainer | gift | hurt | faint | level <n> | add <pokemon id> <level>
+ * shot <name> | map <name> | wild <pokemon id> <level> [now] (now: does not wait for the flashes) | trainer | gift | hurt | faint | level <n> | add <pokemon id> <level>
  * random <updates> <seed> (presses random buttons, sometimes closes the window, prints how long each screen was open, and warns if one never closes)
  * fight (presses A until the battle or the dialog is over; walk and exit do this by themselves)
  * walk <x> <y> (finds the way and walks there) | exit <north, south, west or east> (walks out of the area)
@@ -178,7 +178,7 @@ public class GameTester
         else if (command.equals("wild"))
         {
             this.game.world.getBattles().startWildBattle(new Pokemon(this.game.pokedex, Integer.parseInt(words[1]), Integer.parseInt(words[2])));
-            waitForFade();
+            if (words.length < 4) waitForFade();
         }
 
         else if (command.equals("trainer"))

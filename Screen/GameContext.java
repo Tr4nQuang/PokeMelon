@@ -119,8 +119,11 @@ public class GameContext
     public void requestExit ()
     {
 
-        // not on the map yet, or the question is already open and the player closes the window again => leave
-        if (this.world == null || (this.exitQuestion != null && this.screens.contains(this.exitQuestion)))
+        // the question is already open (for example, after a double click on the close button)
+        if (this.exitQuestion != null && this.screens.contains(this.exitQuestion)) return;
+
+        // not on the map yet => there is nothing to save
+        if (this.world == null)
         {
             quit();
             return;
