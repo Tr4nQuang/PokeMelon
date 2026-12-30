@@ -1,0 +1,135 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_blue_top",
+  "b": "wall_blue",
+  "s": "floor_wood_pale_shade",
+  ".": "floor_wood_pale"
+ },
+ "ground": [
+  "ttttttttttt",
+  "bbbbbbbbbbb",
+  "sssssssssss",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "objects": [
+  {
+   "name": "window_blue",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "clock",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "name": "window_blue",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "name": "bed_blue",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "name": "tv",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "name": "desk",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "name": "plant_pot",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "name": "rug_blue",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "name": "stool_blue",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "name": "sofa_blue",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "name": "plant_pot",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 5,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "id": "house_2_kid",
+   "name": "Little Boy",
+   "sprite": "boy",
+   "x": 5,
+   "y": 4,
+   "facing": "up",
+   "move": "look",
+   "lines": [
+    "Shh! My favourite show is on. The trainer is using a FIRE move on a GRASS Pokémon!"
+   ]
+  },
+  {
+   "id": "house_2_dad",
+   "name": "Dad",
+   "sprite": "man",
+   "x": 2,
+   "y": 5,
+   "facing": "right",
+   "move": "stand",
+   "lines": [
+    "Water beats Fire, Fire beats Grass, Grass beats Water. Everything else you learn by losing."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 7,
+   "map": "back"
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 5,
+  "y": 6,
+  "facing": "up"
+ }
+}

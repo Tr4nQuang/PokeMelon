@@ -1,0 +1,145 @@
+{
+ "title": "Apartment House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_lobby_top",
+  "b": "wall_lobby",
+  "s": "floor_lobby_shade",
+  ".": "floor_lobby"
+ },
+ "ground": [
+  "tttttttttttttt",
+  "bbbbbbbbbbbbbb",
+  "ssssssssssssss",
+  "..............",
+  "..............",
+  "..............",
+  "..............",
+  "..............",
+  ".............."
+ ],
+ "objects": [
+  {
+   "name": "mailboxes",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "name": "window_red",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "name": "painting_hill",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "name": "elevator",
+   "x": 11,
+   "y": 1,
+   "lines": [
+    "Only for people who live here."
+   ]
+  },
+  {
+   "name": "clock",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "lobby_counter_side",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "name": "lobby_counter",
+   "x": 0,
+   "y": 5
+  },
+  {
+   "name": "plant_pot",
+   "x": 13,
+   "y": 2
+  },
+  {
+   "name": "rug_red",
+   "x": 6,
+   "y": 6
+  },
+  {
+   "name": "sofa_red",
+   "x": 11,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 11,
+   "y": 6
+  },
+  {
+   "name": "floor_lamp",
+   "x": 13,
+   "y": 5
+  },
+  {
+   "name": "plant_pot",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "name": "plant_pot",
+   "x": 13,
+   "y": 8
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "apartment_lobby_porter",
+   "name": "Porter",
+   "sprite": "man",
+   "x": 2,
+   "y": 4,
+   "facing": "down",
+   "move": "stand",
+   "lines": [
+    "Good day! 42 trainers live in this house. The elevator is always full of Pokémon."
+   ]
+  },
+  {
+   "id": "apartment_lobby_neighbour",
+   "name": "Neighbour",
+   "sprite": "old_woman",
+   "x": 9,
+   "y": 4,
+   "facing": "left",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "My neighbour has a Snorlax. When it snores, my cups dance on the table."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

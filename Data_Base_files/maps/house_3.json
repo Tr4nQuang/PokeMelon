@@ -1,0 +1,136 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_pink_top",
+  "b": "wall_pink",
+  "s": "floor_wood_shade",
+  ".": "floor_wood"
+ },
+ "ground": [
+  "tttttttttt",
+  "bbbbbbbbbb",
+  "ssssssssss",
+  "..........",
+  "..........",
+  "..........",
+  "..........",
+  ".........."
+ ],
+ "objects": [
+  {
+   "name": "window_red",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "painting_melon",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "window_red",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "name": "bookshelf",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "name": "flower_vase",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "name": "kitchen",
+   "x": 6,
+   "y": 2
+  },
+  {
+   "name": "fridge",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "name": "rug_red",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "name": "chair",
+   "x": 3,
+   "y": 4
+  },
+  {
+   "name": "sofa_red",
+   "x": 0,
+   "y": 6
+  },
+  {
+   "name": "flower_vase",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "name": "plant_pot",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 4,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "id": "house_3_woman",
+   "name": "Berta",
+   "sprite": "woman",
+   "x": 6,
+   "y": 5,
+   "facing": "down",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "Shadow Cave gives me goosebumps. Take some Revives with you!"
+   ]
+  },
+  {
+   "id": "house_3_girl",
+   "name": "Lily",
+   "sprite": "girl",
+   "x": 2,
+   "y": 5,
+   "facing": "right",
+   "move": "stand",
+   "lines": [
+    "I want a pink Pokémon. Any pink Pokémon!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 7,
+   "map": "back"
+  },
+  {
+   "x": 5,
+   "y": 7,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 4,
+  "y": 6,
+  "facing": "up"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_cream_top",
+  "b": "wall_cream",
+  "s": "floor_wood_pale_shade",
+  ".": "floor_wood_pale"
+ },
+ "ground": [
+  "ttttttttttt",
+  "bbbbbbbbbbb",
+  "sssssssssss",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
+  "..........."
+ ],
+ "objects": [
+  {
+   "name": "window_blue",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "wall_map",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "window_blue",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "bookshelf",
+   "x": 0,
+   "y": 2
+  },
+  {
+   "name": "bookshelf",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "name": "bookshelf",
+   "x": 4,
+   "y": 2
+  },
+  {
+   "name": "desk",
+   "x": 8,
+   "y": 2
+  },
+  {
+   "name": "stool_red",
+   "x": 8,
+   "y": 3
+  },
+  {
+   "name": "rug_blue",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "name": "sofa_blue",
+   "x": 0,
+   "y": 7
+  },
+  {
+   "name": "floor_lamp",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "name": "plant_pot",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 5,
+   "y": 7
+  }
+ ],
+ "people": [
+  {
+   "id": "house_5_teacher",
+   "name": "Teacher",
+   "sprite": "old_man",
+   "x": 7,
+   "y": 4,
+   "facing": "left",
+   "move": "look",
+   "lines": [
+    "A move that has the same type as its user is stronger. Choose your moves wisely!",
+    "You can change moves in the menu: Party, then Change moves."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 7,
+   "map": "back"
+  },
+  {
+   "x": 6,
+   "y": 7,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 5,
+  "y": 6,
+  "facing": "up"
+ }
+}

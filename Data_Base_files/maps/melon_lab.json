@@ -1,0 +1,185 @@
+{
+ "title": "Professor Melon's Lab",
+ "indoor": true,
+ "legend": {
+  "t": "wall_lab_top",
+  "b": "wall_lab",
+  "s": "floor_lab_shade",
+  ".": "floor_lab"
+ },
+ "ground": [
+  "tttttttttttttttt",
+  "bbbbbbbbbbbbbbbb",
+  "ssssssssssssssss",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................",
+  "................"
+ ],
+ "objects": [
+  {
+   "name": "blackboard",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "window_blue",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "name": "wall_screen",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "name": "window_blue",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "name": "poster",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "name": "clock",
+   "x": 14,
+   "y": 1
+  },
+  {
+   "name": "bookshelf",
+   "x": 0,
+   "y": 3
+  },
+  {
+   "name": "bookshelf",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "name": "starter_table",
+   "x": 7,
+   "y": 5
+  },
+  {
+   "name": "lab_machine",
+   "x": 11,
+   "y": 3
+  },
+  {
+   "name": "lab_machine",
+   "x": 13,
+   "y": 3
+  },
+  {
+   "name": "plant_pot",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "name": "lab_table",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "desk",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "name": "pc",
+   "x": 14,
+   "y": 7
+  },
+  {
+   "name": "stool_blue",
+   "x": 2,
+   "y": 8
+  },
+  {
+   "name": "stool_blue",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "name": "rug_blue",
+   "x": 6,
+   "y": 8
+  },
+  {
+   "name": "plant_pot",
+   "x": 0,
+   "y": 10
+  },
+  {
+   "name": "plant_pot",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "name": "bookshelf",
+   "x": 11,
+   "y": 10
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 13,
+   "y": 10
+  },
+  {
+   "name": "door_mat",
+   "x": 7,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "id": "melon_lab_professor",
+   "name": "Professor Melon",
+   "sprite": "professor",
+   "x": 8,
+   "y": 4,
+   "facing": "down",
+   "move": "stand",
+   "lines": [
+    "Ah, {player}! How is your adventure?",
+    "Each area is home to other types of Pokémon. Take a look at the map in your menu!",
+    "Fight often: Pokémon learn new moves when they grow, and some of them evolve."
+   ]
+  },
+  {
+   "id": "melon_lab_aide",
+   "name": "Assistant",
+   "sprite": "scientist",
+   "x": 4,
+   "y": 6,
+   "facing": "left",
+   "move": "look",
+   "lines": [
+    "We found out that 9 of 10 Pokémon like watermelon. The other one is made of stone."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 7,
+   "y": 10,
+   "map": "back"
+  },
+  {
+   "x": 8,
+   "y": 10,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 7,
+  "y": 9,
+  "facing": "up"
+ }
+}

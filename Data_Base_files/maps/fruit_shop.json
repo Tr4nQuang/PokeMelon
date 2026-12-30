@@ -1,0 +1,161 @@
+{
+ "title": "Fruit Shop",
+ "indoor": true,
+ "legend": {
+  "t": "wall_green_top",
+  "b": "wall_green",
+  "s": "floor_shop_shade",
+  ".": "floor_shop"
+ },
+ "ground": [
+  "ttttttttttttt",
+  "bbbbbbbbbbbbb",
+  "sssssssssssss",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  ".............",
+  "............."
+ ],
+ "objects": [
+  {
+   "name": "window_green",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "poster",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "window_green",
+   "x": 10,
+   "y": 1
+  },
+  {
+   "name": "clock",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "fruit_shelf",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "name": "fruit_shelf",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "name": "fruit_shelf",
+   "x": 9,
+   "y": 2
+  },
+  {
+   "name": "shop_counter",
+   "x": 0,
+   "y": 4
+  },
+  {
+   "name": "shop_counter_side",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "name": "fruit_stand_melon",
+   "x": 6,
+   "y": 5
+  },
+  {
+   "name": "fruit_stand_berry",
+   "x": 9,
+   "y": 5
+  },
+  {
+   "name": "fruit_stand_persimmon",
+   "x": 6,
+   "y": 7
+  },
+  {
+   "name": "fruit_stand_grape",
+   "x": 9,
+   "y": 7
+  },
+  {
+   "name": "crate_in",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "name": "crate_in",
+   "x": 12,
+   "y": 3
+  },
+  {
+   "name": "barrel_in",
+   "x": 0,
+   "y": 8
+  },
+  {
+   "name": "barrel_in",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "name": "plant_pot",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "name": "door_mat",
+   "x": 4,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "fruit_shop_owner",
+   "name": "Shopkeeper",
+   "sprite": "shopkeeper",
+   "x": 2,
+   "y": 3,
+   "facing": "down",
+   "move": "stand",
+   "lines": [
+    "Welcome to the Fruit Shop! Everything is sold out until the next harvest, but you may look around."
+   ]
+  },
+  {
+   "id": "fruit_shop_customer",
+   "name": "Customer",
+   "sprite": "woman",
+   "x": 11,
+   "y": 6,
+   "facing": "left",
+   "move": "look",
+   "lines": [
+    "The melons here are the sweetest of the region. I want ten of them!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 4,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 5,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 4,
+  "y": 7,
+  "facing": "up"
+ }
+}
