@@ -103,7 +103,7 @@ public class MoveChoiceScreen extends GameScreen
             int y = 49 + i * 35;
             Move move = this.pokemon.getMoveActivated()[i];
             UiBox.drawCard(g, 130, y, 180, 32, i == this.cursor.getIndex());
-            if (move != null) PokemonDetailScreen.drawMoveRow(g, move, 136, y + 5, true);
+            if (move != null) PokemonDetailScreen.drawMoveRow(g, move, 136, y + 5, true, false);
         }
 
         UiBox.drawCard(g, 130, 191, 180, 23, this.cursor.getIndex() == MOVES);

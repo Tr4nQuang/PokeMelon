@@ -101,7 +101,8 @@ public class PixelFont
             if (canDraw(c) || c == '\n') result.append(c);
         }
 
-        return result.toString().trim();
+        // an emoji in the middle of a text leaves 2 spaces behind
+        return result.toString().replaceAll(" +", " ").trim();
 
     }
 

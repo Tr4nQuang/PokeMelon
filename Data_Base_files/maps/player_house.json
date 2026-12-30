@@ -21,7 +21,7 @@
  "objects": [
   {
    "name": "window_red",
-   "x": 2,
+   "x": 1,
    "y": 1
   },
   {
@@ -31,12 +31,12 @@
   },
   {
    "name": "window_red",
-   "x": 8,
+   "x": 7,
    "y": 1
   },
   {
    "name": "clock",
-   "x": 7,
+   "x": 4,
    "y": 1
   },
   {

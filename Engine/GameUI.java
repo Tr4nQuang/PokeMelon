@@ -72,6 +72,6 @@ public interface GameUI
     default void itemUsed (Item item, Pokemon target, String text) {}
 
     // an item cannot be used right now
-    default void itemRefused (Item item, String text) {}
+    default void itemRefused (Item item, Pokemon target, String text) {}
 
 }

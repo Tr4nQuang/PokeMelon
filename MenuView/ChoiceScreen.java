@@ -98,7 +98,7 @@ public class ChoiceScreen extends GameScreen
             DialogScreen.drawTextBox(g, null);
             for (int i = 0; i < Math.min(2, this.question.length); i++)
             {
-                PixelFont.drawShadow(g, this.question[i], DialogScreen.BOX_X + 14, DialogScreen.BOX_Y + 10 + i * 14, UiBox.TEXT, UiBox.TEXT_SHADOW);
+                PixelFont.drawShadow(g, this.question[i], DialogScreen.BOX_X + 14, DialogScreen.BOX_Y + 13 + i * DialogScreen.LINE_STEP, UiBox.TEXT, UiBox.TEXT_SHADOW);
             }
             bottom = DialogScreen.BOX_Y - 2;
         }

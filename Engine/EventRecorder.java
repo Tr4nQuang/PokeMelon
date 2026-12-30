@@ -55,6 +55,13 @@ public class EventRecorder implements GameUI
     }
 
 
+    // the item messages use the name as it is in the data base ("charmander"), but the 2D version always shows "CHARMANDER"
+    private static String writeNameBig (String text, Pokemon pokemon)
+    {
+        return pokemon == null ? text : text.replace(" " + pokemon.getName() + " ", " " + upperName(pokemon) + " ");
+    }
+
+
     // -------------------- BATTLE -------------------- //
 
 
@@ -173,7 +180,7 @@ public class EventRecorder implements GameUI
     public void itemUsed (Item item, Pokemon target, String text)
     {
 
-        GameEvent event = new GameEvent(EventType.ITEM_USED, text, target, true);
+        GameEvent event = new GameEvent(EventType.ITEM_USED, writeNameBig(text, target), target, true);
         event.itemId = item.getId();
 
         this.events.add(0, event); // the item comes first, then what it did (HP, level up, ...)
@@ -181,9 +188,9 @@ public class EventRecorder implements GameUI
     }
 
     @Override
-    public void itemRefused (Item item, String text)
+    public void itemRefused (Item item, Pokemon target, String text)
     {
-        addMessage(text);
+        addMessage(writeNameBig(text, target));
     }
 
 }

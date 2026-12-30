@@ -34,7 +34,10 @@
   {
    "name": "wall_screen",
    "x": 7,
-   "y": 1
+   "y": 1,
+   "lines": [
+    "The screen shows a lot of numbers. They look healthy."
+   ]
   },
   {
    "name": "window_blue",

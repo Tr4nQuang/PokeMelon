@@ -165,7 +165,7 @@ public class PartyScreen extends GameScreen
     {
 
         UiBox.drawBackground(g, 320, 240);
-        UiBox.drawHeader(g, 320, this.mode == MANAGE ? "YOUR PARTY" : "CHOOSE A POKéMON");
+        UiBox.drawHeader(g, 320, this.mode == MANAGE ? "YOUR PARTY" : "CHOOSE A POKÉMON");
         PixelFont.drawRight(g, game.player.getParty().getSize() + " / " + PLACES, 312, 5, UiBox.WHITE, UiBox.HEADER_DARK);
 
         for (int i = 0; i < PLACES; i++) drawPlace(g, i);

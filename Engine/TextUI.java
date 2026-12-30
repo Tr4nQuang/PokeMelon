@@ -111,7 +111,7 @@ public class TextUI implements GameUI
     }
 
     @Override
-    public void itemRefused (Item item, String text)
+    public void itemRefused (Item item, Pokemon target, String text)
     {
         System.out.println ("\n⚠️ " + text);
         item.waitForEnter(this.scan);
