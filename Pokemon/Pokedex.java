@@ -28,6 +28,8 @@ public class Pokedex {
     private Pokemon[] pokedex = new Pokemon[2000]; // dictionary of pokemon
     private int size = 0;                          // amount of pokemon inside the dictionary
 
+    private static Pokedex shared = null;          // one pokedex for the whole game, because reading the file again and again is slow
+
 
     // -------------------- JSON DATA -------------------- //
 
@@ -105,6 +107,14 @@ public class Pokedex {
 
 
     // -------------------- GETTERS -------------------- //
+
+
+    // the pokedex that everyone can use (it is created the first time that somebody needs it)
+    public static Pokedex getShared ()
+    {
+        if (shared == null) shared = new Pokedex();
+        return shared;
+    }
 
 
     // get number of pokemon in pokedex
