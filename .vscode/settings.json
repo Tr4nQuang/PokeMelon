@@ -2,5 +2,8 @@
     "java.project.sourcePaths": [
         "ICS4U Final Project",
         ""
+    ],
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
     ]
 }
