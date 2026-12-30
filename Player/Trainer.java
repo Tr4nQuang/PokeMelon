@@ -1,3 +1,16 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Represents a Pokémon trainer entity, storing their name and a party of Pokémon
+
+ * Method Descriptions:
+ * Trainer: Constructors for initializing a player or an NPC with a defined team
+ * getName: Returns the name of the trainer
+ * getParty: Returns the Party object containing the trainer's team
+ * getLeadPokemon: Searches the party and returns the first Pokémon that has HP greater than zero
+ **/
+
+
 package Player;
 import Pokemon.Pokemon;
 

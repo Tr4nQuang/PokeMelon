@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages the experience-to-level progression logic based on official Pokémon growth rate formulas
+
+ * Method Descriptions:
+ * GrowthRate: Constructors for initializing the class with a specific growth rate category
+ * getRate: Returns the current growth rate classification as a string
+ * nextLevelCalculator: Calculates the total experience points required for a Pokémon to reach the next level based on its growth rate formula
+ **/
+
+
 package Pokemon;
 
 

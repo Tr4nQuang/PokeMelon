@@ -1,3 +1,28 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+
+ * Description: This class mainly stores methods for displaying purpose
+
+ * Method Descriptions: 
+ * clearScreen(): Prints 50 blank lines to simulate clearing the console, providing a clean slate for new menus
+ * formatMoveForMenu(Move): A helper that generates a consistent string representation of a move, including its type and current PP
+ * displayBattleHeader(Battle): Renders the top status area during combat, showing the enemy's Pokémon (with HP bar) and the player's active Pokémon
+ * displayBattleMenu(Battle, boolean): The core combat interaction screen showing the four main options: FIGHT, BAG, POKEMON, and RUN
+ * displayFightingMenu(Battle): The sub-menu for attack selection, displaying move names, types, and PP in a clean 2x2 grid
+ * displayInventoryMenu(Battle): Displays the bag items specifically during a battle, allowing for item usage while managing the combat screen layout
+ * displayChangingPokemonMenu(Battle): Lists the player's party members, their status (Active/Fainted), and current HP for the switch-Pokémon mechanic
+ * displayMainMenu(Player): The primary navigation hub displaying the "Trainer Card" (Name, Money, Area, Badges) and links to all major game systems
+ * displayMapMenu(Player): Visualizes the world map and handles area navigation options
+ * displayTrainerBattleIntro(Trainer): Presents the opponent's name and party composition at the start of an NPC encounter
+ * displayBuildingMenu(String): Context-sensitive menu for buildings, dynamically adding "Gym Tower" only when the player is in Fruit City
+ * displayPokemonCentreMenu(): Displays options for healing Pokémon or accessing the PC Boxes
+ * displayBoxesMenu(Player): Lists Pokémon stored in the PC Boxes and provides options to transfer them to the active party
+ * displayManagePartyMenu(Player): Provides an overview of the party and options to inspect detailed stats or rearrange positions
+ * displayInventoryMenu(Player): An overworld-specific inventory view for using items (like potions) outside of battle
+ **/
+
+
 package Engine;
 
 import java.util.*;

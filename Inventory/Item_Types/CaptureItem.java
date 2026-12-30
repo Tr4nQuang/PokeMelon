@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages the Pokémon capture mechanics. It utilizes the official core series capture formula to calculate success probability based on HP, catch rate, and the type of ball used
+
+ * Method Descriptions:
+ * CaptureItem: Constructor that maps Item IDs to their respective capture rate multipliers
+ * getCaptureRate: Retrieves the multiplier associated with the item
+ * use: Executes the capture process, including safety checks, the mathematical alpha/beta probability calculation, the 4-shake animation sequence, and transferring the Pokémon to the party or PC boxes upon success
+**/
+
+
 package Inventory.Item_Types;
 
 import java.util.*;

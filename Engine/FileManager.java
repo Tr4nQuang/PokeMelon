@@ -1,3 +1,18 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: This class manages the saving and loading of player data, including inventory, party Pokémon, box storage, and badge progress, to a text file
+
+ * Method Descriptions:
+ * writePokemon: Writes individual Pokémon data, including stats and moves, to the file
+ * readPokemon: Parses a text line to reconstruct a full Pokémon object
+ * parseInt: Custom utility to convert string tokens to integers, handling negatives
+ * checkSaveFile: Verifies if a valid save file exists for loading
+ * saveGame: Iterates through all player attributes and writes them to player_save.txt
+ * loadGame: Reads the save file to instantiate a new Player object with restored state
+ **/
+
+
 package Engine;
 
 import java.io.*;
@@ -148,7 +163,7 @@ public class FileManager {
             // write basic stats
             writer.write(player.getName());
             writer.newLine();
-            writer.write(String.valueOf(player.getMoney()));
+            writer.write(Integer.toString(player.getMoney()));
             writer.newLine();
 
             // save current location and position
@@ -156,7 +171,7 @@ public class FileManager {
             else writer.write("🏡 Kiwi Village");
 
             writer.newLine();
-            writer.write(player.getPositionX() + "," + player.getPositionY());
+            writer.write(Integer.toString(player.getPositionX()) + "," + Integer.toString(player.getPositionY()));
             writer.newLine();
 
             // save badges as a list that is seperated by comma (indexes 1..8)

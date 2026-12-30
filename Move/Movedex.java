@@ -1,3 +1,16 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Acts as the central database for all combat moves, loading move data from a JSON file and storing them in an accessible array
+
+ * Method Descriptions:
+ * Movedex: Constructor that reads move_dataBase.json and populates the movedex array
+ * getSize: Returns the total number of moves currently stored in the database
+ * getMove: Retrieves a specific Move object by its unique ID
+ * getMovedex: Returns the full array of all loaded moves
+ **/
+
+
 package Move;
 
 import Engine.JsonLoader;

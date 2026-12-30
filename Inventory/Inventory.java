@@ -1,3 +1,18 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages the player's item storage system. It maintains an array of item counts indexed by Item ID, providing a centralized system for adding, consuming, and tracking the quantity of every item available in the game's database (Itemdex)
+
+ * Method Descriptions:
+ * Inventory: Default constructor and copy constructor for object duplication
+ * getInventory: Returns the raw array of item counts
+ * getItemAmount: Retrieves the current count of a specific item by its ID
+ * getItem: Fetches an Item object definition from the Itemdex using an ID
+ * addItem: Increments the count of a specific item by a given amount
+ * useItem: Decrements the count of an item by one if the player has at least one in stock
+ **/
+
+
 package Inventory;
 
 public class Inventory 
@@ -65,12 +80,6 @@ public class Inventory
 
         this.inventory[inputId]--; // decrease amount by 1
 
-    }
-
-    public void display ()
-    {
-        System.out.println("Inventory:");
-        for (int i = 0; i < this.inventory.length; i++) if (this.inventory[i] > 0) System.out.println (itemdex.getItem(i) + " | Amount: " + this.inventory[i]);
     }
 
 }

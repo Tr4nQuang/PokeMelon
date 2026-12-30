@@ -1,3 +1,14 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: this class contains many sorting methods for sorting arrayList of pokemon base on id, level, etc
+
+ * Method Descriptions:
+ * Comparators: is used to compare between 2 variable => return true or false
+ * Sorters: sort the arrayList of pokemon
+ **/
+
+
 package Engine;
 
 import java.util.*;

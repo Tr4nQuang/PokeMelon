@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages health-restoring items (e.g., Potions). It maps specific item IDs to fixed HP restoration values and handles the application of health to a target Pokémon, including validation to ensure items are not used on fainted Pokémon or those already at full health
+
+ * Method Descriptions:
+ * HealingItem: Constructor that initializes the item's HP restoration value based on the Item ID
+ * getHealAmount: Returns the constant HP restoration amount provided by this item
+ * use: Executes the healing logic, checking for fainted or full-health status, applying the HP gain (clamped to Max HP), and providing feedback to the user
+ **/
+
+
 package Inventory.Item_Types;
 
 import Inventory.*;
@@ -76,10 +88,12 @@ public class HealingItem extends Item
             return false;
         }
 
+        // heal for pokemon
         int hpBeforeHeal = playerPokemon.getHp();
         playerPokemon.addHp (Math.min(playerPokemon.getHp() + this.healAmount, playerPokemon.getMaxHp()));
         int hpAfterHeal = playerPokemon.getHp();
 
+        // display message
         System.out.println ("\nUsed " + super.getName() + " on " + playerPokemon.getName() + " and healed " + (hpAfterHeal - hpBeforeHeal) + " HP!");
         waitForEnter(scan);
         return true;

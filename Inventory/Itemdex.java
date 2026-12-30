@@ -1,3 +1,16 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Serves as the central database for all items in the game by loading item definitions from a JSON file
+
+ * Method Descriptions:
+ * Itemdex: Constructor that reads item_dataBase.json and populates the itemdex array based on item categories
+ * getSize: Returns the total number of items loaded into the database
+ * getItem: Retrieves a specific Item object by its unique ID
+ * getItemdex: Returns the full array of all loaded items
+ **/
+
+
 package Inventory;
 
 import Engine.JsonLoader;

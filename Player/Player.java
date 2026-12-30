@@ -1,3 +1,24 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages the state of the player, extending the base Trainer class to include personal inventory, PC storage, badge progress, currency, and geographical location
+
+ * Method Descriptions:
+ * Player: Constructors for initializing a new journey or loading an existing player profile from a save file
+ * getMoney: Returns the current amount of money held by the player
+ * getBadgeCount: Returns an array representing the player's collection of gym badges
+ * getBoxes: Returns the PC storage system containing non-active Pokémon
+ * getInventory: Returns the player's item inventory
+ * getHighestLevel: Scans all party and PC Pokémon and returns the player's peak level
+ * getCurrentArea: Returns the current Area object where the player is located
+ * setCurrentArea: Updates the player's current location in the game world
+ * setMoney: Updates the player's current money balance
+ * getPositionX: Returns the player's X-coordinate on the current map
+ * getPositionY: Returns the player's Y-coordinate on the current map
+ * addMoney: Increments the player's money balance by a specified amount
+ **/
+
+
 package Player;
 
 import java.util.ArrayList;

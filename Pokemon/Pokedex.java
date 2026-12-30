@@ -1,3 +1,17 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Acts as the central database for all Pokémon, loading base statistics and move compatibility from JSON files
+
+ * Method Descriptions:
+ * Pokedex: Constructor that reads pokemon_dataBase.json to initialize Pokémon and assign moves
+ * getSize: Returns the total number of Pokémon currently loaded in the database
+ * getPokemon: Retrieves a specific Pokemon object by its unique ID
+ * getPokedex: Returns the full array of all loaded Pokémon objects
+ * display: Iterates through the Pokedex array and prints the detailed statistics for every Pokémon
+ **/
+
+
 package Pokemon;
 import Engine.JsonLoader;
 import Engine.SortingMachine;

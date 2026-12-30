@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages item-based reviving mechanics (e.g., Revive, Max Revive). It maps item IDs to a percentage of Max HP restored upon revival and ensures that these items can only be used on fainted Pokémon
+
+ * Method Descriptions:
+ * RevivingItem: Constructor that sets the percentage of HP restoration based on the Item ID
+ * getPercentHeal: Returns the percentage multiplier used for HP restoration upon revival
+ * use: Executes the revival logic by verifying the Pokémon is fainted, restoring the calculated amount of HP, and providing user feedback
+ **/
+
+
 package Inventory.Item_Types;
 
 import java.util.*;
@@ -64,8 +76,10 @@ public class RevivingItem extends Item
             return false;
         }
 
+        // revive and heal pokemon
         playerPokemon.addHp (playerPokemon.getMaxHp() * percentHeal / 100);
 
+        // display message
         System.out.println ("\nUsed " + super.getName() + " on " + playerPokemon.getName() + " to revive it and healed " + playerPokemon.getHp() + " HP!");
         waitForEnter(scan);
         return true;

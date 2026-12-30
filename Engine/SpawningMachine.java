@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: is used to spawn a pokemon base on the area's biome
+ 
+ * Method Descriptions:
+ * SpawningMachine: Constructor that initializes biome lists and sets rarity thresholds
+ * getRandomPokemon: Selects a random Pokémon from a list within a specified index range (rarity tier)
+ * spawnPokemon: Handles the spawning logic, selecting a rarity based on fixed weights and adjusting the Pokémon's level based on encounter type (Wild vs. NPC Trainer)
+ **/
+
+
 package Engine;
 
 import java.util.ArrayList;

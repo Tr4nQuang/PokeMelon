@@ -1,3 +1,14 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: this class handles the new game section (set player's name & set player's starter pokemom)
+
+ * Method Descriptions:
+ * startNewJourney: get player input for the player name, and triggers the starter selection process
+ * chooseStarterPokemon: Provides a menu to select a starter, adds it to the player's party, initializes starting inventory/funds, and sets the player's initial world location
+ **/
+
+
 package Engine;
 
 import java.util.*;

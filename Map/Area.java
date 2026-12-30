@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Represents a distinct location in the game world, storing its name, biome type, local map layout, and connections to adjacent areas
+
+ * Method Descriptions:
+ * Area: Default constructor, and copy constructor for object duplication
+ * getName: Returns the name of the area
+ * getType: Returns the integer ID representing the area's biome type
+ **/
+
+
 package Map;
 
 
@@ -40,7 +52,7 @@ public class Area
         north = south = west = east = null;
     }
       
-    // TESTING constructor
+    // default constructor
     public Area (String inputName, int inputType)
     {
         this.name = inputName;

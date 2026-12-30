@@ -1,3 +1,14 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Operates the game world layout by parsing map data from a JSON file and linking individual Area objects into a navigable graph structure
+
+ * Method Descriptions:
+ * GameMap: Constructor that loads world layout data, instantiates all Area nodes, and links them via directional pointers
+ * getArea: Searches the internal HashMap for an area by name and returns the corresponding Area object or null if the area is inaccessible
+ **/
+
+
 package Map;
 
 import java.util.*;
