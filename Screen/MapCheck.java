@@ -6,6 +6,7 @@
  * Method Descriptions:
  * main: Checks all maps (or only the ones that are given)
  * check: Checks one map
+ * checkCars: Checks the round trips of the cars
  * findReachable: Finds every cell that the player can walk to from the spawn
  **/
 
@@ -14,6 +15,8 @@ package Screen;
 
 import java.io.File;
 import java.util.*;
+
+import com.google.gson.Gson;
 
 import Map.GameMap;
 import World.*;
@@ -85,6 +88,8 @@ public class MapCheck
         for (AreaMap.PersonData person : map.trainers) addUnknownSprite(person, unknown);
         if (!unknown.isEmpty()) report("no picture for: " + String.join(", ", unknown));
 
+        checkCars(map);
+
         // area
         if (!map.indoor && new GameMap().getArea(map.area) == null) report("the area " + map.area + " is not in map_dataBase.json");
         if (!map.indoor && !AreaMap.getIdOfArea(map.area).equals(id)) report("the file name should be " + AreaMap.getIdOfArea(map.area));
@@ -138,6 +143,47 @@ public class MapCheck
                 for (int col = 0; col < art.getCols(); col++) isReachable |= isNextTo(reachable, object.x + col, object.y - row);
             }
             if (!isReachable) report(object.name + " (" + object.x + ", " + object.y + ") cannot be read");
+        }
+
+    }
+
+    // cars need a free road, and different round trips must not cross each other (otherwise, the cars could wait for each other forever)
+    private static void checkCars (AreaMap map)
+    {
+
+        HashMap<Integer, String> routeOnCell = new HashMap<Integer, String>();
+
+        for (AreaMap.CarData car : map.cars)
+        {
+
+            for (String name : new String[] {car.name, car.name + "_up", car.name + "_down"}) if (!ObjectArt.exists(name)) report("no picture for: object " + name);
+
+            for (int i = 0; i < car.route.length; i++)
+            {
+                AreaMap.Spot next = car.route[(i + 1) % car.route.length];
+                if ((car.route[i].x == next.x) == (car.route[i].y == next.y)) report(car.name + " cannot drive straight to (" + next.x + ", " + next.y + ")");
+            }
+
+            String route = new Gson().toJson(car.route);
+            boolean isStartOnRoute = false;
+
+            for (int[] cell : MapCar.getCells(car))
+            {
+                int x = cell[0];
+                int y = cell[1];
+                if (x == car.x && y == car.y) isStartOnRoute = true;
+                if (!map.isInside(x, y)) continue;
+
+                String other = routeOnCell.put(y * map.width + x, route);
+                if (other != null && !other.equals(route)) report("two round trips cross at (" + x + ", " + y + ")");
+                if (map.isSolid(x, y) || map.getDoor(x, y) != null) report(car.name + " cannot drive over (" + x + ", " + y + ")");
+                for (AreaMap.PersonData person : map.people) if (person.x == x && person.y == y) report(person.id + " stands in the way of " + car.name);
+                for (AreaMap.PersonData person : map.trainers) if (person.x == x && person.y == y) report(person.id + " stands in the way of " + car.name);
+                for (AreaMap.GroundItem item : map.items) if (item.x == x && item.y == y) report(item.id + " lies in the way of " + car.name);
+            }
+
+            if (!isStartOnRoute) report(car.name + " does not start on its round trip");
+
         }
 
     }

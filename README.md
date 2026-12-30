@@ -82,7 +82,7 @@ The rules are not in these folders. The screens ask `Engine/Battle.java` to play
 
 **Where the Gym goes:** `enterGym` in `MenuView/WorldActions.java`. It is called when the player talks to the guide in the Gym Tower, and the comment there shows how to open a battle against a Gym Leader. The room is `Data_Base_files/maps/gym_tower.json`, and the pictures of the eight leaders are already there (`leader_rock`, `leader_water`, ...).
 
-**How to change a map:** open a file in `Data_Base_files/maps/`. Every letter in `ground` is one cell, and `legend` says what the letter means. `Screen/MapCheck.java` looks for mistakes in all maps.
+**How to change a map:** open a file in `Data_Base_files/maps/`. Every letter in `ground` is one cell, and `legend` says what the letter means. `Screen/MapCheck.java` looks for mistakes in all maps. `cars` lists the cars that drive around, with the corners of their round trip.
 
 ### Text version
 

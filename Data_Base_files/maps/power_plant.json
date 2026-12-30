@@ -259,9 +259,7 @@
     {"name": "crate_stack", "x": 50, "y": 22},
     {"name": "fern", "x": 59, "y": 22},
     {"name": "tree_oak", "x": 57, "y": 23},
-    {"name": "car_red", "x": 37, "y": 24},
     {"name": "tree_pine", "x": 57, "y": 25},
-    {"name": "car_blue", "x": 8, "y": 27},
     {"name": "tree_oak", "x": 58, "y": 27},
     {"name": "sign_city", "x": 4, "y": 28, "lines": ["POWER PLANT. West: Fruit City. Watch your step and your hair."]},
     {"name": "lamp_city", "x": 8, "y": 29},
@@ -422,5 +420,9 @@
     {"id": "power_plant_item_3", "x": 8, "y": 16, "item": 3, "amount": 1},
     {"id": "power_plant_item_4", "x": 27, "y": 4, "item": 9, "amount": 1},
     {"id": "power_plant_item_5", "x": 41, "y": 50, "item": 1, "amount": 2}
+  ],
+  "cars": [
+    {"name": "car_red", "x": 37, "y": 24, "route": [{"x": -4, "y": 26}, {"x": 45, "y": 26}, {"x": 45, "y": 57}, {"x": 47, "y": 57}, {"x": 47, "y": 24}, {"x": -4, "y": 24}]},
+    {"name": "car_blue", "x": 8, "y": 26, "route": [{"x": -4, "y": 26}, {"x": 45, "y": 26}, {"x": 45, "y": 57}, {"x": 47, "y": 57}, {"x": 47, "y": 24}, {"x": -4, "y": 24}]}
   ]
 }
