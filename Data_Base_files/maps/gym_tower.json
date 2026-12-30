@@ -7,162 +7,168 @@
   "s": "floor_gym_shade",
   ".": "floor_gym",
   "c": "floor_carpet_red",
-  "d": "floor_carpet_red_shade"
+  "d": "floor_carpet_red_shade",
+  "l": "wall_gym_left",
+  "r": "wall_gym_right",
+  "u": "wall_gym_bottom",
+  "m": "wall_gym_corner_left",
+  "n": "wall_gym_corner_right"
  },
  "ground": [
-  "tttttttttttttttttttt",
-  "bbbbbbbbbbbbbbbbbbbb",
-  "sssssssssddsssssssss",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc.........",
-  ".........cc........."
+  "lttttttttttttttttttttr",
+  "lbbbbbbbbbbbbbbbbbbbbr",
+  "lsssssssssddsssssssssr",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "l.........cc.........r",
+  "muuuuuuuuuccuuuuuuuuun"
  ],
  "objects": [
   {
    "name": "elevator",
-   "x": 9,
+   "x": 10,
    "y": 1
   },
   {
    "name": "gym_banner_red",
-   "x": 3,
-   "y": 1
-  },
-  {
-   "name": "gym_banner_blue",
-   "x": 6,
-   "y": 1
-  },
-  {
-   "name": "gym_banner_red",
-   "x": 13,
-   "y": 1
-  },
-  {
-   "name": "gym_banner_blue",
-   "x": 16,
-   "y": 1
-  },
-  {
-   "name": "window_blue",
    "x": 4,
    "y": 1
   },
   {
-   "name": "window_blue",
+   "name": "gym_banner_blue",
+   "x": 7,
+   "y": 1
+  },
+  {
+   "name": "gym_banner_red",
    "x": 14,
    "y": 1
   },
   {
-   "name": "gym_statue",
-   "x": 7,
-   "y": 2
+   "name": "gym_banner_blue",
+   "x": 17,
+   "y": 1
   },
   {
-   "name": "gym_statue",
-   "x": 11,
-   "y": 2
-  },
-  {
-   "name": "gym_arena",
+   "name": "window_blue",
    "x": 5,
-   "y": 11
+   "y": 1
+  },
+  {
+   "name": "window_blue",
+   "x": 15,
+   "y": 1
   },
   {
    "name": "gym_statue",
-   "x": 6,
-   "y": 15
+   "x": 8,
+   "y": 2
   },
   {
    "name": "gym_statue",
    "x": 12,
+   "y": 2
+  },
+  {
+   "name": "gym_arena",
+   "x": 6,
+   "y": 11
+  },
+  {
+   "name": "gym_statue",
+   "x": 7,
+   "y": 15
+  },
+  {
+   "name": "gym_statue",
+   "x": 13,
    "y": 15
   },
   {
    "name": "gym_counter_side",
-   "x": 4,
+   "x": 5,
    "y": 5
   },
   {
    "name": "gym_counter",
-   "x": 0,
+   "x": 1,
    "y": 5
   },
   {
    "name": "plant_pot",
-   "x": 19,
+   "x": 20,
    "y": 2
   },
   {
    "name": "sofa_blue",
-   "x": 17,
+   "x": 18,
    "y": 3
   },
   {
    "name": "plant_pot",
-   "x": 0,
+   "x": 1,
    "y": 16
   },
   {
    "name": "plant_pot",
-   "x": 19,
+   "x": 20,
    "y": 16
   },
   {
    "name": "gym_orb_rock",
-   "x": 2,
+   "x": 3,
    "y": 8
   },
   {
    "name": "gym_orb_water",
-   "x": 2,
+   "x": 3,
    "y": 10
   },
   {
    "name": "gym_orb_electric",
-   "x": 2,
+   "x": 3,
    "y": 12
   },
   {
    "name": "gym_orb_grass",
-   "x": 2,
+   "x": 3,
    "y": 14
   },
   {
    "name": "gym_orb_poison",
-   "x": 17,
+   "x": 18,
    "y": 8
   },
   {
    "name": "gym_orb_psychic",
-   "x": 17,
+   "x": 18,
    "y": 10
   },
   {
    "name": "gym_orb_fire",
-   "x": 17,
+   "x": 18,
    "y": 12
   },
   {
    "name": "gym_orb_ground",
-   "x": 17,
+   "x": 18,
    "y": 14
   },
   {
    "name": "door_mat",
-   "x": 9,
-   "y": 16
+   "x": 10,
+   "y": 17
   }
  ],
  "people": [
@@ -170,7 +176,7 @@
    "id": "gym_tower_desk",
    "name": "Receptionist",
    "sprite": "receptionist",
-   "x": 2,
+   "x": 3,
    "y": 4,
    "facing": "down",
    "move": "stand",
@@ -183,7 +189,7 @@
    "id": "gym_tower_guide",
    "name": "Gym Guide",
    "sprite": "gym_guide",
-   "x": 9,
+   "x": 10,
    "y": 4,
    "facing": "down",
    "move": "stand",
@@ -193,7 +199,7 @@
    "id": "gym_tower_fan",
    "name": "Fan",
    "sprite": "girl",
-   "x": 15,
+   "x": 16,
    "y": 13,
    "facing": "left",
    "move": "look",
@@ -204,19 +210,19 @@
  ],
  "doors": [
   {
-   "x": 9,
-   "y": 16,
+   "x": 10,
+   "y": 17,
    "map": "back"
   },
   {
-   "x": 10,
-   "y": 16,
+   "x": 11,
+   "y": 17,
    "map": "back"
   }
  ],
  "spawn": {
-  "x": 9,
-  "y": 15,
+  "x": 10,
+  "y": 16,
   "facing": "up"
  }
 }

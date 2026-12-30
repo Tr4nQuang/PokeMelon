@@ -49,6 +49,12 @@ public class BoxesScreen extends GameScreen
     private static final int[] SORT_OPTIONS = {MenuOption.SORT_BY_ID, MenuOption.SORT_BY_NAME, MenuOption.SORT_BY_GEN, MenuOption.SORT_BY_RARITY,
         MenuOption.SORT_BY_LEVEL, MenuOption.SORT_BY_HP, MenuOption.SORT_BY_ATTACK, MenuOption.SORT_BY_DEFENSE, MenuOption.SORT_BY_SPEED};
 
+    private static final int LOWEST_FIRST = 0; // the other order is "Highest first"
+
+    // options of a Pokémon
+    private static final int OPTION_MOVE = 0;  // store it, or move it to the party
+    private static final int OPTION_DETAILS = 1;
+
     private boolean isInParty = false; // which side the cursor is on
     private int column = 0;
     private int row = 0;
@@ -173,9 +179,9 @@ public class BoxesScreen extends GameScreen
 
         game.screens.open(new ChoiceScreen(game, "What do you want to do with " + PokemonText.name(pokemon) + "?", new String[] {move, "View details", "Back"}, answer ->
         {
-            if (answer == 0 && fromParty) store(pokemon);
-            if (answer == 0 && !fromParty) take(pokemon);
-            if (answer == 1) game.screens.open(new PokemonDetailScreen(game, pokemon));
+            if (answer == OPTION_MOVE && fromParty) store(pokemon);
+            if (answer == OPTION_MOVE && !fromParty) take(pokemon);
+            if (answer == OPTION_DETAILS) game.screens.open(new PokemonDetailScreen(game, pokemon));
         }));
 
     }
@@ -222,7 +228,7 @@ public class BoxesScreen extends GameScreen
 
             game.screens.open(new ChoiceScreen(game, "In which order?", new String[] {"Lowest first (A to Z)", "Highest first (Z to A)"}, order ->
             {
-                if (order != ChoiceScreen.CANCELLED) game.player.getBoxes().sortList(SORT_OPTIONS[sortIndex], order == 0);
+                if (order != ChoiceScreen.CANCELLED) game.player.getBoxes().sortList(SORT_OPTIONS[sortIndex], order == LOWEST_FIRST);
             }));
         }));
 

@@ -5,88 +5,94 @@
   "t": "wall_cream_top",
   "b": "wall_cream",
   "s": "floor_wood_shade",
-  ".": "floor_wood"
+  ".": "floor_wood",
+  "l": "wall_cream_left",
+  "r": "wall_cream_right",
+  "u": "wall_cream_bottom",
+  "m": "wall_cream_corner_left",
+  "n": "wall_cream_corner_right"
  },
  "ground": [
-  "ttttttttttt",
-  "bbbbbbbbbbb",
-  "sssssssssss",
-  "...........",
-  "...........",
-  "...........",
-  "...........",
-  "..........."
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
  ],
  "objects": [
   {
    "name": "window_green",
-   "x": 1,
+   "x": 2,
    "y": 1
   },
   {
    "name": "painting_hill",
-   "x": 5,
+   "x": 6,
    "y": 1
   },
   {
    "name": "window_green",
-   "x": 8,
+   "x": 9,
    "y": 1
   },
   {
    "name": "kitchen",
-   "x": 0,
+   "x": 1,
    "y": 2
   },
   {
    "name": "fridge",
-   "x": 3,
+   "x": 4,
    "y": 2
   },
   {
    "name": "desk",
-   "x": 8,
+   "x": 9,
    "y": 2
   },
   {
    "name": "plant_pot",
-   "x": 10,
+   "x": 11,
    "y": 2
   },
   {
    "name": "rug_green",
-   "x": 4,
+   "x": 5,
    "y": 6
   },
   {
    "name": "table",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "name": "chair",
    "x": 4,
    "y": 4
   },
   {
    "name": "chair",
-   "x": 3,
-   "y": 4
-  },
-  {
-   "name": "chair",
-   "x": 6,
+   "x": 7,
    "y": 4
   },
   {
    "name": "sofa_green",
-   "x": 0,
+   "x": 1,
    "y": 6
   },
   {
    "name": "flower_vase",
-   "x": 10,
+   "x": 11,
    "y": 6
   },
   {
    "name": "door_mat",
-   "x": 5,
-   "y": 7
+   "x": 6,
+   "y": 8
   }
  ],
  "people": [
@@ -94,7 +100,7 @@
    "id": "house_1_grandma",
    "name": "Grandma",
    "sprite": "old_woman",
-   "x": 7,
+   "x": 8,
    "y": 5,
    "facing": "left",
    "move": "stand",
@@ -105,19 +111,19 @@
  ],
  "doors": [
   {
-   "x": 5,
-   "y": 7,
+   "x": 6,
+   "y": 8,
    "map": "back"
   },
   {
-   "x": 6,
-   "y": 7,
+   "x": 7,
+   "y": 8,
    "map": "back"
   }
  ],
  "spawn": {
-  "x": 5,
-  "y": 6,
+  "x": 6,
+  "y": 7,
   "facing": "up"
  }
 }

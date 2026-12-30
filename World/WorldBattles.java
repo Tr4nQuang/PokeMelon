@@ -169,9 +169,9 @@ public class WorldBattles
 
         // a trainer who has already lost asks for a rematch
         this.game.openDialog(trainer.data.name, trainer.getText(), () ->
-            this.game.screens.open(new ChoiceScreen(this.game, "Battle again?", new String[] {"Yes", "No"}, (choice) ->
+            this.game.screens.open(new ChoiceScreen(this.game, "Battle again?", ChoiceScreen.YES_NO, (choice) ->
             {
-                if (choice == 0) startTrainerBattle(trainer);
+                if (choice == ChoiceScreen.YES) startTrainerBattle(trainer);
             })));
 
     }
@@ -199,8 +199,11 @@ public class WorldBattles
     // trainer: null if it is a wild pokemon
     private void startBattle (Battle battle, MapPerson trainer)
     {
+        String picture = trainer == null ? null : trainer.data.sprite; // the trainer looks the same as on the map
+
+        // the second null: the background fits the area of the player
         this.game.screens.battleFlash(() ->
-            this.game.screens.open(new BattleScreen(this.game, battle, (result) -> finishBattle(result, trainer))));
+            this.game.screens.open(new BattleScreen(this.game, battle, picture, null, (result) -> finishBattle(result, trainer))));
     }
 
     private void finishBattle (BattleResult result, MapPerson trainer)
