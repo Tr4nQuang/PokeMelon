@@ -1,0 +1,130 @@
+{
+ "title": "Boat Workshop",
+ "indoor": true,
+ "legend": {
+  "t": "wall_wood_top",
+  "b": "wall_wood",
+  "s": "floor_wood_dark_shade",
+  ".": "floor_wood_dark",
+  "l": "wall_wood_left",
+  "r": "wall_wood_right",
+  "u": "wall_wood_bottom",
+  "m": "wall_wood_corner_left",
+  "n": "wall_wood_corner_right"
+ },
+ "ground": [
+  "lttttttttttttr",
+  "lbbbbbbbbbbbbr",
+  "lssssssssssssr",
+  "l............r",
+  "l............r",
+  "l............r",
+  "l............r",
+  "l............r",
+  "muuuuu..uuuuun"
+ ],
+ "objects": [
+  {
+   "name": "ship_wheel",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "window_blue_sea",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "name": "fishing_net",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "workbench",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "crate_in",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "wood_pile",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "name": "barrel_in",
+   "x": 12,
+   "y": 2
+  },
+  {
+   "name": "half_boat",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "name": "workbench",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "name": "barrel_in",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "name": "crate_in",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "crate_in",
+   "x": 2,
+   "y": 7
+  },
+  {
+   "name": "floor_lamp",
+   "x": 12,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "harbor_cabin_builder",
+   "name": "Boat builder Bergamot",
+   "sprite": "worker",
+   "x": 6,
+   "y": 3,
+   "facing": "down",
+   "move": "look",
+   "lines": [
+    "I build the best boats of the harbor. Then the islanders built boardwalks, and now everybody walks.",
+    "This one gets wheels. Problem solved."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "title": "Power Plant",
+ "indoor": true,
+ "legend": {
+  "t": "wall_metal_top",
+  "b": "wall_metal",
+  "s": "floor_metal_in_shade",
+  ".": "floor_metal_in",
+  "l": "wall_metal_left",
+  "r": "wall_metal_right",
+  "u": "wall_metal_bottom",
+  "m": "wall_metal_corner_left",
+  "n": "wall_metal_corner_right"
+ },
+ "ground": [
+  "lttttttttttttttttr",
+  "lbbbbbbbbbbbbbbbbr",
+  "lssssssssssssssssr",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "muuuuuuu..uuuuuuun"
+ ],
+ "objects": [
+  {
+   "name": "wall_pipes",
+   "x": 1,
+   "y": 1
+  },
+  {
+   "name": "wall_screen",
+   "x": 5,
+   "y": 1,
+   "lines": [
+    "Power: 100%. Everything is fine."
+   ]
+  },
+  {
+   "name": "wall_pipes",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "wall_screen",
+   "x": 13,
+   "y": 1,
+   "lines": [
+    "The bars go up when a Pokémon sneezes on the roof."
+   ]
+  },
+  {
+   "name": "generator_in",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "name": "generator_in",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "name": "generator_in",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "name": "control_desk",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "name": "control_desk",
+   "x": 14,
+   "y": 6
+  },
+  {
+   "name": "computer",
+   "x": 16,
+   "y": 3,
+   "lines": [
+    "The computer shows: POWER 100%, VOLTORB ON THE ROOF: 3"
+   ]
+  },
+  {
+   "name": "crate_in",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "name": "crate_in",
+   "x": 2,
+   "y": 10
+  },
+  {
+   "name": "barrel_in",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "name": "barrel_in",
+   "x": 15,
+   "y": 10
+  },
+  {
+   "name": "crate_in",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "name": "table",
+   "x": 3,
+   "y": 8
+  },
+  {
+   "name": "stool_blue",
+   "x": 5,
+   "y": 8
+  },
+  {
+   "name": "door_mat",
+   "x": 8,
+   "y": 11
+  }
+ ],
+ "people": [
+  {
+   "id": "power_plant_room_engineer",
+   "name": "Chief Chard",
+   "sprite": "engineer",
+   "x": 13,
+   "y": 5,
+   "facing": "right",
+   "move": "look",
+   "lines": [
+    "Careful, do not touch anything! ELECTRIC Pokémon love this place, because the air is full of energy."
+   ]
+  },
+  {
+   "id": "power_plant_room_worker",
+   "name": "Worker Wasabi",
+   "sprite": "worker",
+   "x": 7,
+   "y": 7,
+   "facing": "down",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "Follow the road to the south, and it gets hot: that is Guava Volcano."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 8,
+   "y": 11,
+   "map": "back"
+  },
+  {
+   "x": 9,
+   "y": 11,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 8,
+  "y": 10,
+  "facing": "up"
+ }
+}

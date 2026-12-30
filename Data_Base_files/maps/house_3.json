@@ -1,0 +1,142 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_pink_top",
+  "b": "wall_pink",
+  "s": "floor_wood_shade",
+  ".": "floor_wood",
+  "l": "wall_pink_left",
+  "r": "wall_pink_right",
+  "u": "wall_pink_bottom",
+  "m": "wall_pink_corner_left",
+  "n": "wall_pink_corner_right"
+ },
+ "ground": [
+  "lttttttttttr",
+  "lbbbbbbbbbbr",
+  "lssssssssssr",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "muuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_red_meadow",
+   "x": 3,
+   "y": 1
+  },
+  {
+   "name": "painting_melon",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "name": "window_red_meadow",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "bookshelf",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "flower_vase",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "kitchen",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "name": "fridge",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "name": "rug_red",
+   "x": 4,
+   "y": 6
+  },
+  {
+   "name": "table",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "name": "chair",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "name": "sofa_red",
+   "x": 1,
+   "y": 6
+  },
+  {
+   "name": "flower_vase",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "name": "plant_pot",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 5,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "house_3_woman",
+   "name": "Auntie Berta",
+   "sprite": "woman",
+   "x": 7,
+   "y": 5,
+   "facing": "down",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "GRASS, BUG, FLYING and FAIRY Pokémon live around our village. They eat my flowers, all of them!"
+   ]
+  },
+  {
+   "id": "house_3_girl",
+   "name": "Rosie",
+   "sprite": "girl",
+   "x": 3,
+   "y": 5,
+   "facing": "right",
+   "move": "stand",
+   "lines": [
+    "I want a pink Pokémon. A CLEFAIRY would be perfect!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 5,
+  "y": 7,
+  "facing": "up"
+ }
+}

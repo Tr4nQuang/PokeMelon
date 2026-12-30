@@ -1,0 +1,119 @@
+{
+ "title": "Fisher's House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_sea_top",
+  "b": "wall_sea",
+  "s": "floor_wood_shade",
+  ".": "floor_wood",
+  "l": "wall_sea_left",
+  "r": "wall_sea_right",
+  "u": "wall_sea_bottom",
+  "m": "wall_sea_corner_left",
+  "n": "wall_sea_corner_right"
+ },
+ "ground": [
+  "lttttttttttr",
+  "lbbbbbbbbbbr",
+  "lssssssssssr",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "muuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_red_sea",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "window_red_sea",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "kitchen",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "fireplace",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "name": "bed_red",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "name": "rug_melon",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "name": "stool_red",
+   "x": 3,
+   "y": 5
+  },
+  {
+   "name": "barrel_in",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "crate_in",
+   "x": 10,
+   "y": 7
+  },
+  {
+   "name": "plant_pot",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "name": "door_mat",
+   "x": 5,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "harbor_house_fisher",
+   "name": "Salty Saffron",
+   "sprite": "old_man",
+   "x": 7,
+   "y": 4,
+   "facing": "down",
+   "move": "stand",
+   "lines": [
+    "WATER and BUG Pokémon hide in the reeds. GRASS and ELECTRIC moves are good against the wet ones."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 5,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 5,
+  "y": 7,
+  "facing": "up"
+ }
+}

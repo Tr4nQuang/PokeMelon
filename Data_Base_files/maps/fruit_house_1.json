@@ -1,0 +1,136 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_green_top",
+  "b": "wall_green",
+  "s": "floor_wood_dark_shade",
+  ".": "floor_wood_dark",
+  "l": "wall_green_left",
+  "r": "wall_green_right",
+  "u": "wall_green_bottom",
+  "m": "wall_green_corner_left",
+  "n": "wall_green_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_green_city",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "poster",
+   "x": 5,
+   "y": 1
+  },
+  {
+   "name": "window_green_city",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "flower_box",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "flower_box",
+   "x": 3,
+   "y": 2
+  },
+  {
+   "name": "kitchen",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "name": "fridge",
+   "x": 10,
+   "y": 2
+  },
+  {
+   "name": "plant_pot",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "name": "rug_green",
+   "x": 5,
+   "y": 5
+  },
+  {
+   "name": "table",
+   "x": 8,
+   "y": 5
+  },
+  {
+   "name": "chair",
+   "x": 10,
+   "y": 5
+  },
+  {
+   "name": "flower_box",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "plant_pot",
+   "x": 11,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 8
+  }
+ ],
+ "people": [
+  {
+   "id": "fruit_house_1_gardener",
+   "name": "Gardener Moss",
+   "sprite": "gardener",
+   "x": 4,
+   "y": 4,
+   "facing": "down",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "NORMAL, FIGHTING, POISON and STEEL Pokémon live in this city.",
+    "They all sleep in my flower boxes. The STEEL ones are heavy!"
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 8,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 8,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 7,
+  "facing": "up"
+ }
+}

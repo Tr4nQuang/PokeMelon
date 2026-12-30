@@ -1,0 +1,121 @@
+{
+ "title": "House",
+ "indoor": true,
+ "legend": {
+  "t": "wall_white_top",
+  "b": "wall_white",
+  "s": "floor_lobby_shade",
+  ".": "floor_lobby",
+  "l": "wall_white_left",
+  "r": "wall_white_right",
+  "u": "wall_white_bottom",
+  "m": "wall_white_corner_left",
+  "n": "wall_white_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_blue_city",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "window_blue_city",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "punching_bag",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "name": "punching_bag",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "name": "shelf_cups",
+   "x": 5,
+   "y": 2
+  },
+  {
+   "name": "shelf_cups",
+   "x": 7,
+   "y": 2
+  },
+  {
+   "name": "fridge",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "name": "rug_red",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "name": "bed_yellow",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "name": "barrel_in",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "name": "plant_pot",
+   "x": 11,
+   "y": 8
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 9
+  }
+ ],
+ "people": [
+  {
+   "id": "fruit_house_6_fighter",
+   "name": "Coach Ginseng",
+   "sprite": "black_belt",
+   "x": 3,
+   "y": 5,
+   "facing": "up",
+   "move": "look",
+   "lines": [
+    "FIGHTING moves are strong against NORMAL and STEEL. That makes this city the best training place!",
+    "But do not try them on GHOST Pokémon. You only hit the wall."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 9,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 9,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 8,
+  "facing": "up"
+ }
+}

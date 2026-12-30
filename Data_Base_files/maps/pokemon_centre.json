@@ -1,0 +1,214 @@
+{
+ "title": "Pokémon Centre",
+ "indoor": true,
+ "legend": {
+  "t": "wall_centre_top",
+  "b": "wall_centre",
+  "s": "floor_centre_shade",
+  ".": "floor_centre",
+  "l": "wall_centre_left",
+  "r": "wall_centre_right",
+  "u": "wall_centre_bottom",
+  "m": "wall_centre_corner_left",
+  "n": "wall_centre_corner_right"
+ },
+ "ground": [
+  "lttttttttttttttttr",
+  "lbbbbbbbbbbbbbbbbr",
+  "lssssssssssssssssr",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "muuuuuuu..uuuuuuun"
+ ],
+ "objects": [
+  {
+   "name": "counter_side",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "name": "centre_counter",
+   "x": 6,
+   "y": 4,
+   "action": "nurse"
+  },
+  {
+   "name": "counter_side",
+   "x": 12,
+   "y": 4
+  },
+  {
+   "name": "healing_machine",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "name": "window_red_closed",
+   "x": 6,
+   "y": 1
+  },
+  {
+   "name": "wall_screen",
+   "x": 8,
+   "y": 1
+  },
+  {
+   "name": "clock",
+   "x": 11,
+   "y": 1
+  },
+  {
+   "name": "window_red_closed",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "poster",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "wall_map",
+   "x": 13,
+   "y": 1
+  },
+  {
+   "name": "pc",
+   "x": 14,
+   "y": 3
+  },
+  {
+   "name": "plant_pot",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "plant_pot",
+   "x": 16,
+   "y": 2
+  },
+  {
+   "name": "rug_ball",
+   "x": 7,
+   "y": 8
+  },
+  {
+   "name": "sofa_red",
+   "x": 1,
+   "y": 5
+  },
+  {
+   "name": "sofa_red",
+   "x": 1,
+   "y": 8
+  },
+  {
+   "name": "table",
+   "x": 1,
+   "y": 6,
+   "lines": [
+    "A magazine: \"50 Ways to Peel a Melon\"."
+   ]
+  },
+  {
+   "name": "vending_machine",
+   "x": 16,
+   "y": 5
+  },
+  {
+   "name": "bookshelf_small",
+   "x": 16,
+   "y": 7
+  },
+  {
+   "name": "stool_red",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "name": "stool_red",
+   "x": 15,
+   "y": 9
+  },
+  {
+   "name": "table",
+   "x": 13,
+   "y": 9
+  },
+  {
+   "name": "plant_pot",
+   "x": 1,
+   "y": 10
+  },
+  {
+   "name": "plant_pot",
+   "x": 16,
+   "y": 10
+  },
+  {
+   "name": "door_mat",
+   "x": 8,
+   "y": 11
+  }
+ ],
+ "people": [
+  {
+   "id": "pokemon_centre_nurse",
+   "name": "Nurse Melly",
+   "sprite": "nurse",
+   "x": 7,
+   "y": 3,
+   "facing": "down",
+   "move": "stand",
+   "action": "nurse"
+  },
+  {
+   "id": "pokemon_centre_visitor",
+   "name": "Traveller",
+   "sprite": "woman",
+   "x": 3,
+   "y": 6,
+   "facing": "left",
+   "move": "look",
+   "lines": [
+    "The nurse heals your Pokémon for free. You can come as often as you like!"
+   ]
+  },
+  {
+   "id": "pokemon_centre_boy",
+   "name": "Curious boy",
+   "sprite": "boy",
+   "x": 12,
+   "y": 7,
+   "facing": "down",
+   "move": "wander",
+   "range": 2,
+   "lines": [
+    "The PC next to the counter opens your boxes. When your party is full, new Pokémon go there."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 8,
+   "y": 11,
+   "map": "back"
+  },
+  {
+   "x": 9,
+   "y": 11,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 8,
+  "y": 10,
+  "facing": "up"
+ }
+}

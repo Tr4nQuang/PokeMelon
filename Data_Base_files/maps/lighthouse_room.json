@@ -1,0 +1,140 @@
+{
+ "title": "Lighthouse",
+ "indoor": true,
+ "legend": {
+  "t": "wall_stone_top",
+  "b": "wall_stone",
+  "s": "floor_stone_in_shade",
+  ".": "floor_stone_in",
+  "l": "wall_stone_left",
+  "r": "wall_stone_right",
+  "u": "wall_stone_bottom",
+  "m": "wall_stone_corner_left",
+  "n": "wall_stone_corner_right"
+ },
+ "ground": [
+  "ltttttttttttr",
+  "lbbbbbbbbbbbr",
+  "lsssssssssssr",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "l...........r",
+  "muuuuu..uuuun"
+ ],
+ "objects": [
+  {
+   "name": "window_blue_sea",
+   "x": 2,
+   "y": 1
+  },
+  {
+   "name": "window_blue_sea",
+   "x": 9,
+   "y": 1
+  },
+  {
+   "name": "clock",
+   "x": 4,
+   "y": 1
+  },
+  {
+   "name": "lighthouse_lamp",
+   "x": 5,
+   "y": 4
+  },
+  {
+   "name": "barrel_in",
+   "x": 1,
+   "y": 2
+  },
+  {
+   "name": "barrel_in",
+   "x": 2,
+   "y": 2
+  },
+  {
+   "name": "crate_in",
+   "x": 1,
+   "y": 3
+  },
+  {
+   "name": "telescope",
+   "x": 10,
+   "y": 3
+  },
+  {
+   "name": "table",
+   "x": 9,
+   "y": 6,
+   "lines": [
+    "A sea chart. The way to Coconut Ocean is marked in red."
+   ]
+  },
+  {
+   "name": "stool_blue",
+   "x": 8,
+   "y": 6
+  },
+  {
+   "name": "bed_blue",
+   "x": 1,
+   "y": 7
+  },
+  {
+   "name": "floor_lamp",
+   "x": 11,
+   "y": 2
+  },
+  {
+   "name": "crate_in",
+   "x": 11,
+   "y": 9
+  },
+  {
+   "name": "rug_blue",
+   "x": 5,
+   "y": 7
+  },
+  {
+   "name": "door_mat",
+   "x": 6,
+   "y": 10
+  }
+ ],
+ "people": [
+  {
+   "id": "lighthouse_room_apprentice",
+   "name": "Apprentice Pia",
+   "sprite": "lass",
+   "x": 8,
+   "y": 4,
+   "facing": "left",
+   "move": "stand",
+   "lines": [
+    "The keeper is outside, so I am in charge of the lamp. Even LAPRAS follows it home.",
+    "South of the harbor lies Coconut Ocean. You can walk along the pier or take the bus."
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "x": 6,
+   "y": 10,
+   "map": "back"
+  },
+  {
+   "x": 7,
+   "y": 10,
+   "map": "back"
+  }
+ ],
+ "spawn": {
+  "x": 6,
+  "y": 9,
+  "facing": "up"
+ }
+}
