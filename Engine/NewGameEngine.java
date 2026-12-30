@@ -80,7 +80,6 @@ public class NewGameEngine
             
             // after picking a starter pokemon successfully => add new pokemon into the party
             player.getParty().addPokemon(starter);
-            player.determineHighestLevel();
 
             // new player's area
             Area startingArea = gameMap.getArea("🏡 Kiwi Village");

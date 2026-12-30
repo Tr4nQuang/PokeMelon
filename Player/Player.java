@@ -16,8 +16,6 @@ public class Player extends Trainer {
     private Boxes boxes = new Boxes();               // storage for pokemon that are not in the party
     private Inventory inventory = new Inventory();   // inventory for storing items that player has
 
-    private int highestLevel; // highest level of pokemon that player has (both in party and boxes) | this value is used to set level for pokemon that is spawned
-
     private Area currentArea;     // current area of player
     private int positionX;        // X position of player on the map
     private int positionY;        // Y position of player on the map
@@ -31,7 +29,6 @@ public class Player extends Trainer {
     {
 
         super(inputName);
-        this.highestLevel = 1; // default highest level is 1
 
     }
 
@@ -47,9 +44,6 @@ public class Player extends Trainer {
         this.badgeCount = inputBadgeCount;
         this.boxes = new Boxes(inputBoxes);
         this.inventory = new Inventory(inpuInventory);
-
-        // set the highestLevel
-        determineHighestLevel ();
 
         // position in the map
         this.currentArea = new Area(inputCurrentArea);
@@ -80,11 +74,6 @@ public class Player extends Trainer {
     public Inventory getInventory ()
     {
         return this.inventory;
-    }
-
-    public int getHighestLevel ()
-    {
-        return this.highestLevel;
     }
 
     public Area getCurrentArea ()
@@ -122,27 +111,24 @@ public class Player extends Trainer {
         this.money += inputMoney;
     }
 
-    // re-determine the highest level of pokemon in the party and boxes
-    public void determineHighestLevel ()
+    // get the highest level of pokemon that player has (both in party and boxes) | this value is used to set level for pokemon that is spawned
+    // it is calculated every time it is needed, so it is always up to date after level ups, catches and party or boxes changes
+    public int getHighestLevel ()
     {
 
-        this.highestLevel = Math.max(this.highestLevel, 1);
+        int highestLevel = 1; // default highest level is 1
 
         for (Pokemon p : super.getParty().getParty())
         {
-            if (p != null && p.getLevel() > this.highestLevel)
-            {
-                this.highestLevel = p.getLevel();
-            }
+            if (p != null) highestLevel = Math.max(highestLevel, p.getLevel());
         }
 
         for (Pokemon p : this.boxes.getBoxes())
         {
-            if (p != null && p.getLevel() > this.highestLevel)
-            {
-                this.highestLevel = p.getLevel();
-            }
+            if (p != null) highestLevel = Math.max(highestLevel, p.getLevel());
         }
+
+        return highestLevel;
 
     }
 
