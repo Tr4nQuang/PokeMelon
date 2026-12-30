@@ -42,6 +42,7 @@ public class BattlerView
     private static final int BOX_WIDTH = 134;
     private static final int BAR_WIDTH = 100;
 
+    private static final int MAX_LEVEL = 100;
     private static final int SHADOW_EDGE = 4; // the shadow is a little wider than the pokemon
     private static final Color SHADOW = new Color(0, 0, 0, 60);
     private static final Color HP_LABEL = new Color(0xe8923a);
@@ -110,7 +111,8 @@ public class BattlerView
     public static double expPart (Pokemon pokemon, int level, int exp)
     {
 
-        if (level >= 100 || pokemon.getGrowthRate() == null) return 0;
+        if (level >= MAX_LEVEL) return 1; // there is no next level => the bar stays full
+        if (pokemon.getGrowthRate() == null) return 0;
 
         // nextLevelCalculator returns the exp of the level after the one that it receives
         double start = pokemon.getGrowthRate().nextLevelCalculator(level - 1);

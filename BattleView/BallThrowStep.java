@@ -123,17 +123,11 @@ public class BallThrowStep extends BattleStep
 
         int openY = GROUND - OPEN_HEIGHT;
 
-        // 1. the ball flies in a curve
-        if (this.time < this.absorbStart)
-        {
-            double part = (double) this.time / FLY_TIME;
-            int x = between(40, BALL_X, part);
-            int y = between(130, openY, part) - (int) (Math.sin(part * Math.PI) * 56);
-            BallArt.draw(g, this.itemId, x, y, part * 16, false);
-        }
+        // 1. the ball flies (see drawOnTop)
+        if (this.time < this.absorbStart) return;
 
         // 2. the ball is open
-        else if (this.time < this.fallStart)
+        if (this.time < this.fallStart)
         {
             BallArt.drawOpen(g, this.itemId, BALL_X, openY);
             Particles.drawBurst(g, BALL_X, openY, this.time - this.absorbStart, ABSORB_TIME, RED_LIGHT, LIGHT);
@@ -179,6 +173,20 @@ public class BallThrowStep extends BattleStep
         {
             Particles.drawBurst(g, BALL_X, GROUND - 10, this.time - this.endStart, BREAK_TIME, Color.WHITE, LIGHT);
         }
+
+    }
+
+    // the ball flies in a high curve, in front of the box of the enemy
+    @Override
+    public void drawOnTop (Graphics2D g, BattleScene scene)
+    {
+
+        if (this.time >= this.absorbStart) return;
+
+        double part = (double) this.time / FLY_TIME;
+        int x = between(40, BALL_X, part);
+        int y = between(130, GROUND - OPEN_HEIGHT, part) - (int) (Math.sin(part * Math.PI) * 56);
+        BallArt.draw(g, this.itemId, x, y, part * 16, false);
 
     }
 
