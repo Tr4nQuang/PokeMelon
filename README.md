@@ -16,7 +16,7 @@ javac -encoding UTF-8 -cp "lib/*" -sourcepath . -d bin PokeMelon2D.java
 java -cp "lib/*:bin" PokeMelon2D
 ```
 
-Windows: use `;` instead of `:`.
+Windows: use `;` instead of `:` in the second line.
 
 | Keys | What they do |
 | --- | --- |
@@ -27,6 +27,8 @@ Windows: use `;` instead of `:`.
 | Shift (hold) | run |
 
 The pictures of the Pokémon come from [PokeAPI](https://pokeapi.co). They are downloaded the first time they are needed and kept in `sprite_cache/`. Without internet, the game shows its own simple pictures instead.
+
+The saved game is `player_save.txt`. It stays on your computer, because git ignores it. An old save from the text version also works here.
 
 ## How to run the text version
 
@@ -74,6 +76,10 @@ The game data is in `Data_Base_files/`, as JSON:
 | `Assets/` | the pictures |
 
 The rules are not in these folders. The screens ask `Engine/Battle.java` to play one turn, and get back a list of `GameEvent` (for example "Pikachu lost 12 HP") that they show one after another.
+
+**Where the Gym goes:** `enterGym` in `MenuView/WorldActions.java`. It is called when the player talks to the guide in the Gym Tower, and the comment there shows how to open a battle against a Gym Leader. The room is `Data_Base_files/maps/gym_tower.json`, and the pictures of the eight leaders are already there (`leader_rock`, `leader_water`, ...).
+
+**How to change a map:** open a file in `Data_Base_files/maps/`. Every letter in `ground` is one cell, and `legend` says what the letter means. `Screen/MapCheck.java` looks for mistakes in all maps.
 
 ### Text version
 
