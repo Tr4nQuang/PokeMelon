@@ -1,0 +1,74 @@
+[
+  {
+    "name": "🏡 Kiwi Village",
+    "type": 8,
+    "north": null,
+    "south": "🏙️ Fruit City",
+    "west": null,
+    "east": null
+  },
+  {
+    "name": "🏙️ Fruit City",
+    "type": 1,
+    "north": "🏡 Kiwi Village",
+    "south": "⚓️ Watermelon Harbor",
+    "west": "🌲 Berry Forest",
+    "east": "⚡️ Power Plant"
+  },
+  {
+    "name": "⚓️ Watermelon Harbor",
+    "type": 2,
+    "north": "🏙️ Fruit City",
+    "south": "🌊 Coconut Ocean",
+    "west": null,
+    "east": null
+  },
+  {
+    "name": "🌊 Coconut Ocean",
+    "type": 3,
+    "north": "⚓️ Watermelon Harbor",
+    "south": null,
+    "west": null,
+    "east": null
+  },
+  {
+    "name": "🏔️ Persimmon Peak",
+    "type": 7,
+    "north": null,
+    "south": "🌲 Berry Forest",
+    "west": null,
+    "east": null
+  },
+  {
+    "name": "🌲 Berry Forest",
+    "type": 8,
+    "north": "🏔️ Persimmon Peak",
+    "south": "🕳️ Shadow Cave",
+    "west": null,
+    "east": "🏙️ Fruit City"
+  },
+  {
+    "name": "🕳️ Shadow Cave",
+    "type": 4,
+    "north": "🌲 Berry Forest",
+    "south": null,
+    "west": null,
+    "east": null
+  },
+  {
+    "name": "⚡️ Power Plant",
+    "type": 6,
+    "north": null,
+    "south": "🌋 Guava Volcano",
+    "west": "🏙️ Fruit City",
+    "east": null
+  },
+  {
+    "name": "🌋 Guava Volcano",
+    "type": 5,
+    "north": "⚡️ Power Plant",
+    "south": null,
+    "west": null,
+    "east": null
+  }
+]

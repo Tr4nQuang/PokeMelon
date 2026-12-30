@@ -1,3 +1,19 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages the storage of caught Pokémon using an ArrayList and provides functionality for sorting the collection based on various attributes
+
+ * Method Descriptions:
+ * Boxes: Default constructor and copy constructor for object duplication
+ * getBoxes: Returns the ArrayList of all stored Pokémon
+ * getSize: Returns the total number of Pokémon in the storage
+ * getPokemon: Retrieves a specific Pokémon by its index in the storage list
+ * addPokemon: Appends a Pokémon object to the storage
+ * removePokemon: Removes a specified Pokémon from the storage
+ * sortList: Organizes the storage list based on a selected attribute such as ID, name, or stats, in either ascending or descending order
+ **/
+
+
 package Player;
 
 import java.util.ArrayList;

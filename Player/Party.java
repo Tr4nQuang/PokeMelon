@@ -1,3 +1,21 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages the player's active team of up to six Pokémon, handling addition, removal, and maintenance of array order
+
+ * Method Descriptions:
+ * Party: Constructors for initializing an empty party, importing a list, or duplicating an existing party
+ * getParty: Returns the raw array of Pokémon objects in the party
+ * getPokemon: Retrieves a specific Pokémon by its array index
+ * getSize: Returns the current number of Pokémon in the party
+ * isFull: Returns a boolean indicating if the party has reached the six-member limit
+ * display: Iterates through the party slots and prints summary details for all non-null Pokémon
+ * pileUp: Reorganizes the party array to ensure all non-null slots are contiguous at the front
+ * addPokemon: Appends a Pokémon to the first available slot in the party
+ * removePokemon: Removes a Pokémon at a specific index and shifts the remaining array to maintain contiguity
+ **/
+
+
 package Player;
 
 import java.util.*;

@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages experience-granting items (Exp. Candy). It maps specific item IDs to fixed experience values and handles the logic for applying EXP to a target Pokémon, including validation checks to ensure the item is not used on fainted Pokémon or during active battles
+ 
+ * Method Descriptions:
+ * ExpItem: Constructor that initializes the item's experience value based on the Item ID
+ * getExpAmount: Returns the constant experience value provided by this item
+ * use: Executes the item usage logic, applying the EXP to the target Pokémon, updating their growth, and enforcing battle/status restrictions
+ **/
+
+
 package Inventory.Item_Types;
 
 import java.util.*;
@@ -74,10 +86,12 @@ public class ExpItem extends Item
             return false;
         }
 
+        // add exp to pokemon
         int expBefore = playerPokemon.getExp();
         playerPokemon.addExp(this.expAmount, scan);
         int expAfter = playerPokemon.getExp();
 
+        // display message
         System.out.println ("\nUsed " + super.getName() + " on " + playerPokemon.getName() + " and gained " + (expAfter - expBefore) + " EXP!");
         waitForEnter(scan);
         return true;

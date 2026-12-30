@@ -1,3 +1,24 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Manages the state of the player, extending the base Trainer class to include personal inventory, PC storage, badge progress, currency, and geographical location
+
+ * Method Descriptions:
+ * Player: Constructors for initializing a new journey or loading an existing player profile from a save file
+ * getMoney: Returns the current amount of money held by the player
+ * getBadgeCount: Returns an array representing the player's collection of gym badges
+ * getBoxes: Returns the PC storage system containing non-active Pokémon
+ * getInventory: Returns the player's item inventory
+ * getHighestLevel: Scans all party and PC Pokémon and returns the player's peak level
+ * getCurrentArea: Returns the current Area object where the player is located
+ * setCurrentArea: Updates the player's current location in the game world
+ * setMoney: Updates the player's current money balance
+ * getPositionX: Returns the player's X-coordinate on the current map
+ * getPositionY: Returns the player's Y-coordinate on the current map
+ * addMoney: Increments the player's money balance by a specified amount
+ **/
+
+
 package Player;
 
 import java.util.ArrayList;
@@ -16,8 +37,6 @@ public class Player extends Trainer {
     private Boxes boxes = new Boxes();               // storage for pokemon that are not in the party
     private Inventory inventory = new Inventory();   // inventory for storing items that player has
 
-    private int highestLevel; // highest level of pokemon that player has (both in party and boxes) | this value is used to set level for pokemon that is spawned
-
     private Area currentArea;     // current area of player
     private int positionX;        // X position of player on the map
     private int positionY;        // Y position of player on the map
@@ -31,7 +50,6 @@ public class Player extends Trainer {
     {
 
         super(inputName);
-        this.highestLevel = 1; // default highest level is 1
 
     }
 
@@ -47,9 +65,6 @@ public class Player extends Trainer {
         this.badgeCount = inputBadgeCount;
         this.boxes = new Boxes(inputBoxes);
         this.inventory = new Inventory(inpuInventory);
-
-        // set the highestLevel
-        determineHighestLevel ();
 
         // position in the map
         this.currentArea = new Area(inputCurrentArea);
@@ -80,11 +95,6 @@ public class Player extends Trainer {
     public Inventory getInventory ()
     {
         return this.inventory;
-    }
-
-    public int getHighestLevel ()
-    {
-        return this.highestLevel;
     }
 
     public Area getCurrentArea ()
@@ -122,27 +132,24 @@ public class Player extends Trainer {
         this.money += inputMoney;
     }
 
-    // re-determine the highest level of pokemon in the party and boxes
-    public void determineHighestLevel ()
+    // get the highest level of pokemon that player has (both in party and boxes) | this value is used to set level for pokemon that is spawned
+    // it is calculated every time it is needed, so it is always up to date after level ups, catches and party or boxes changes
+    public int getHighestLevel ()
     {
 
-        this.highestLevel = Math.max(this.highestLevel, 1);
+        int highestLevel = 1; // default highest level is 1
 
         for (Pokemon p : super.getParty().getParty())
         {
-            if (p != null && p.getLevel() > this.highestLevel)
-            {
-                this.highestLevel = p.getLevel();
-            }
+            if (p != null) highestLevel = Math.max(highestLevel, p.getLevel());
         }
 
         for (Pokemon p : this.boxes.getBoxes())
         {
-            if (p != null && p.getLevel() > this.highestLevel)
-            {
-                this.highestLevel = p.getLevel();
-            }
+            if (p != null) highestLevel = Math.max(highestLevel, p.getLevel());
         }
+
+        return highestLevel;
 
     }
 

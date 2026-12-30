@@ -1,6 +1,19 @@
-package Pokemon;
-import java.io.*;
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Acts as the central database for all Pokémon, loading base statistics and move compatibility from JSON files
 
+ * Method Descriptions:
+ * Pokedex: Constructor that reads pokemon_dataBase.json to initialize Pokémon and assign moves
+ * getSize: Returns the total number of Pokémon currently loaded in the database
+ * getPokemon: Retrieves a specific Pokemon object by its unique ID or by its name
+ * getPokedex: Returns the full array of all loaded Pokémon objects
+ * display: Iterates through the Pokedex array and prints the detailed statistics for every Pokémon
+ **/
+
+
+package Pokemon;
+import Engine.JsonLoader;
 import Engine.SortingMachine;
 import Move.Move;
 import Move.Movedex;
@@ -16,194 +29,76 @@ public class Pokedex {
     private int size = 0;                          // amount of pokemon inside the dictionary
 
 
+    // -------------------- JSON DATA -------------------- //
+
+
+    // one entry of pokemon_dataBase.json (field names must be the same as the names in the file)
+    private static class PokemonData
+    {
+        int id;
+        String name;
+        int gen;
+        String rarity;
+
+        String type1;
+        String type2; // null if the pokemon has only one type
+
+        int hp;
+        int atk;
+        int dfs;
+        int spd;
+
+        double catchRate;
+        double baseExp;
+        String growthRate;
+
+        int evolutionLevel;   // -1 if the pokemon does not evolve
+        String evolutionName; // "none" if the pokemon does not evolve
+
+        LearnableMove[] moves; // every move that the pokemon can learn
+    }
+
+    // one entry of the "moves" list inside a pokemon
+    private static class LearnableMove
+    {
+        int id;            // id of the move in move_dataBase.json
+        int unlockedLevel; // level to unlock the move
+    }
+
+
     // -------------------- CONSTRUCTORS -------------------- //
 
 
     public Pokedex ()
     {
 
-        // files
-        File pokemonDataBase = new File("Data_Base_files/pokemon_dataBase.txt");
-        File pokemonMoveDataBase = new File("Data_Base_files/pokemon_move_dataBase.txt");
-
         // Movedex for assigning moves for each pokemon
         Movedex movedex = new Movedex();
 
+        // read every pokemon from the data base file
+        PokemonData[] allPokemon = JsonLoader.load("Data_Base_files/pokemon_dataBase.json", PokemonData[].class);
 
-        // check if file exists or not
-        if (!pokemonDataBase.exists())
+        if (allPokemon == null) return; // file is missing or broken
+
+        for (PokemonData data : allPokemon)
         {
-            System.out.println ("pokemon_dataBase.txt does not exist!");
-            return;
-        }
 
-        if (!pokemonMoveDataBase.exists())
-        {
-            System.out.println ("pokemon_move_dataBase.txt does not exist!");
-            return;
-        } 
+            // create the pokemon
+            Pokemon poke = new Pokemon(data.id, data.name, data.gen, data.rarity, data.type1, data.type2, data.hp, data.atk, data.dfs, data.spd, data.catchRate, data.baseExp, data.growthRate, data.evolutionLevel, data.evolutionName);
 
-        // read informations of pokemon
-        try
-        {
-            
-            BufferedReader reader = new BufferedReader(new FileReader(pokemonDataBase));
-            String str;
-
-            // pokemon fields
-            int inputId;
-            String inputName;
-            int inputGen;
-
-            String inputType1;
-            String inputType2;
-
-            int inputHp;
-            int inputAtk;
-            int inputDfs;
-            int inputSpd;
-
-            double inputCatchRate;
-            double inputBaseExp;
-            String inputGrowthRate;
-
-            int inputEvolutionLevel;
-            String inputEvolutionName;
-            String inputRarity;
-
-            while ((str = reader.readLine()) != null)
+            // assign the moves to the pokemon
+            for (LearnableMove learnable : data.moves)
             {
-
-                // 1. get word and convert word from string to specific type
-                // 2. delete the word from the string
-                // for getting last word, does not need to remove from the string because the string at that time also is the word
-
-                // id
-                inputId = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // name
-                inputName = str.substring(0, str.indexOf(" "));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // generation
-                inputGen = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // type 1
-                inputType1 = str.substring(0, str.indexOf(" "));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // type 2
-                inputType2 = str.substring(0, str.indexOf(" "));
-                if (inputType2.equals("none")) inputType2 = null; // if type 2 is none => set the string as null
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // hp
-                inputHp = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // atk
-                inputAtk = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // dfs
-                inputDfs = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // spd
-                inputSpd = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // catch rate
-                inputCatchRate = parseDouble(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // base exp
-                inputBaseExp = parseDouble(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // growth rate
-                inputGrowthRate = str.substring(0, str.indexOf(" "));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // evolution level
-                inputEvolutionLevel = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // evolution name
-                inputEvolutionName = str.substring(0, str.indexOf(" "));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // rarity
-                inputRarity = str.substring(0);
-                
-
-                // create the pokemon and put it into the pokedex
-                Pokemon poke = new Pokemon(inputId, inputName, inputGen, inputRarity, inputType1, inputType2, inputHp, inputAtk, inputDfs, inputSpd, inputCatchRate, inputBaseExp, inputGrowthRate, inputEvolutionLevel, inputEvolutionName);
-                pokedex[inputId] = poke;
-                this.size++;
-
-            }
-            
-            reader.close ();
-
-        }
-        
-        catch (IOException e)
-        {
-            e.printStackTrace();
-        }
-
-
-        // read moves information of pokemon
-        try
-        {
-
-            BufferedReader reader = new BufferedReader(new FileReader(pokemonMoveDataBase));
-            String str;
-
-            // information from file
-            int inputPokemonId;
-            int inputMoveId;
-            int inputUnlockedLevel;
-
-            while ((str = reader.readLine()) != null)
-            {
-
-                // pokemon id
-                inputPokemonId = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // move id
-                inputMoveId = parseInt(str.substring(0, str.indexOf(" ")));
-                str = str.substring(str.indexOf(" ") + 1);
-
-                // unlocked level
-                inputUnlockedLevel = parseInt(str.substring(0));
-
-
-                // assign the move to indicated pokemon
-                pokedex[inputPokemonId].addMoveList(new Move(movedex.getMove (inputMoveId), inputUnlockedLevel));
-
+                poke.addMoveList(new Move(movedex.getMove(learnable.id), learnable.unlockedLevel));
             }
 
+            // sort move list of pokemon (ascending base on unlocked level)
+            sortingMachine.sortUnlockedLevel (poke.getMoveList(), true);
 
-            reader.close();
+            // put the pokemon into the pokedex
+            pokedex[data.id] = poke;
+            this.size++;
 
-        }
-
-        catch (IOException e)
-        {
-            e.printStackTrace();
-        }
-
-
-        // sort move list of pokemon (ascending base on unlocked level)
-        for (int i = 1; i < pokedex.length; i++)
-        {
-            // if element is not empty => sort the move list of that pokemon (ascending by unlocked level)
-            if (pokedex[i] != null) sortingMachine.sortUnlockedLevel (pokedex[i].getMoveList(), true);
         }
 
     }
@@ -224,80 +119,23 @@ public class Pokedex {
         return this.pokedex[inputId];
     }
 
+    // get a specific pokemon (using name), return null if there is no pokemon with this name
+    public Pokemon getPokemon (String inputName)
+    {
+
+        for (Pokemon pokemon : this.pokedex)
+        {
+            if (pokemon != null && pokemon.getName().equalsIgnoreCase(inputName)) return pokemon;
+        }
+
+        return null;
+
+    }
+
     // get list of pokemon
     public Pokemon[] getPokedex ()
     {
         return this.pokedex;
-    }
-
-
-    // -------------------- SYSTEM METHODS -------------------- //
-
-
-    public int parseInt (String inpuString)
-    {
-
-        int ans = 0;
-        int coef = 1;
-
-        for (int i = 0; i < inpuString.length(); i++)
-        {
-
-            char c = inpuString.charAt(i);
-
-            if (i == 0 && c == '-') coef *= -1;
-
-            else if ('0' <= c && c <= '9') ans = ans * 10 + (c - '0');
-
-            else
-            {
-                System.out.println ("parseInt Error: this string does not contain a valid int");
-                return -1;
-            }
-
-        }
-
-        return ans * coef;
-
-    }
-
-    public double parseDouble (String inputString)
-    {
-
-        double ans = 0;
-        int coef = 1;
-        int decimal = 1;
-
-        for (int i = 0; i < inputString.length(); ++i)
-        {
-
-            char c = inputString.charAt(i);
-
-            if (i == 0 && c == '-') coef *= -1;
-
-            else if ('0' <= c && c <= '9')
-            {
-                if (decimal == 1) ans = ans * 10 + (c - '0');
-
-                else
-                {
-                    ans += 1.0 * (c - '0') / decimal;
-                    decimal *= 10;
-                }
-            }
-
-            else if (c == '.') decimal *= 10;
-
-            else
-            {
-                System.out.println("This string is not a valid double!");
-                return -1.0;
-            }
-
-        }
-
-        return ans * coef;
-
     }
 
 

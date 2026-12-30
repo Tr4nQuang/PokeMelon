@@ -1,3 +1,19 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: This class manages the saving and loading of player data, including inventory, party Pokémon, box storage, and badge progress, to a text file
+
+ * Method Descriptions:
+ * writePokemon: Writes individual Pokémon data, including stats and moves, to the file
+ * readPokemon: Parses a text line to reconstruct a full Pokémon object
+ * parseInt: Converts string tokens to integers, and reports an error if a token is missing or is not a number
+ * checkSaveFile: Verifies if a valid save file exists for loading
+ * keepDamagedSave: Renames a damaged save file so that a new game cannot overwrite it
+ * saveGame: Iterates through all player attributes and writes them to player_save.txt, and returns whether it worked
+ * loadGame: Reads the save file to instantiate a new Player object with restored state, or returns null if the file is damaged
+ **/
+
+
 package Engine;
 
 import java.io.*;
@@ -61,6 +77,8 @@ public class FileManager {
 
         int id = parseInt(token[index++]);
         int level = parseInt(token[index++]);
+        if (level < 1 || level > 100) throw new NumberFormatException("invalid level");
+
         int exp = parseInt(token[index++]);
         int hp = parseInt(token[index++]);
         int ivHp = parseInt(token[index++]);
@@ -100,31 +118,11 @@ public class FileManager {
 
     }
 
+    // convert from string to int (throw an error if the string is not a number, so loadGame knows that the save file is damaged)
     public int parseInt (String inpuString)
     {
-
-        int ans = 0;
-        int coef = 1;
-
-        for (int i = 0; i < inpuString.length(); i++)
-        {
-
-            char c = inpuString.charAt(i);
-
-            if (i == 0 && c == '-') coef *= -1;
-
-            else if ('0' <= c && c <= '9') ans = ans * 10 + (c - '0');
-
-            else
-            {
-                System.out.println ("parseInt Error: this string does not contain a valid int");
-                return -1;
-            }
-
-        }
-
-        return ans * coef;
-
+        if (inpuString == null) throw new NumberFormatException("a line is missing");
+        return Integer.parseInt(inpuString);
     }
 
 
@@ -138,8 +136,24 @@ public class FileManager {
     }
 
 
+    // rename the damaged save file, so that a new game does not overwrite it. Return the new name (null if it cannot be renamed)
+    public String keepDamagedSave()
+    {
+
+        // find a name that is not used yet
+        int number = 1;
+        while (new File("player_save_damaged_" + number + ".txt").exists()) number++;
+
+        File damagedFile = new File("player_save_damaged_" + number + ".txt");
+
+        if (saveFile.renameTo(damagedFile)) return damagedFile.getName();
+        return null;
+
+    }
+
+
     // save the Player data to the text file
-    public void saveGame(Player player)
+    public boolean saveGame(Player player)
     {
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(saveFile)))
@@ -148,7 +162,7 @@ public class FileManager {
             // write basic stats
             writer.write(player.getName());
             writer.newLine();
-            writer.write(String.valueOf(player.getMoney()));
+            writer.write(Integer.toString(player.getMoney()));
             writer.newLine();
 
             // save current location and position
@@ -156,7 +170,7 @@ public class FileManager {
             else writer.write("🏡 Kiwi Village");
 
             writer.newLine();
-            writer.write(player.getPositionX() + "," + player.getPositionY());
+            writer.write(Integer.toString(player.getPositionX()) + "," + Integer.toString(player.getPositionY()));
             writer.newLine();
 
             // save badges as a list that is seperated by comma (indexes 1..8)
@@ -202,14 +216,18 @@ public class FileManager {
 
             for (Pokemon p : boxList) writePokemon(writer, p);
 
+            writer.flush(); // make sure that everything is written before telling the player
+
             System.out.println("💾 Game saved successfully!");
-            
+            return true;
 
         }
 
         catch (IOException e)
         {
+            System.out.println("❌ Error: The game could not be saved!!!");
             e.printStackTrace();
+            return false;
         }
 
     }
@@ -269,6 +287,8 @@ public class FileManager {
             Pokedex pokedex = new Pokedex();
             Movedex movedex = new Movedex();
             int partySize = parseInt(reader.readLine());
+            if (partySize < 0 || partySize > 6) throw new NumberFormatException("invalid party size");
+
             ArrayList<Pokemon> partyList = new ArrayList<Pokemon>();
 
             for (int i = 0; i < partySize; i++)
@@ -290,7 +310,7 @@ public class FileManager {
             }
 
             Area currentArea = gameMap.getArea(areaName);
-            if (currentArea == null) currentArea = new Area(areaName, -1);
+            if (currentArea == null) currentArea = gameMap.getArea("🏡 Kiwi Village"); // unknown area => go back to the first area
             Party party = new Party(partyList);
             Player loadedPlayer = new Player(name, party, money, badges, boxes, inventory, currentArea, positionX, positionY);
 
@@ -298,10 +318,10 @@ public class FileManager {
             
         }
         
-        catch (IOException | NumberFormatException e)
+        // RuntimeException: a damaged file can have wrong numbers, missing lines, or pokemon & moves that do not exist
+        catch (IOException | RuntimeException e)
         {
             System.out.println("❌ Error: Save file is corrupted or missing!!!");
-            e.printStackTrace ();
             return null;
         }
 

@@ -1,3 +1,23 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Defines the properties and mechanics of a combat move, including power, accuracy, and power point (PP) usage
+
+ * Method Descriptions:
+ * Move: Constructors for defining move stats, creating templates for the Movedex, and unlocking moves at specific levels
+ * getId: Returns the unique identifier of the move
+ * getName: Returns the name of the move
+ * getUnlockedLevel: Returns the level required to learn this move
+ * getType: Returns the elemental type of the move
+ * getPower: Returns the base damage value of the move
+ * getAccuracy: Returns the probability that the move will successfully hit
+ * getMaxPP: Returns the maximum number of times the move can be used
+ * getCurrentPP: Returns the current number of remaining uses for the move
+ * setCurrentPP: Updates the current number of remaining uses for the move
+ * toString: Returns a formatted string displaying the move's core attributes
+ **/
+
+
 package Move;
 public class Move {
     

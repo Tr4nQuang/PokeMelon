@@ -1,3 +1,15 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: is used to handle operations that involve to the type of pokemon. It uses a 2D static array to represent the type effectiveness chart, allowing the engine to calculate damage modifiers for various move-type/Pokémon-type combinations
+
+* Method Descriptions:
+ * translateType: Converts a string type name (e.g., "Fire") into its corresponding integer ID used in the effectiveness table
+ * calculateEffectiveness: Computes the total effectiveness multiplier by multiplying the effectiveness values of both primary and secondary types of a defending Pokémon
+ * getEffectiveness: Translates a numerical effectiveness multiplier into message for the battle console (e.g., "It's super effective!")
+ **/
+
+
 package Engine;
 
 import Pokemon.Pokemon;

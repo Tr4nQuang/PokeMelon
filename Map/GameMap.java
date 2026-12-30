@@ -1,8 +1,19 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Operates the game world layout by parsing map data from a JSON file and linking individual Area objects into a navigable graph structure
+
+ * Method Descriptions:
+ * GameMap: Constructor that loads world layout data, instantiates all Area nodes, and links them via directional pointers
+ * getArea: Searches the internal HashMap for an area by name and returns the corresponding Area object or null if the area is inaccessible
+ **/
+
+
 package Map;
-import Map.Area;
 
 import java.util.*;
-import java.io.*;
+
+import Engine.JsonLoader;
 
 
 public class GameMap
@@ -16,82 +27,50 @@ public class GameMap
     public HashMap <String, Area> map = new HashMap ();
     
     
+    // -------------------- JSON DATA -------------------- //
+
+
+    // one entry of map_dataBase.json (field names must be the same as the names in the file)
+    private static class AreaData
+    {
+        String name;
+        int type;
+
+        // name of the area in each direction (null if there is no exit)
+        String north;
+        String south;
+        String west;
+        String east;
+    }
+
+
     // -------------------- CONSTRUCTORS -------------------- //
     
 
-    /*
     public GameMap ()
     {
-        this.map.put ("null", null);
-    }
-    */
-    
-    // constructor with a single map database file as input
-    public GameMap ()
-    {
-
-        File file = new File("Data_Base_files/map_dataBase.txt");
 
         // add the null area into the map (this area is treated as the border for the outer areas)
         this.map.put("null", null);
 
-        if (!file.exists())
-        {
-            System.out.println("map_dataBase.txt does not exist!");
-            return;
-        }
+        // read every area from the data base file
+        AreaData[] areas = JsonLoader.load("Data_Base_files/map_dataBase.json", AreaData[].class);
 
-        ArrayList<String[]> records = new ArrayList<>();
+        if (areas == null) return; // file is missing or broken
 
+        // 1st pass: create all of the areas
+        for (AreaData data : areas) this.map.put(data.name, new Area(data.name, data.type));
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(file)))
-        {
-
-            String line;
-
-            while ((line = reader.readLine()) != null)
-            {
-
-                line = line.trim(); // remove all extra space at the front & end of string
-
-                if (line.isEmpty()) continue;
-
-                String[] parts = line.split(","); // split the line into multiple string (using "," to split)
-
-                if (parts.length != 6) // a standard input line should include 6 piece of string
-                {
-                    System.out.println("Invalid map_dataBase line: " + line);
-                    continue;
-                }
-
-                String areaName = parts[0].trim();
-                int areaType = parseInt(parts[1].trim());
-                Area area = new Area(areaName, areaType);
-                this.map.put(areaName, area);
-                records.add(parts);
-
-            }
-        }
-
-        // catch exception
-        catch (IOException e)
-        {
-            e.printStackTrace();
-        }
-
-
-        // do the connection
-        for (String[] parts : records)
+        // 2nd pass: do the connection (needs all areas to exist first)
+        for (AreaData data : areas)
         {
 
-            Area area = this.map.get(parts[0]);
+            Area area = this.map.get(data.name);
 
-            if (area == null) continue; // if area is null => skip
-
-            area.north = getArea(parts[2].trim());
-            area.south = getArea(parts[3].trim());
-            area.west = getArea(parts[4].trim());
-            area.east = getArea(parts[5].trim());
+            area.north = getArea(data.north);
+            area.south = getArea(data.south);
+            area.west = getArea(data.west);
+            area.east = getArea(data.east);
 
         }
 
@@ -104,42 +83,11 @@ public class GameMap
     // is used to get area by entering their name
     public Area getArea (String name)
     {
-        // if the text file says there is no exit ("none") => return null
-        if (name.equals("none") || name.equals("null")) return null;
+        // if there is no exit in this direction => return null
+        if (name == null || name.equals("none") || name.equals("null")) return null;
         
         // otherwise, just grab the Area directly from the map & return it
         return this.map.get(name);
     }
 
-
-    // -------------------- SYSTEM METHODS -------------------- //
-
-
-    public int parseInt (String inpuString)
-    {
-
-        int ans = 0;
-        int coef = 1;
-
-        for (int i = 0; i < inpuString.length(); i++)
-        {
-
-            char c = inpuString.charAt(i);
-
-            if (i == 0 && c == '-') coef *= -1;
-
-            else if ('0' <= c && c <= '9') ans = ans * 10 + (c - '0');
-
-            else
-            {
-                System.out.println ("parseInt Error: this string does not contain a valid int");
-                return -1;
-            }
-
-        }
-
-        return ans * coef;
-
-    }
-    
 }

@@ -1,3 +1,20 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Abstract base class representing all items available in the game
+
+ * Method Descriptions:
+ * Item: Initializes basic item attributes including ID, name, description, and category
+ * getId: Returns the unique item identifier
+ * getName: Returns the display name of the item
+ * getDescription: Returns the description text of the item
+ * getCategory: Returns the category ID classifying the item type
+ * toString: Returns a formatted string containing the item name and description
+ * waitForEnter: Pauses execution and waits for player input to proceed
+ * use: Abstract method to define specific usage behavior for subclasses
+ **/
+
+
 package Inventory;
 
 import java.util.*;

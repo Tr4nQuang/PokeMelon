@@ -1,3 +1,30 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+
+ * Description: This class stores information of a battle & handle operations of a battle
+
+ * Method Descriptions: 
+ * Battle(): Default constructor initializing an empty battle state
+ * Battle(Player, Trainer, boolean): Main constructor that sets up the participants, determines the turn order based on speed, and sets the battle type (Wild vs. Trainer)
+ * Getters (getPlayer, getEnemy, etc.): Standard methods to retrieve the current state of the players, Pokémon, turn count, and battle conditions
+ * Setters (setPlayer, setEnemy, etc.): Methods to update the participants or their current active Pokémon during the battle
+ * checkBattleStatus(): Returns true if both the player and the enemy have an active Pokémon available
+ * nextTurn(): Increments the turn counter to progress the battle
+ * endBattle(): Clears the enemy Pokémon reference to conclude the encounter and returns the victory or loss message
+ * calculateDamage(Pokemon, Pokemon, Move): Executes the official damage formula, factoring in stats, STAB, type effectiveness, critical hits, and random variation
+ * createStruggle(): Creates Struggle, the weak backup move of a Pokémon that has no usable move
+ * hasUsableMove(Pokemon): Returns true if the Pokémon has at least one move with PP left
+ * findHighestDamageMove(int, int): Recursive helper that returns the index of the enemy's move with the highest damage, skipping empty moves and moves without PP
+ * enemyAttack(): Automated AI logic that selects the move with the highest damage potential for the enemy, handles PP consumption, and triggers damage calculation
+ * parseInt(String): Safely converts string input to an integer, returning -1 if the input is invalid
+ * fightOption(Scanner): Manages the "Fight" menu, processing user move selection and calculating the resulting attack sequence and effectiveness
+ * bagOption(Scanner): Opens the inventory, handles item category logic (healing, reviving, capturing, or EXP candy), and applies the item usage effects
+ * pokemonOption(Scanner): Displays the party menu and allows the player to swap the active Pokémon with a healthy one from the party
+ * runOption(): Determines if the player can successfully escape based on a speed comparison between the active Pokémon
+ **/
+
+
 package Engine;
 
 import java.util.*;
@@ -197,8 +224,49 @@ public class Battle {
         // calculate motifier
         motifier = random * stab * effectiveness * critical;
 
-        // calculate & return final damage
-        return (int) (damage * motifier);
+        // calculate & return final damage (a move that has an effect always deals at least 1 damage)
+        if (effectiveness == 0.0) return 0;
+        return Math.max(1, (int) (damage * motifier));
+
+    }
+
+    // create the backup move for a pokemon that has no usable move (its type is "none", so it can hit every type)
+    private Move createStruggle ()
+    {
+        return new Move(0, "struggle", "none", 30, 1, 100.0);
+    }
+
+    // check if pokemon has at least 1 move that still has PP
+    private boolean hasUsableMove (Pokemon pokemon)
+    {
+
+        for (Move m : pokemon.getMoveActivated())
+        {
+            if (m != null && m.getCurrentPP() > 0) return true;
+        }
+
+        return false;
+
+    }
+
+
+    // find the enemy's move that deals the highest damage (moveChoice is the best move so far, -1 if there is none yet)
+    public int findHighestDamageMove (int index, int moveChoice)
+    {
+
+        // base case
+        if (index >= 4) return moveChoice;
+
+        // if move is null or its PP has run out => skip
+        if (this.enemyPokemon.getMoveActivated()[index] == null || this.enemyPokemon.getMoveActivated()[index].getCurrentPP() <= 0) return findHighestDamageMove(index + 1, moveChoice);
+
+        // if no move is chosen yet => choose this move
+        if (moveChoice == -1) return findHighestDamageMove(index + 1, index);
+
+        // if move is not null => compare 2 moves
+        if (calculateDamage(this.enemyPokemon, this.playerPokemon, this.enemyPokemon.getMoveActivated()[index]) > calculateDamage(this.enemyPokemon, this.playerPokemon, this.enemyPokemon.getMoveActivated()[moveChoice])) moveChoice = index;
+
+        return findHighestDamageMove(index + 1, moveChoice);
 
     }
 
@@ -206,45 +274,23 @@ public class Battle {
     public String enemyAttack ()
     {
 
-        int moveChoice = -1;    // for choosing moves
-        int highestDamage = 0;  // for calculate the highest damage possible
-        Move move = new Move(); // store the move
+        int moveChoice = findHighestDamageMove(0, -1); // the best move (-1 if there is no usable move)
+        Move move;
 
-        for (int i = 0; i < 4; i++) // go through the activated moves list of enemy
-        {
+        // if there is no usable move => use the backup move
+        if (moveChoice == -1) move = createStruggle();
+        else move = this.enemyPokemon.getMoveActivated()[moveChoice];
 
-            move = this.enemyPokemon.getMoveActivated()[i];
+        int damage = calculateDamage(this.enemyPokemon, this.playerPokemon, move);
 
-            // if move at index (i - 1) != empty && move's currentPP > 0 => calculate and compare the move's damage to the highestDamage
-            if (move != null && move.getCurrentPP() > 0 && highestDamage < calculateDamage(this.enemyPokemon, this.playerPokemon, move))
-            {
-                highestDamage = calculateDamage(this.enemyPokemon, this.playerPokemon, move);
-                moveChoice = i;
-            }
-
-        }
-
-
-        // if after conisdering all the moves but the highestDamage = 0 => Run out of PP of all moves => Change to other pokemon & end turn
-        if (highestDamage == 0)
-        {
-            String message = String.format ("%s does not have any available moves\n", this.enemyPokemon.getName().toUpperCase());
-
-            this.enemyPokemon.setHp(0); // make the current enemy pokemon faint
-            this.enemyPokemon = this.enemy.getLeadPokemon(); // then change to the next pokemon
-
-            return message;
-        }
-
-        // otherwise => decrease the currentPP of pokemon's used move by 1 & player's pokemon take damage
-        move = this.enemyPokemon.getMoveActivated()[moveChoice];
+        // decrease the currentPP of pokemon's used move by 1 & player's pokemon take damage
         move.setCurrentPP(move.getCurrentPP() - 1);
 
         Pokemon targetPlayer = this.playerPokemon;
         String effectivenessMessage = this.typeChart.getEffectiveness(this.typeChart.translateType(move.getType()), targetPlayer);
 
         // player's pokemon take damage & check if player's pokemon is fainted or not. If pokemon is fainted => get another pokemon
-        if (targetPlayer.takeDamage(highestDamage)) this.playerPokemon = this.player.getLeadPokemon(); // get the next pokemon of player
+        if (targetPlayer.takeDamage(damage)) this.playerPokemon = this.player.getLeadPokemon(); // get the next pokemon of player
 
         // if next pokemon is null => end battle as player run out of pokemon => player lose
         if (this.playerPokemon == null)
@@ -269,6 +315,9 @@ public class Battle {
 
     public int parseInt (String inpuString)
     {
+
+        // empty input (just pressing Enter) or a lonely "-" is not a number => invalid
+        if (inpuString.isEmpty() || inpuString.equals("-")) return -1;
 
         int ans = 0;
         int coef = 1;
@@ -315,12 +364,18 @@ public class Battle {
         while (true) // only finish the method once player picks a valid move
         {
 
-            //  display the Menu & asks player to pick a move
-            displayMachine.displayFightingMenu(this);
-            choice = parseInt(scan.nextLine());
+            // if there is no usable move => use the backup move
+            if (!hasUsableMove(this.playerPokemon)) move = createStruggle();
 
-            // choice == 0 => exit the fighting option
-            if (choice == 0) return "";
+            else
+            {
+                //  display the Menu & asks player to pick a move
+                displayMachine.displayFightingMenu(this);
+                choice = parseInt(scan.nextLine());
+
+                // choice == 0 => exit the fighting option
+                if (choice == 0) return "";
+            }
 
             // assign the input to Move move (check if move is empty or not && if move's currentPP > 0 or not)
             if (choice == 1 && this.playerPokemon.getMoveActivated()[0] != null && this.playerPokemon.getMoveActivated()[0].getCurrentPP() > 0) move = this.playerPokemon.getMoveActivated()[0];

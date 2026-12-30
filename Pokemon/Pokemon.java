@@ -1,3 +1,58 @@
+/**
+ * Project: PokeMelon
+ * Date: June 2026
+ * Description: Defines the core attributes and behaviors of a Pokémon, including stats calculation, combat interaction, and experience-based leveling and evolution
+
+ * Method Descriptions:
+ * Pokemon: Constructors for initializing new Pokémon, loading base stats from the Pokedex, or restoring state from saved data
+ * getId: Returns the unique identifier for the Pokémon species
+ * getName: Returns the display name of the Pokémon
+ * getLevel: Returns the current level of the Pokémon
+ * getExp: Returns the cumulative experience points of the Pokémon
+ * getGen: Returns the generation index of the Pokémon
+ * getRarity: Returns the classification of the Pokémon's rarity
+ * getType1: Returns the primary elemental type
+ * getType2: Returns the secondary elemental type or null
+ * getMoveActivated: Returns the array of four currently equipped combat moves
+ * getMoveList: Returns the complete ArrayList of moves the Pokémon is capable of learning
+ * getMaxHp: Returns the maximum health points based on level and IVs
+ * getHp: Returns the current health points
+ * getAtk: Returns the current attack stat based on level and IVs
+ * getDfs: Returns the current defense stat based on level and IVs
+ * getSpd: Returns the current speed stat based on level and IVs
+ * getIvHp/Atk/Dfs/Spd: Returns the individual value for each specific stat
+ * getCatchRate: Returns the species-specific capture multiplier
+ * getBaseExp: Returns the base experience yield for defeating this Pokémon
+ * getGrowthRate: Returns the growth rate object used to calculate leveling requirements
+ * getEvolutionLevel: Returns the level at which the Pokémon evolves
+ * getEvolutionName: Returns the name of the evolved form
+ * setLevel: Updates the Pokémon's level and recalculates stats
+ * addExp: Adds experience points and triggers the level-up sequence
+ * addHp: Heals the Pokémon for a specific amount up to its maximum HP
+ * setHp: Directly sets the current HP within valid bounds
+ * setActivatedMove: Automatically populates the active move slots based on current level
+ * displayStats: Prints the current battle statistics to the console
+ * displayMoveActivated: Prints the currently equipped moves to the console
+ * displayMoveList: Prints all learnable moves to the console
+ * displayMiniHPBar: Displays a compact HP bar for menu interfaces
+ * displayHPBar: Displays a full-width HP bar for battle interfaces
+ * displayGeneral: Prints a summary of the Pokémon, including name, level, and HP bar
+ * waitForEnter: Pauses execution to wait for player interaction
+ * toString: Returns a detailed string summary of the Pokémon's state and stats
+ * pileUp: Shifts null slots in the activated moves array to maintain list contiguity
+ * addMoveActivated: Assigns a move to the active combat list if level requirements are met
+ * removeMoveActivated: Removes an active move and adds it back to the learnable move list
+ * addMoveList: Adds a new move to the learnable move list
+ * removeMoveList: Removes a move from the learnable move list
+ * calculateStats: Computes base stats using the official series formula based on level and IVs
+ * takeDamage: Reduces current HP by a specified amount and returns true if the Pokémon faints
+ * takeExp: Calculates and grants experience points after a battle victory
+ * evolveUp: Transitions the Pokémon to its next evolution form when requirements are met
+ * checkLevelUp: Determines if the Pokémon has enough EXP to advance to the next level
+ * levelUp: Manages the recursive leveling process and triggers evolution and stat updates
+ **/
+
+
 package Pokemon;
 import java.util.*;
 
@@ -131,7 +186,9 @@ public class Pokemon {
         this.type1 = defaultPokemon.getType1();;
         this.type2 = defaultPokemon.getType2();;
 
-        this.moveList = new ArrayList<>(pokedex.getPokemon(inputId).getMoveList()); // set the move list
+        // set the move list (copy each move, so that every pokemon has its own PP)
+        for (Move m : defaultPokemon.getMoveList()) addMoveList(new Move(m, m.getUnlockedLevel()));
+
         setActivatedMove();                                                         // set the activated move list
         calculateStats(pokedex);                                                    // calculate stats for pokemon
 
@@ -600,9 +657,14 @@ public class Pokemon {
     public void evolveUp (Pokedex pokedex, Scanner scan)
     {
 
-        // if pokemon has next evolution & it satisfies the required level => Pokemon will evolute
-        if (this.level >= this.evolutionLevel)
+        // if pokemon has next evolution (evolution level is -1 when there is none) & it satisfies the required level => Pokemon will evolute
+        if (this.evolutionLevel > 0 && this.level >= this.evolutionLevel)
         {
+
+            Pokemon tmpPokemon = pokedex.getPokemon(this.evolutionName); // get the evolution form by its name
+            if (tmpPokemon == null) return;                              // evolution form is not in the data base => cannot evolve
+
+            String oldName = this.name; // for displaying message
 
             // display messages
             System.out.printf ("What? %s is evolving!\n", this.name.toUpperCase());
@@ -616,9 +678,7 @@ public class Pokemon {
             // 2. update base stats
             // 3. update system information
             // 4. update evolution information
-            this.id++; // increase id by 1 because all type of 1 pokemon are stored adjacent in the data base file
-            Pokemon tmpPokemon = pokedex.getPokemon(this.id); // get the evolution form
-
+            this.id = tmpPokemon.getId();
             this.name = tmpPokemon.getName();
             this.gen = tmpPokemon.getGen();
             this.rarity = tmpPokemon.getRarity();
@@ -637,7 +697,7 @@ public class Pokemon {
             // -------------------- ---------------------- -------------------- //
 
             // displat congratulation message
-            System.out.printf ("Congratulations! Your %s evolved into %s!\n", pokedex.getPokemon(this.id - 1).getName().toUpperCase(), this.name.toUpperCase());
+            System.out.printf ("Congratulations! Your %s evolved into %s!\n", oldName.toUpperCase(), this.name.toUpperCase());
             this.waitForEnter(scan);
 
         }
