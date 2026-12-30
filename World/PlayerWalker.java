@@ -6,6 +6,7 @@
  * A short press only turns the player around. Holding the key makes the player walk. Holding RUN (Shift) or B makes the player run
 
  * Method Descriptions:
+ * updateStep: Moves a little bit. The rest of the step is much faster as soon as the player lets go of the key or wants to go somewhere else
  * updateWalking: Reads the keys and starts a step, a jump, or a bump into a wall
  **/
 
@@ -24,6 +25,10 @@ public class PlayerWalker extends Walker
 
     private static final int TURN_TIME = 5; // updates that the key must be held before the player starts to walk
 
+    private static final int STOP_SPEED = 4; // a step is finished this many times faster after the key was released
+    private static final int REST_TIME = 12; // updates after a step in which the player can turn and walk without waiting
+
+    private int restTime = REST_TIME;       // updates since the last step
     private int turnTime = 0;
     private Facing lastDirection = null;    // the direction key that was pressed last
 
@@ -60,11 +65,24 @@ public class PlayerWalker extends Walker
 
     }
 
+    public boolean updateStep (Keys keys)
+    {
+
+        // people always stand on a whole cell, so the step has to be finished. But it must not feel like sliding on ice
+        boolean isGoingOn = readDirection(keys) == this.facing;
+
+        this.restTime = 0;
+        return updateStep(isGoingOn || isJumping() ? 1 : STOP_SPEED);
+
+    }
+
     // hasJustArrived: the player finished a step in this update => keep going without a break
     public void updateWalking (Keys keys, WorldScreen world, boolean hasJustArrived)
     {
 
         Facing direction = readDirection(keys);
+        boolean isStillWalking = hasJustArrived || this.restTime < REST_TIME;
+        this.restTime++;
 
         if (direction == null)
         {
@@ -76,7 +94,7 @@ public class PlayerWalker extends Walker
         if (direction != this.facing)
         {
             this.facing = direction;
-            this.turnTime = hasJustArrived ? 0 : TURN_TIME;
+            this.turnTime = isStillWalking ? 0 : TURN_TIME;
         }
 
         if (this.turnTime > 0)

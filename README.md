@@ -27,6 +27,7 @@ Windows: use `;` instead of `:` in the second line.
 | X, Backspace or Escape | go back |
 | M, Tab or Escape | open the menu |
 | Shift (hold) | run |
+| F3 | show how smoothly the game is running |
 
 The pictures of the Pokémon come from [PokeAPI](https://pokeapi.co). They are downloaded the first time they are needed and kept in `sprite_cache/`. Without internet, the game shows its own simple pictures instead.
 

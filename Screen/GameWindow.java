@@ -4,10 +4,11 @@
  * Description: The window of the 2D game, and the loop that updates and draws the game 60 times a second
 
  * Every screen is drawn on a small picture (320 x 240) first. Then this picture is made bigger, so that the pixels stay sharp
+ * F3 shows how smoothly the game is running (see SpeedMeter)
 
  * Method Descriptions:
  * open: Shows the window and starts the loop
- * runLoop: Waits for the right moment, then does one update and draws the result
+ * runLoop: Waits for the right moment, then does one update and draws the result. If the computer was late, it does the missing updates first and only draws once
  * paintComponent: Draws the small picture as big as possible in the middle of the window
  **/
 
@@ -31,10 +32,12 @@ public class GameWindow extends JPanel
     private static final int UPDATES_PER_SECOND = 60;
     private static final long UPDATE_TIME = 1000000000L / UPDATES_PER_SECOND; // in nanoseconds
     private static final int MAX_LATE_UPDATES = 5;                            // skip time if the computer is too slow
+    private static final long WAKE_EARLY = 1500000L;                           // 1.5 milliseconds
     private static final int START_SCALE = 3;
 
     private final GameContext game;
     private final Keys keys = new Keys();
+    private final SpeedMeter speedMeter = new SpeedMeter();
     private final BufferedImage picture = new BufferedImage(GameScreen.WIDTH, GameScreen.HEIGHT, BufferedImage.TYPE_INT_RGB);
 
 
@@ -57,6 +60,14 @@ public class GameWindow extends JPanel
         setFocusTraversalKeysEnabled(false); // so that Tab reaches the game
         enableInputMethods(false);           // so that holding a letter does not open the accent menu of macOS
         addKeyListener(this.keys);
+        addKeyListener(new KeyAdapter()
+        {
+            @Override
+            public void keyPressed (KeyEvent event)
+            {
+                if (event.getKeyCode() == KeyEvent.VK_F3) speedMeter.isVisible = !speedMeter.isVisible;
+            }
+        });
 
         // a key that is released while another window is open is never reported => let go of everything
         addFocusListener(new FocusAdapter()
@@ -120,17 +131,29 @@ public class GameWindow extends JPanel
         {
 
             long wait = nextUpdate - System.nanoTime();
-            if (wait > 0) LockSupport.parkNanos(wait);
-            if (System.nanoTime() < nextUpdate) continue; // woke up too early
+            if (wait > WAKE_EARLY) LockSupport.parkNanos(wait - WAKE_EARLY);
+
+            // a sleeping program is often woken up a bit too late => sleep shorter, and stay awake for the last moment
+            while (System.nanoTime() < nextUpdate) Thread.onSpinWait();
 
             // the computer was asleep or too slow => do not try to catch up everything
             if (System.nanoTime() - nextUpdate > MAX_LATE_UPDATES * UPDATE_TIME) nextUpdate = System.nanoTime();
-            nextUpdate += UPDATE_TIME;
+
+            // drawing takes much longer than an update. So a late game catches up faster if it does not draw every step
+            int updates = 0;
+
+            while (nextUpdate <= System.nanoTime())
+            {
+                nextUpdate += UPDATE_TIME;
+                updates++;
+            }
+
+            int dueUpdates = updates;
 
             try
             {
                 // Swing wants all changes on its own thread. invokeAndWait runs the update there and waits until it is done
-                SwingUtilities.invokeAndWait(this::updateAndDraw);
+                SwingUtilities.invokeAndWait(() -> updateAndDraw(dueUpdates));
             }
 
             catch (InterruptedException e)
@@ -147,25 +170,32 @@ public class GameWindow extends JPanel
 
     }
 
-    private void updateAndDraw ()
+    private void updateAndDraw (int updates)
     {
 
-        try
-        {
-            this.game.screens.update(this.keys);
-        }
+        long start = System.nanoTime();
 
-        finally
+        for (int i = 0; i < updates; i++)
         {
-            this.keys.endUpdate();
+            try
+            {
+                this.game.screens.update(this.keys);
+            }
+
+            finally
+            {
+                this.keys.endUpdate();
+            }
         }
 
         Graphics2D g = this.picture.createGraphics();
         this.game.screens.draw(g);
+        this.speedMeter.draw(g);
         g.dispose();
 
         paintImmediately(0, 0, getWidth(), getHeight());
         Toolkit.getDefaultToolkit().sync();
+        this.speedMeter.count(start, System.nanoTime());
 
     }
 

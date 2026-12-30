@@ -167,7 +167,7 @@ public class WorldScreen extends GameScreen
 
         if (this.player.isMoving())
         {
-            hasArrived = this.player.updateStep();
+            hasArrived = this.player.updateStep(keys);
             if (!hasArrived) return;
             savePosition();
             if (arrive()) return;
