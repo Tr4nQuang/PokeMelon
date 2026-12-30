@@ -150,7 +150,7 @@ public class NewGameScreen extends GameScreen
         game.screens.open(new ChoiceScreen(game, "Do you want " + pokemonName + ", the " + starterPokemon(index).getType1().toUpperCase() + " Pokémon?", ChoiceScreen.YES_NO, answer ->
         {
             if (answer == ChoiceScreen.YES) startJourney(index, pokemonName);
-        }));
+        }).putInTextBox());
 
     }
 

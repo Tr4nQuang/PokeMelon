@@ -299,14 +299,18 @@ public class GameTester
 
         while (this.game.screens.getTop() != this.game.world || this.game.screens.isFading() || this.game.world.getBattles().isTrainerComing())
         {
-            this.keys.press(Button.A);
+            // sometimes move the cursor, because a move can have no PP left
+            Button button = presses % 60 == 58 ? Button.RIGHT : presses % 60 == 59 && presses % 120 > 60 ? Button.DOWN : Button.A;
+            this.keys.press(button);
             tick(PRESS_TIME);
-            this.keys.release(Button.A);
+            this.keys.release(button);
             tick(PAUSE_TIME);
 
             if (++presses > 5000)
             {
                 System.out.println("fight: stuck on " + this.game.screens.getTop().getClass().getSimpleName());
+                printState();
+                try { shot("stuck"); } catch (IOException e) { e.printStackTrace(); }
                 System.exit(1);
             }
         }
