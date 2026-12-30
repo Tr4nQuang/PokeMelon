@@ -133,7 +133,7 @@
     {"name": "crystal_blue", "x": 47, "y": 9},
     {"name": "crystal_blue", "x": 7, "y": 10},
     {"name": "stalagmite", "x": 16, "y": 10},
-    {"name": "sign_wood", "x": 33, "y": 10, "lines": ["SHADOW CAVE", "West: explorers' camp. East: crystal hall. South: the lake."]},
+    {"name": "sign_wood", "x": 33, "y": 10, "lines": ["SHADOW CAVE. West: camp. East: crystal hall. South: the lake."]},
     {"name": "crystal_purple_big", "x": 50, "y": 10},
     {"name": "crystal_purple", "x": 54, "y": 10},
     {"name": "crystal_purple", "x": 6, "y": 12},
