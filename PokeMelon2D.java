@@ -16,6 +16,7 @@
 
 import javax.swing.SwingUtilities;
 
+import BattleView.PokemonSprites;
 import MenuView.TitleScreen;
 import Screen.*;
 
@@ -34,6 +35,7 @@ class PokeMelon2D
             GameContext game = new GameContext();
             game.screens.open(new TitleScreen(game));
             new GameWindow(game).open();
+            PokemonSprites.downloadEverything(); // in the background, so that the game can be played without internet later
         });
 
     }

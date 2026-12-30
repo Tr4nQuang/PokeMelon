@@ -5,35 +5,41 @@
   "t": "wall_lab_top",
   "b": "wall_lab",
   "s": "floor_lab_shade",
-  ".": "floor_lab"
+  ".": "floor_lab",
+  "l": "wall_lab_left",
+  "r": "wall_lab_right",
+  "u": "wall_lab_bottom",
+  "m": "wall_lab_corner_left",
+  "n": "wall_lab_corner_right"
  },
  "ground": [
-  "tttttttttttttttt",
-  "bbbbbbbbbbbbbbbb",
-  "ssssssssssssssss",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................",
-  "................"
+  "lttttttttttttttttr",
+  "lbbbbbbbbbbbbbbbbr",
+  "lssssssssssssssssr",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "l................r",
+  "muuuuuuu..uuuuuuun"
  ],
  "objects": [
   {
    "name": "blackboard",
-   "x": 1,
+   "x": 2,
    "y": 1
   },
   {
    "name": "window_blue",
-   "x": 5,
+   "x": 6,
    "y": 1
   },
   {
    "name": "wall_screen",
-   "x": 7,
+   "x": 8,
    "y": 1,
    "lines": [
     "The screen shows a lot of numbers. They look healthy."
@@ -41,103 +47,103 @@
   },
   {
    "name": "window_blue",
-   "x": 11,
+   "x": 12,
    "y": 1
   },
   {
    "name": "poster",
-   "x": 13,
+   "x": 14,
    "y": 1
   },
   {
    "name": "clock",
-   "x": 14,
+   "x": 15,
    "y": 1
   },
   {
    "name": "bookshelf",
-   "x": 0,
+   "x": 1,
    "y": 3
   },
   {
    "name": "bookshelf",
-   "x": 2,
+   "x": 3,
    "y": 3
   },
   {
    "name": "starter_table",
-   "x": 7,
+   "x": 8,
    "y": 5
   },
   {
    "name": "lab_machine",
-   "x": 11,
+   "x": 12,
    "y": 3
   },
   {
    "name": "lab_machine",
-   "x": 13,
+   "x": 14,
    "y": 3
   },
   {
    "name": "plant_pot",
-   "x": 15,
+   "x": 16,
    "y": 3
   },
   {
    "name": "lab_table",
-   "x": 1,
+   "x": 2,
    "y": 7
   },
   {
    "name": "desk",
-   "x": 12,
+   "x": 13,
    "y": 7
   },
   {
    "name": "pc",
-   "x": 14,
+   "x": 15,
    "y": 7
   },
   {
    "name": "stool_blue",
-   "x": 2,
+   "x": 3,
    "y": 8
   },
   {
    "name": "stool_blue",
-   "x": 12,
+   "x": 13,
    "y": 8
   },
   {
    "name": "rug_blue",
-   "x": 6,
+   "x": 7,
    "y": 8
   },
   {
    "name": "plant_pot",
-   "x": 0,
+   "x": 1,
    "y": 10
   },
   {
    "name": "plant_pot",
-   "x": 15,
+   "x": 16,
    "y": 10
   },
   {
    "name": "bookshelf",
-   "x": 11,
+   "x": 12,
    "y": 10
   },
   {
    "name": "bookshelf_small",
-   "x": 13,
+   "x": 14,
    "y": 10
   },
   {
    "name": "door_mat",
-   "x": 7,
-   "y": 10
+   "x": 8,
+   "y": 11
   }
  ],
  "people": [
@@ -145,7 +151,7 @@
    "id": "melon_lab_professor",
    "name": "Professor Melon",
    "sprite": "professor",
-   "x": 8,
+   "x": 9,
    "y": 4,
    "facing": "down",
    "move": "stand",
@@ -159,7 +165,7 @@
    "id": "melon_lab_aide",
    "name": "Assistant",
    "sprite": "scientist",
-   "x": 4,
+   "x": 5,
    "y": 6,
    "facing": "left",
    "move": "look",
@@ -170,19 +176,19 @@
  ],
  "doors": [
   {
-   "x": 7,
-   "y": 10,
+   "x": 8,
+   "y": 11,
    "map": "back"
   },
   {
-   "x": 8,
-   "y": 10,
+   "x": 9,
+   "y": 11,
    "map": "back"
   }
  ],
  "spawn": {
-  "x": 7,
-  "y": 9,
+  "x": 8,
+  "y": 10,
   "facing": "up"
  }
 }
