@@ -1049,6 +1049,7 @@
    "###"
   ],
   "door": null,
+  "counter": true,
   "lines": [
    "Professor Melon keeps Poké Balls for new trainers here."
   ]

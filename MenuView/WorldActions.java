@@ -105,7 +105,7 @@ public class WorldActions
         int size = game.player.getParty().getSize();
 
         if (size < GOOD_PARTY_SIZE) return "Your next step: catch more Pokémon of different types. Each area is home to other types.";
-        if (game.player.getHighestLevel() < GOOD_LEVEL) return "Your next step: battle the trainers you meet. Pokémon learn new moves when they grow, and some of them evolve.";
+        if (game.player.getHighestLevel() < GOOD_LEVEL) return "Your next step: battle trainers. Pokémon that grow learn new moves, and some of them evolve.";
         return "You have a fine team! Your next step: visit the areas you have not seen yet. The map is in your menu.";
 
     }
