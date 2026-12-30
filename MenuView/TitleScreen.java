@@ -36,6 +36,10 @@ public class TitleScreen extends GameScreen
     private static final String CONTROLS = "Controls";
     private static final String QUIT = "Quit";
 
+    // answers of the question about a damaged save file
+    private static final int DAMAGED_NEW_GAME = 0;
+    private static final int DAMAGED_EXIT = 1;
+
     private static final Color SHADOW = new Color(0x1c2440);
 
     private final ArrayList<String> options = new ArrayList<>();
@@ -116,8 +120,8 @@ public class TitleScreen extends GameScreen
         String question = "You already have a saved game. It will be replaced when you save the new game. Start again?";
         game.screens.open(new ChoiceScreen(game, question, new String[] {"Yes, start a new game", "No"}, answer ->
         {
-            if (answer == 0) openNewGame();
-        }).setStart(1));
+            if (answer == ChoiceScreen.YES) openNewGame();
+        }).setStart(ChoiceScreen.NO));
 
     }
 
@@ -135,8 +139,8 @@ public class TitleScreen extends GameScreen
         game.screens.open(new ChoiceScreen(game, question, answers, answer ->
         {
 
-            if (answer == 1) game.quit();
-            if (answer != 0) return;
+            if (answer == DAMAGED_EXIT) game.quit();
+            if (answer != DAMAGED_NEW_GAME) return;
 
             String newName = game.fileManager.keepDamagedSave();
 
