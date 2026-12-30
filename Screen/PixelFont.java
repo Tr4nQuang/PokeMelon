@@ -19,8 +19,9 @@ package Screen;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.*;
+
+import Engine.GameFiles;
 
 
 public class PixelFont
@@ -51,7 +52,7 @@ public class PixelFont
         try
         {
 
-            List<String> lines = Files.readAllLines(Path.of(FONT_FILE));
+            List<String> lines = Files.readAllLines(GameFiles.getGameFile(FONT_FILE).toPath());
 
             for (int i = 0; i < lines.size(); i++)
             {

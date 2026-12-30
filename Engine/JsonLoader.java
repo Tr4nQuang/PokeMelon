@@ -22,7 +22,7 @@ public class JsonLoader
     public static <T> T[] load (String fileName, Class<T[]> arrayType)
     {
 
-        File file = new File(fileName);
+        File file = GameFiles.getGameFile(fileName);
 
         // check if file exists or not
         if (!file.exists())

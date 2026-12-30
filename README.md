@@ -33,6 +33,16 @@ The pictures of the Pokémon come from [PokeAPI](https://pokeapi.co). They are d
 
 The saved game is `player_save.txt`. It stays on your computer, because git ignores it. An old save from the text version also works here.
 
+## How to give the game to friends
+
+Friends do not need Java or VS Code. The `packaging/` folder makes a download for Windows, for new Macs and for older Intel Macs, with Java inside of it. GitHub does this for free:
+
+1. On GitHub, open **Actions**, choose **Make the downloads** and press **Run workflow**. Type a version number that is higher than the last one.
+2. After about 5 minutes there is a draft under **Releases**. Only you can see it. Press **Edit**, check it, and press **Publish release**.
+3. Send friends the link of the Releases page.
+
+In the downloaded app, the saved game is in the folder that the computer has for this (`Engine/GameFiles.java`), so it does not touch the `player_save.txt` of this folder.
+
 ## How to run the text version
 
 **VS Code:** open this folder and press Run on `PokeMelon.java`. The library in `lib/` is picked up automatically.

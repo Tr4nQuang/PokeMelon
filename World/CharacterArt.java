@@ -9,6 +9,8 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.imageio.ImageIO;
 
+import Engine.GameFiles;
+
 /**
  * The pictures of one person: 4 rows (down, up, left, right) with 4 walking pictures each.
  */
@@ -23,7 +25,7 @@ public class CharacterArt {
     private BufferedImage sheet;
 
     private CharacterArt(String name) {
-        File file = new File(FOLDER + name + ".png");
+        File file = GameFiles.getGameFile(FOLDER + name + ".png");
         if (file.exists()) {
             try {
                 sheet = ImageIO.read(file);
