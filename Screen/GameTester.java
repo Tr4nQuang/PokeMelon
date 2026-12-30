@@ -8,7 +8,7 @@
 
  * Commands:
  * title | newgame <name> <1, 4 or 7> | load | save | goto <map> [x y] | press <BUTTON> [times] | hold <BUTTON> <updates> | type <text> | wait <updates>
- * shot <name> | map <name> | wild <pokemon id> <level> [now] (now: does not wait for the flashes) | trainer | gift | hurt | faint | level <n> | add <pokemon id> <level>
+ * shot <name> | map <name> | wild <pokemon id> <level> [now] (now: does not wait for the flashes) | trainer | gift | hurt | faint | nopp (the first move has no PP) | level <n> | add <pokemon id> <level>
  * random <updates> <seed> (presses random buttons, sometimes closes the window, prints how long each screen was open, and warns if one never closes)
  * fight (presses A until the battle or the dialog is over; walk and exit do this by themselves)
  * walk <x> <y> (finds the way and walks there) | exit <north, south, west or east> (walks out of the area)
@@ -200,6 +200,8 @@ public class GameTester
                 if (pokemon != null) pokemon.setHp(command.equals("hurt") ? Math.max(1, pokemon.getMaxHp() / 4) : 0);
             }
         }
+
+        else if (command.equals("nopp")) this.game.player.getParty().getPokemon(0).getMoveActivated()[0].setCurrentPP(0);
 
         // a new pokemon with the same id, so that it also has the right moves
         else if (command.equals("level"))

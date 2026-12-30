@@ -229,6 +229,12 @@ public class BattleScreen extends GameScreen
 
         if (choice == MoveMenu.BACK) this.isChoosingMove = false;
 
+        // costs no turn, and the moves come back after the message
+        else if (choice != MoveMenu.NOTHING && this.battle.getPlayerPokemon().getMoveActivated()[choice].getCurrentPP() <= 0)
+        {
+            this.eventPlayer.add(new MessageStep("There is no PP left for this move!"));
+        }
+
         else if (choice != MoveMenu.NOTHING)
         {
             endTurn();

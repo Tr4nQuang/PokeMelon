@@ -65,7 +65,7 @@ public class MoveMenu
         if (moves[next] != null) this.selected = next;
 
         if (keys.isPressed(Button.B)) return BACK;
-        if (keys.isPressed(Button.A) && moves[this.selected] != null && moves[this.selected].getCurrentPP() > 0) return this.selected;
+        if (keys.isPressed(Button.A) && moves[this.selected] != null) return this.selected;
         return NOTHING;
 
     }

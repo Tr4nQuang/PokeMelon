@@ -7,7 +7,8 @@
  * writePokemon: Writes individual Pokémon data, including stats and moves, to the file
  * readPokemon: Parses a text line to reconstruct a full Pokémon object
  * parseInt: Converts string tokens to integers, and reports an error if a token is missing or is not a number
- * recoverSave: Uses the temporary file if the computer stopped just before it took the place of the save file
+ * recoverSave: Uses the temporary file if the save file is missing or damaged
+ * isComplete: Checks if a save file can be loaded and was written to the end
  * replaceSave: Puts the temporary file in the place of the save file
  * checkSaveFile: Verifies if a valid save file exists for loading
  * keepDamagedSave: Renames a damaged save file so that a new game cannot overwrite it
@@ -139,25 +140,44 @@ public class FileManager {
     // -------------------- OPERATIONS -------------------- //
 
 
-    // The save file is missing, but a new one was already written completely => use that one
+    // The save file is missing or damaged, but a new one was already written completely => use that one
     private void recoverSave()
     {
 
-        if (saveFile.exists() || !newFile.exists()) return;
+        if (!newFile.exists() || !isComplete(newFile) || isComplete(saveFile)) return;
+        if (saveFile.exists() && keepDamagedSave() == null) return; // never throw away the damaged file
+
+        try
+        {
+            replaceSave();
+        }
+
+        catch (IOException e)
+        {
+            System.out.println("❌ Error: The saved game could not be recovered!!!");
+        }
+
+    }
+
+
+    private boolean isComplete(File file)
+    {
 
         try
         {
             // every line ends with a line break, so the file is cut off if there is none at the end
-            String text = Files.readString(newFile.toPath(), StandardCharsets.UTF_8);
-            if (!text.endsWith("\n")) return;
+            String text = Files.readString(file.toPath(), StandardCharsets.UTF_8);
+            if (!text.endsWith("\n")) return false;
 
-            readPlayer(newFile, new GameMap()); // stops here with an error if the file is damaged
-            replaceSave();
+            // a save of the 2D version always ends with the line of the flags
+            Player player = readPlayer(file, new GameMap());
+            return player.getMapPosition().isEmpty() || text.contains("\n" + FLAGS_START);
         }
 
+        // it is missing or damaged
         catch (IOException | RuntimeException e)
         {
-            // it cannot be used, so there is no saved game
+            return false;
         }
 
     }
@@ -269,8 +289,8 @@ public class FileManager {
 
             for (Pokemon p : boxList) writePokemon(writer, p);
 
-            // save the things that can only happen once (2D version)
-            if (!player.getFlags().isEmpty())
+            // save the things that can only happen once (2D version). This is always the last line, so a file without it was cut off
+            if (!player.getFlags().isEmpty() || !player.getMapPosition().isEmpty())
             {
                 writer.write(FLAGS_START + String.join(",", player.getFlags()));
                 writer.newLine();
@@ -411,7 +431,10 @@ public class FileManager {
 
             if (flagLine != null && flagLine.startsWith(FLAGS_START))
             {
-                for (String flag : flagLine.substring(FLAGS_START.length()).split(",")) loadedPlayer.getFlags().add(flag);
+                for (String flag : flagLine.substring(FLAGS_START.length()).split(","))
+                {
+                    if (!flag.isEmpty()) loadedPlayer.getFlags().add(flag);
+                }
             }
 
             return loadedPlayer;
