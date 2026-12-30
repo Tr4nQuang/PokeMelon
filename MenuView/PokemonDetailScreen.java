@@ -166,7 +166,8 @@ public class PokemonDetailScreen extends GameScreen
 
         drawPair(g, "Rarity", PokemonText.rarity(this.pokemon), Y + 12);
         drawPair(g, "Generation", "" + this.pokemon.getGen(), Y + 26);
-        drawPair(g, "EXP", TrainerCardScreen.number(this.pokemon.getExp()), Y + 40);
+        // some Pokémon of level 1 have less than 0 EXP in the rules
+        drawPair(g, "EXP", TrainerCardScreen.number(Math.max(0, this.pokemon.getExp())), Y + 40);
         drawPair(g, "To the next level", this.pokemon.getLevel() >= PokemonText.MAX_LEVEL ? "Max level" : TrainerCardScreen.number(PokemonText.expLeft(this.pokemon)), Y + 54);
         UiBox.drawExpBar(g, X + 12, Y + 67, W - 24, PokemonText.expPart(this.pokemon));
 

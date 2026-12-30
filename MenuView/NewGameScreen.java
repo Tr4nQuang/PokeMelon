@@ -161,7 +161,9 @@ public class NewGameScreen extends GameScreen
         talk(() -> game.enterWorld(),
             "You received " + pokemonName + "!",
             "Take these gifts too: 10,000 PokéCoins, 10 Potions and 10 Poké Balls.",
-            "Your epic journey starts in Kiwi Village. Walk through the tall grass to meet wild Pokémon. Good luck!");
+            "Your epic journey starts in Kiwi Village. Walk through the tall grass to meet wild Pokémon.",
+            WorldActions.GOAL,
+            "Visit me in my lab when you need advice. Good luck!");
 
         this.step = STEP_TALK;
 

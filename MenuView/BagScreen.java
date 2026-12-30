@@ -7,6 +7,7 @@
  * BagScreen: Outside of a battle, battle and whenDone are null. In a battle, whenDone receives the item and its target, and BattleScreen uses the item
  * update: Left & right change the pocket, up & down change the item, A uses the item
  * useItem: Checks if the item makes sense here, and asks for the Pokémon
+ * isRefused: Checks if the item did nothing (for example a Potion at full HP). Then there is no animation, only a message
  * finish: Uses the item (outside of a battle), or gives the choice to the battle
  **/
 
@@ -20,6 +21,8 @@ import java.util.function.BiConsumer;
 
 import BattleView.EventScreen;
 import Engine.Battle;
+import Engine.EventType;
+import Engine.GameEvent;
 import Inventory.Inventory;
 import Inventory.Item;
 import Pokemon.Pokemon;
@@ -164,8 +167,19 @@ public class BagScreen extends GameScreen
             this.whenDone.accept(id, target);
         }
 
-        else game.screens.open(new EventScreen(game, Battle.playItemOutside(game.player, id, target), () -> {}));
+        else
+        {
+            ArrayList<GameEvent> events = Battle.playItemOutside(game.player, id, target);
 
+            if (isRefused(events)) showMessage(events.get(0).text);
+            else game.screens.open(new EventScreen(game, events, () -> {}));
+        }
+
+    }
+
+    private static boolean isRefused (ArrayList<GameEvent> events)
+    {
+        return events.size() == 1 && events.get(0).type == EventType.MESSAGE && events.get(0).pokemon == null;
     }
 
     private void showMessage (String text)

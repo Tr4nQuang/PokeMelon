@@ -4,7 +4,7 @@
  * Description: This class shows the short healing animation of the Pokémon Centre: one Poké Ball per Pokémon, then they all blink
 
  * Method Descriptions:
- * update: Counts the time, and calls whenDone at the end
+ * update: Counts the time (faster while A or B is held), and calls whenDone at the end
  * drawBall: Draws a small Poké Ball
  **/
 
@@ -14,6 +14,7 @@ package MenuView;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
+import Screen.Button;
 import Screen.GameContext;
 import Screen.GameScreen;
 import Screen.Keys;
@@ -27,6 +28,7 @@ public class HealScreen extends GameScreen
 
     private static final int BALL_TIME = 18;   // updates between 2 balls
     private static final int BLINK_TIME = 80;  // updates of blinking at the end
+    private static final int FAST_SPEED = 4;   // holding A or B makes it 4 times faster, as in a battle
 
     private static final Color BALL_RED = new Color(0xd8485a);
     private static final Color BALL_LIGHT = new Color(0xffd0d0);
@@ -63,7 +65,7 @@ public class HealScreen extends GameScreen
     public void update (Keys keys)
     {
 
-        this.time++;
+        this.time += keys.isHeld(Button.A) || keys.isHeld(Button.B) ? FAST_SPEED : 1;
 
         if (this.time > blinkStart() + BLINK_TIME)
         {
