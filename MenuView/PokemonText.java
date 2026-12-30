@@ -16,6 +16,7 @@
 
 package MenuView;
 
+import BattleView.PokemonNames;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
@@ -37,7 +38,7 @@ public class PokemonText
 
     public static String name (Pokemon pokemon)
     {
-        return pokemon.getName().toUpperCase();
+        return PokemonNames.ofPokemon(pokemon.getName()); // the same names as in the battle
     }
 
     public static String title (String text)

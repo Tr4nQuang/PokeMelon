@@ -5,6 +5,8 @@ There are two versions of the game. They use the same rules and the same save fi
 - `PokeMelon2D.java`: the 2D pixel version, in its own window
 - `PokeMelon.java`: the text version, in the terminal
 
+![The nine areas](docs/areas.png)
+
 ## How to run the 2D version
 
 **VS Code:** open this folder and press Run on `PokeMelon2D.java`.
