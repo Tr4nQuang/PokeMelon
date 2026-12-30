@@ -8,7 +8,7 @@
  * isContactType: Returns true for the types where the attacker jumps at its target
  * update: Moves the attacker, shakes the target and the screen
  * draw: Chooses the effect of the type
- * drawStream & drawSlashes & drawHits & drawRocks & drawDust & drawLightning & drawRings & drawBubbles: The effects
+ * drawStream & drawClaws & drawCrosses & drawShine & drawWind & drawHits & drawRocks & drawDust & drawLightning & drawRings & drawBubbles: The effects
  **/
 
 
@@ -410,27 +410,41 @@ public class AttackStep extends BattleStep
 
     }
 
-    // the ground breaks open and dirt flies up
+    // the ground breaks open: a cloud of dust rolls over it and clods of earth fly up
     private void drawDust (Graphics2D g, int t)
     {
 
         int ground = this.toY + 32;
 
-        for (int i = 0; i < 26; i++)
+        // the cloud: round puffs that grow, move to the sides and become thin
+        for (int i = 0; i < 12; i++)
         {
 
-            int age = t - (i % 9) * 3;
+            int age = t - (i % 4) * 4;
+            if (age < 0 || age > 26) continue;
+
+            double part = age / 26.0;
+            int side = i % 2 == 0 ? 1 : -1;
+            int radius = 5 + i % 3 * 2 + (int) (part * 8);
+            int x = this.toX + side * (int) (4 + i * 2 + part * 24);
+            int y = ground - 4 - (i % 3) * 5 - (int) (part * 10);
+
+            Color dust = this.colors[1 + i % 2];
+            g.setColor(new Color(dust.getRed(), dust.getGreen(), dust.getBlue(), (int) (170 * (1 - part))));
+            g.fillOval(x - radius, y - radius * 3 / 4, radius * 2, radius * 3 / 2);
+
+        }
+
+        for (int i = 0; i < 18; i++)
+        {
+
+            int age = t - (i % 6) * 4;
             if (age < 0 || age > 20) continue;
 
             double part = age / 20.0;
             int x = this.toX + (i * 29 % 71) - 35 + (int) (part * ((i * 13) % 21 - 10));
             int y = ground - (int) (Math.sin(part * Math.PI) * (26 + i * 7 % 30));
-            int size = 3 + i % 4;
-
-            g.setColor(this.colors[0]);
-            g.fillRect(x - 1, y - 1, size + 2, size + 2);
-            g.setColor(this.colors[1 + i % 2]);
-            g.fillRect(x, y, size, size);
+            Particles.draw(g, i % 3 == 0 ? Particles.CLOD : Particles.SMALL_CLOD, x, y, this.colors);
 
         }
 
