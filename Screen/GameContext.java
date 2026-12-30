@@ -31,6 +31,11 @@ public class GameContext
     // -------------------- FIELDS -------------------- //
 
 
+    // the options of the "Save before leaving?" question
+    private static final String[] EXIT_OPTIONS = {"Save and exit", "Exit without saving", "Go back"};
+    private static final int EXIT_SAVE = 0;
+    private static final int EXIT_WITHOUT_SAVING = 1;
+
     public final ScreenManager screens = new ScreenManager();
     public final Assets assets = new Assets();
     public final PokemonSprites sprites = new PokemonSprites();
@@ -120,10 +125,10 @@ public class GameContext
             return;
         }
 
-        this.exitQuestion = new ChoiceScreen(this, "Save before leaving?", new String[] {"Save and exit", "Exit without saving", "Go back"}, (choice) ->
+        this.exitQuestion = new ChoiceScreen(this, "Save before leaving?", EXIT_OPTIONS, (choice) ->
         {
-            if (choice == 0 && !saveGame()) openDialog("The game could not be saved!");
-            else if (choice == 0 || choice == 1) quit();
+            if (choice == EXIT_SAVE && !saveGame()) openDialog("The game could not be saved!");
+            else if (choice == EXIT_SAVE || choice == EXIT_WITHOUT_SAVING) quit();
         });
 
         this.screens.open(this.exitQuestion);

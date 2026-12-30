@@ -169,9 +169,9 @@ public class WorldBattles
 
         // a trainer who has already lost asks for a rematch
         this.game.openDialog(trainer.data.name, trainer.getText(), () ->
-            this.game.screens.open(new ChoiceScreen(this.game, "Battle again?", new String[] {"Yes", "No"}, (choice) ->
+            this.game.screens.open(new ChoiceScreen(this.game, "Battle again?", ChoiceScreen.YES_NO, (choice) ->
             {
-                if (choice == 0) startTrainerBattle(trainer);
+                if (choice == ChoiceScreen.YES) startTrainerBattle(trainer);
             })));
 
     }
