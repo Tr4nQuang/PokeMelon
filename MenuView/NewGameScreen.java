@@ -110,10 +110,10 @@ public class NewGameScreen extends GameScreen
 
         this.step = STEP_TALK;
 
-        game.screens.open(new ChoiceScreen(game, "So your name is " + this.name + "?", new String[] {"Yes", "No"}, answer ->
+        game.screens.open(new ChoiceScreen(game, "So your name is " + this.name + "?", ChoiceScreen.YES_NO, answer ->
         {
 
-            if (answer != 0)
+            if (answer != ChoiceScreen.YES)
             {
                 this.step = STEP_NAME;
                 return;
@@ -147,9 +147,9 @@ public class NewGameScreen extends GameScreen
 
         String pokemonName = PokemonText.name(starterPokemon(index));
 
-        game.screens.open(new ChoiceScreen(game, "Do you want " + pokemonName + ", the " + starterPokemon(index).getType1().toUpperCase() + " Pokémon?", new String[] {"Yes", "No"}, answer ->
+        game.screens.open(new ChoiceScreen(game, "Do you want " + pokemonName + ", the " + starterPokemon(index).getType1().toUpperCase() + " Pokémon?", ChoiceScreen.YES_NO, answer ->
         {
-            if (answer == 0) startJourney(index, pokemonName);
+            if (answer == ChoiceScreen.YES) startJourney(index, pokemonName);
         }));
 
     }

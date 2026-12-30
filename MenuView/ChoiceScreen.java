@@ -30,6 +30,11 @@ public class ChoiceScreen extends GameScreen
 
     public static final int CANCELLED = -1; // player pressed B
 
+    // most questions only have these 2 answers
+    public static final String[] YES_NO = {"Yes", "No"};
+    public static final int YES = 0;
+    public static final int NO = 1;
+
     private static final int ROW = 14;      // height of an answer
 
     private final String[] question;        // lines of the question (null if there is no question)

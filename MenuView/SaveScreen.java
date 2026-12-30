@@ -44,9 +44,9 @@ public class SaveScreen extends GameScreen
     @Override
     public void onOpen ()
     {
-        game.screens.open(new ChoiceScreen(game, "Do you want to save the game?", new String[] {"Yes", "No"}, answer ->
+        game.screens.open(new ChoiceScreen(game, "Do you want to save the game?", ChoiceScreen.YES_NO, answer ->
         {
-            if (answer == 0) save();
+            if (answer == ChoiceScreen.YES) save();
             else game.screens.close();
         }));
     }

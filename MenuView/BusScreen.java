@@ -130,9 +130,9 @@ public class BusScreen extends GameScreen
             return;
         }
 
-        game.screens.open(new ChoiceScreen(game, "Take the bus to " + name + "?", new String[] {"Yes", "No"}, answer ->
+        game.screens.open(new ChoiceScreen(game, "Take the bus to " + name + "?", ChoiceScreen.YES_NO, answer ->
         {
-            if (answer != 0) return;
+            if (answer != ChoiceScreen.YES) return;
             game.screens.closeTo(game.world);
             game.world.getTravel().goToArea(this.selected);
         }));
