@@ -7,6 +7,7 @@
  * name: Returns a name in capital letters, as in the text version ("bulbasaur" => "BULBASAUR")
  * title: Returns a name with only capital first letters ("razor-leaf" => "Razor Leaf")
  * rarity: Returns the rarity as a readable text ("super_rare" => "Super Rare")
+ * unlockLevel: Returns when a move is unlocked ("Lv. 17", or "Evolve" for a move that comes with the evolution)
  * expPart: Returns how far the Pokémon is on its way to the next level (0.0 to 1.0)
  * expLeft: Returns the EXP that is missing for the next level
  * drawSmall: Draws the icon, the name, the level and the HP bar on a card
@@ -18,6 +19,7 @@ package MenuView;
 import java.awt.Color;
 import java.awt.Graphics2D;
 
+import Move.Move;
 import Pokemon.Pokemon;
 import Screen.GameContext;
 import Screen.PixelFont;
@@ -27,6 +29,7 @@ public class PokemonText
 {
 
     public static final int MAX_LEVEL = 100;
+    private static final int EVOLUTION_MOVE = 0;    // level of the moves that a Pokémon learns when it evolves
 
 
     // -------------------- TEXTS -------------------- //
@@ -54,6 +57,12 @@ public class PokemonText
     public static String rarity (Pokemon pokemon)
     {
         return title(pokemon.getRarity());
+    }
+
+    public static String unlockLevel (Move move)
+    {
+        if (move.getUnlockedLevel() == EVOLUTION_MOVE) return "Evolve";
+        return "Lv. " + move.getUnlockedLevel();
     }
 
 

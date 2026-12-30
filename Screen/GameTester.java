@@ -10,6 +10,9 @@
  * title | newgame <name> <1, 4 or 7> | load | save | goto <map> [x y] | press <BUTTON> [times] | hold <BUTTON> <updates> | type <text> | wait <updates>
  * shot <name> | map <name> | wild <pokemon id> <level> | trainer | gift | hurt | faint | level <n> | add <pokemon id> <level>
  * random <updates> <seed> (presses random buttons, and prints how long each screen was open)
+ * fight (presses A until the battle or the dialog is over; walk and exit do this by themselves)
+ * walk <x> <y> (finds the way and walks there) | exit <north, south, west or east> (walks out of the area)
+ * download <milliseconds> (really waits, so that the pictures of the Pokemon can be downloaded)
  * speed <updates> (prints how long it takes to update and draw the screen)
  * open <party, bag, boxes, bus, save, gift, pause> | encounters <on, off> | heal | state
 
@@ -158,6 +161,10 @@ public class GameTester
         else if (command.equals("wait")) tick(Integer.parseInt(words[1]));
         else if (command.equals("random")) playRandom(Integer.parseInt(words[1]), Long.parseLong(words[2]));
         else if (command.equals("speed")) measureSpeed(Integer.parseInt(words[1]));
+        else if (command.equals("walk")) walkTo(Integer.parseInt(words[1]), Integer.parseInt(words[2]));
+        else if (command.equals("fight")) fight();
+        else if (command.equals("exit")) walkOut(words[1]);
+        else if (command.equals("download")) waitForDownloads(Integer.parseInt(words[1]));
         else if (command.equals("shot")) shot(words[1]);
         else if (command.equals("map")) ImageIO.write(this.game.world.getPainter().drawWholeMap(), "png", new File(this.folder, words[1] + ".png"));
         else if (command.equals("encounters")) this.game.world.setEncountersOn(words[1].equals("on"));
@@ -242,6 +249,116 @@ public class GameTester
             this.game.screens.update(this.keys);
             this.keys.endUpdate();
             drawScreen();
+        }
+    }
+
+    // walk step by step, until the player arrives or something else happens (a door, a trainer, a wild Pokemon)
+    private boolean walkTo (int goalX, int goalY)
+    {
+
+        WorldScreen world = this.game.world;
+        AreaMap map = world.getMap();
+
+        for (int tries = 0; tries < 1000; tries++)
+        {
+
+            PlayerWalker player = world.getPlayer();
+            if (player.getX() == goalX && player.getY() == goalY && !player.isMoving()) return true;
+
+            Facing next = PathWalker.findNextStep(world, goalX, goalY);
+            if (next != null)
+            {
+                int startX = player.getX();
+                int startY = player.getY();
+                this.keys.press(next.button);
+                for (int i = 0; i < 30 && player.getX() == startX && player.getY() == startY; i++) tick(1);
+                this.keys.release(next.button);
+            }
+            tick(next == null ? 30 : 17); // no way: somebody can be in the way, wait until they walk on
+
+            // a trainer or a wild Pokemon is in the way => fight
+            if (this.game.screens.getTop() != world || this.game.screens.isFading() || world.getBattles().isTrainerComing())
+            {
+                fight();
+                if (world.getMap() != map || this.game.world != world) break;
+            }
+
+        }
+
+        if (world.getMap() == map) System.out.println("walk: there is no way to (" + goalX + ", " + goalY + ")");
+        else System.out.println("walk: arrived on another map: " + this.game.position.mapId);
+        return false;
+
+    }
+
+    // press A until the player can walk again
+    private void fight ()
+    {
+
+        int presses = 0;
+
+        while (this.game.screens.getTop() != this.game.world || this.game.screens.isFading() || this.game.world.getBattles().isTrainerComing())
+        {
+            // sometimes move the cursor, because a move can have no PP left
+            Button button = presses % 60 == 58 ? Button.RIGHT : presses % 60 == 59 && presses % 120 > 60 ? Button.DOWN : Button.A;
+            this.keys.press(button);
+            tick(PRESS_TIME);
+            this.keys.release(button);
+            tick(PAUSE_TIME);
+
+            if (++presses > 5000)
+            {
+                System.out.println("fight: stuck on " + this.game.screens.getTop().getClass().getSimpleName());
+                printState();
+                try { shot("stuck"); } catch (IOException e) { e.printStackTrace(); }
+                System.exit(1);
+            }
+        }
+
+        tick(16); // fade in
+        System.out.println("fight: over after " + presses + " presses");
+
+    }
+
+    private void walkOut (String side)
+    {
+
+        AreaMap map = this.game.world.getMap();
+
+        for (AreaMap.Exit exit : map.exits)
+        {
+            if (!exit.side.equals(side)) continue;
+
+            int middle = (exit.from + exit.to) / 2;
+            int x = side.equals("west") ? 0 : side.equals("east") ? map.width - 1 : middle;
+            int y = side.equals("north") ? 0 : side.equals("south") ? map.height - 1 : middle;
+            if (!walkTo(x, y)) return;
+
+            for (Facing facing : Facing.values())
+            {
+                if (!facing.side.equals(side)) continue;
+                this.keys.press(facing.button);
+                tick(10);
+                this.keys.release(facing.button);
+            }
+            waitForFade();
+            return;
+        }
+
+        System.out.println("exit: there is no exit in the " + side);
+
+    }
+
+    private void waitForDownloads (int milliseconds)
+    {
+        try
+        {
+            Thread.sleep(milliseconds);
+        }
+
+        catch (InterruptedException e)
+        {
+            return;
         }
     }
 
