@@ -1,7 +1,7 @@
 /**
  * Project: PokeMelon
  * Date: December 2026
- * Description: This class draws text with our own pixel font. The letters are stored in Assets/Ui/pixel_font.txt, so they can be edited with any text editor
+ * Description: This class draws text with our own pixel font. The letters are stored in Assets/ui/pixel_font.txt, so they can be edited with any text editor
 
  * Method Descriptions:
  * clean: Removes the characters that the font cannot draw (for example the emojis in the names of items and areas)
@@ -14,7 +14,7 @@
  **/
 
 
-package Ui;
+package Screen;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
@@ -35,7 +35,7 @@ public class PixelFont
 
     private static final int LETTER_GAP = 1;  // space between 2 letters
     private static final int SPACE_WIDTH = 3; // width of the character ' '
-    private static final String FONT_FILE = "Assets/Ui/pixel_font.txt";
+    private static final String FONT_FILE = "Assets/ui/pixel_font.txt";
 
     private static final HashMap<Character, String[]> letters = loadLetters(); // the 9 rows of each letter
 
@@ -130,7 +130,7 @@ public class PixelFont
 
     }
 
-    public static ArrayList<String> wrap (String text, int maxWidth)
+    public static String[] wrap (String text, int maxWidth)
     {
 
         ArrayList<String> result = new ArrayList<>();
@@ -169,7 +169,7 @@ public class PixelFont
 
         }
 
-        return result;
+        return result.toArray(new String[0]);
 
     }
 

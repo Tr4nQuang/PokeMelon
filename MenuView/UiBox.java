@@ -4,7 +4,7 @@
  * Description: This class holds the colours of the menus, and draws the parts that every menu shares (windows, bars, type labels), so that all screens look the same
 
  * Method Descriptions:
- * draw: Draws the standard white window with the green frame
+ * drawBox: Draws the standard white window with the green frame
  * drawPanel: Draws a flat coloured box with cut corners (cards, list rows)
  * drawCursor: Draws the red arrow in front of the selected option
  * drawBackground: Draws the striped background of the full screen menus
@@ -15,14 +15,16 @@
  **/
 
 
-package Ui;
+package MenuView;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.util.HashMap;
 
+import Screen.PixelFont;
 
-public class UiStyle
+
+public class UiBox
 {
 
     // -------------------- COLOURS -------------------- //
@@ -73,7 +75,7 @@ public class UiStyle
 
     }
 
-    public static void draw (Graphics2D g, int x, int y, int w, int h)
+    public static void drawBox (Graphics2D g, int x, int y, int w, int h)
     {
         fillRound(g, x, y, w, h, 3, FRAME_DARK);
         fillRound(g, x + 1, y + 1, w - 2, h - 2, 2, FRAME);
