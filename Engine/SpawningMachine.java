@@ -25,7 +25,7 @@ public class SpawningMachine {
     // -------------------- FIELDS -------------------- //
 
   
-    Pokedex pokedex = new Pokedex(); // create pokedex for spliting pokemons into different arraylist base on their rairty
+    Pokedex pokedex = Pokedex.getShared(); // create pokedex for spliting pokemons into different arraylist base on their rairty
     TypeChart typeChart = new TypeChart();
 
 

@@ -28,7 +28,7 @@ public class NewGameEngine
 
     private Scanner scan = new Scanner(System.in);
     private DisplayMachine displayMachine = new DisplayMachine();
-    private Pokedex pokedex = new Pokedex();
+    private Pokedex pokedex = Pokedex.getShared();
 
 
     // -------------------- OPERATIONS -------------------- //
@@ -65,6 +65,36 @@ public class NewGameEngine
     }
 
 
+    // give the player everything that a new game starts with
+    private static void giveStarterGifts(Player player, Pokemon starter, GameMap gameMap)
+    {
+
+        player.getParty().addPokemon(starter);
+
+        // new player's area
+        Area startingArea = gameMap.getArea("🏡 Kiwi Village");
+
+        if (startingArea == null) startingArea = new Area("Kiwi Village", 8);
+        player.setCurrentArea(startingArea);
+
+        player.addMoney(10000); // add money
+        player.getInventory().addItem(1, 10); // add potion
+        player.getInventory().addItem(7, 10); // add pokeball
+
+    }
+
+
+    // create a new player without asking anything (the 2D version asks on its own screens)
+    public static Player createPlayer(String name, int starterId, GameMap gameMap, Pokedex pokedex)
+    {
+
+        Player player = new Player(name.trim().isEmpty() ? "Watermelon" : name.trim());
+        giveStarterGifts(player, new Pokemon(pokedex, starterId, 5), gameMap);
+        return player;
+
+    }
+
+
     private void chooseStarterPokemon(Player player, GameMap gameMap)
     {
 
@@ -90,22 +120,11 @@ public class NewGameEngine
             else if (choice.equals(String.valueOf(MenuOption.STARTER_SQUIRTLE))) starter = new Pokemon(pokedex, 7, 5);
             else continue;
             
-            // after picking a starter pokemon successfully => add new pokemon into the party
-            player.getParty().addPokemon(starter);
+            giveStarterGifts(player, starter, gameMap);
 
-            // new player's area
-            Area startingArea = gameMap.getArea("🏡 Kiwi Village");
-
-            if (startingArea == null) startingArea = new Area("Kiwi Village", 8);
-            player.setCurrentArea(startingArea);
-            
             System.out.println("\n 🎉 You received " + starter.getName().toUpperCase() + "!");
 
             System.out.println("\n 🎁 New player gift:\n    🧧 10,000\n    🩹 Potion (x10)\n    🔴 Poké Ball (x10)\n");
-
-            player.addMoney(10000); // add money
-            player.getInventory().addItem(1, 10); // add potion
-            player.getInventory().addItem(7, 10); // add pokeball
 
             System.out.println(" Your epic journey will start in Kiwi Village 🏡\n");
             System.out.print(" Press ENTER to begin your journey...");

@@ -380,7 +380,7 @@ public class Pokemon {
     public void setLevel (int inputLevel)
     {
         this.level = inputLevel;
-        calculateStats (new Pokedex()); // calculate new stats for pokemon after setting new level for it
+        calculateStats (Pokedex.getShared()); // calculate new stats for pokemon after setting new level for it
     }
 
     public void addExp (int inputExp, Scanner scan)
@@ -391,7 +391,7 @@ public class Pokemon {
     public void addExp (int inputExp, GameUI ui)
     {
         this.exp += inputExp;
-        levelUp (new Pokedex(), ui); // after adding exp, check for level up and evolve up
+        levelUp (Pokedex.getShared(), ui); // after adding exp, check for level up and evolve up
     }
 
     public void addHp (int inputHp)
@@ -711,7 +711,7 @@ public class Pokemon {
             this.exp += earnedExp;
 
             // check for level up
-            this.levelUp(new Pokedex(), ui);
+            this.levelUp(Pokedex.getShared(), ui);
         }
 
     }

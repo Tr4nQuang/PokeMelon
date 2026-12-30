@@ -20,22 +20,7 @@ public class PokemonCentre extends Building {
             if (choice == MenuOption.CENTRE_HEAL_POKEMON) {
                 System.out.println("Healing your Pokemon...");
 
-                for (int i = 0; i < player.getParty().getSize(); i++) {
-                    Pokemon p = player.getParty().getPokemon(i);
-                    if (p != null) {
-                        p.setHp(p.getMaxHp());
-                        for (Move m : p.getMoveActivated()) {
-                            if (m != null) {
-                                m.setCurrentPP(m.getMaxPP());
-                            }
-                        }
-                        for (Move m : p.getMoveList()) {
-                            if (m != null) {
-                                m.setCurrentPP(m.getMaxPP());
-                            }
-                        }
-                    }
-                }
+                healParty(player);
 
                 System.out.println("All your Pokemon have been fully healed!");
                 waitForEnter(scan);
@@ -43,6 +28,26 @@ public class PokemonCentre extends Building {
                 openBoxes(player, displayMachine, scan);
             } else if (choice == MenuOption.BACK) {
                 break;
+            }
+        }
+    }
+
+    // heal the HP and the PP of every Pokemon in the party (the 2D version uses this too)
+    public static void healParty(Player player) {
+        for (int i = 0; i < player.getParty().getSize(); i++) {
+            Pokemon p = player.getParty().getPokemon(i);
+            if (p != null) {
+                p.setHp(p.getMaxHp());
+                for (Move m : p.getMoveActivated()) {
+                    if (m != null) {
+                        m.setCurrentPP(m.getMaxPP());
+                    }
+                }
+                for (Move m : p.getMoveList()) {
+                    if (m != null) {
+                        m.setCurrentPP(m.getMaxPP());
+                    }
+                }
             }
         }
     }

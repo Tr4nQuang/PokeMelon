@@ -36,6 +36,8 @@ public class FileManager {
     // -------------------- FIELDS -------------------- //
 
 
+    private static final String FLAGS_START = "flags:"; // how the last line of the save file starts
+
     File saveFile = new File("player_save.txt");
 
 
@@ -173,6 +175,7 @@ public class FileManager {
 
             writer.newLine();
             writer.write(Integer.toString(player.getPositionX()) + "," + Integer.toString(player.getPositionY()));
+            if (!player.getMapPosition().isEmpty()) writer.write("," + player.getMapPosition()); // position in the 2D version
             writer.newLine();
 
             // save badges as a list that is seperated by comma (indexes 1..8)
@@ -218,6 +221,13 @@ public class FileManager {
 
             for (Pokemon p : boxList) writePokemon(writer, p);
 
+            // save the things that can only happen once (2D version)
+            if (!player.getFlags().isEmpty())
+            {
+                writer.write(FLAGS_START + String.join(",", player.getFlags()));
+                writer.newLine();
+            }
+
             writer.flush(); // make sure that everything is written before telling the player
 
             System.out.println("💾 Game saved successfully!");
@@ -251,13 +261,15 @@ public class FileManager {
             String positionLine = reader.readLine();
             int positionX = 0;
             int positionY = 0;
+            String mapPosition = "";
 
             if (positionLine != null && positionLine.contains(","))
             {
-                String[] positionParts = positionLine.split(",");
+                String[] positionParts = positionLine.split(",", 3); // x, y, and the rest (only if the 2D version saved it)
 
                 positionX = parseInt(positionParts[0]);
                 positionY = parseInt(positionParts[1]);
+                if (positionParts.length > 2) mapPosition = positionParts[2];
             }
 
             // read badges
@@ -286,7 +298,7 @@ public class FileManager {
             }
 
             // read party
-            Pokedex pokedex = new Pokedex();
+            Pokedex pokedex = Pokedex.getShared();
             Movedex movedex = new Movedex();
             int partySize = parseInt(reader.readLine());
             if (partySize < 0 || partySize > 6) throw new NumberFormatException("invalid party size");
@@ -315,6 +327,16 @@ public class FileManager {
             if (currentArea == null) currentArea = gameMap.getArea("🏡 Kiwi Village"); // unknown area => go back to the first area
             Party party = new Party(partyList);
             Player loadedPlayer = new Player(name, party, money, badges, boxes, inventory, currentArea, positionX, positionY);
+
+            loadedPlayer.setPosition(positionX, positionY, mapPosition);
+
+            // read the things that already happened (older save files do not have this line)
+            String flagLine = reader.readLine();
+
+            if (flagLine != null && flagLine.startsWith(FLAGS_START))
+            {
+                for (String flag : flagLine.substring(FLAGS_START.length()).split(",")) loadedPlayer.getFlags().add(flag);
+            }
 
             return loadedPlayer;
             
