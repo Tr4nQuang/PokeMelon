@@ -1,7 +1,7 @@
 /**
  * Project: PokeMelon
  * Date: December 2026
- * Description: The menu of a battle: FIGHT, BAG, POKéMON and RUN
+ * Description: The menu of a battle: FIGHT, BAG, POKÉMON and RUN
 
  * Method Descriptions:
  * update: Moves the red arrow. Returns the chosen option (see MenuOption), or NOTHING
@@ -30,7 +30,7 @@ public class ActionMenu
     public static final int NOTHING = -1;
 
     private static final int[] OPTIONS = {MenuOption.BATTLE_FIGHT, MenuOption.BATTLE_BAG, MenuOption.BATTLE_POKEMON, MenuOption.BATTLE_RUN};
-    private static final String[] NAMES = {"FIGHT", "BAG", "POKéMON", "RUN"};
+    private static final String[] NAMES = {"FIGHT", "BAG", "POKÉMON", "RUN"};
     private static final Color[] COLORS = {new Color(0xd8485a), new Color(0xd89030), new Color(0x4fa36b), new Color(0x4a7fc8)};
 
     private static final int X = 146, Y = BattleScene.HEIGHT, WIDTH = 174;

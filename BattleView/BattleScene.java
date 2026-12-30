@@ -159,7 +159,7 @@ public class BattleScene
         if (this.caughtBall > 0) BallThrowStep.drawCaughtBall(g, this.caughtBall);
         this.enemy.drawPokemon(g);
 
-        if (this.playerPerson != null) g.drawImage(this.playerPerson, this.playerPersonX - this.playerPerson.getWidth() / 2, BattlerView.PLAYER_GROUND - this.playerPerson.getHeight(), null);
+        if (this.playerPerson != null) g.drawImage(this.playerPerson, this.playerPersonX - this.playerPerson.getWidth() / 2, HEIGHT - this.playerPerson.getHeight(), null);
         this.player.drawPokemon(g);
         g.translate(-this.shake, 0);
 

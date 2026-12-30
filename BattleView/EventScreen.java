@@ -80,6 +80,7 @@ public class EventScreen extends GameScreen
 
         BattlerView battler = this.scene.getBattler(true);
         battler.show(pokemon, pokemon.getHp(), pokemon.getMaxHp());
+        boolean isFirstLevelUp = true;
 
         for (GameEvent event : events)
         {
@@ -91,8 +92,11 @@ public class EventScreen extends GameScreen
                 battler.expPart = BattlerView.expPart(pokemon, event.level, event.expBefore);
             }
 
-            if (event.type == Engine.EventType.LEVEL_UP)
+            if (event.type == Engine.EventType.LEVEL_UP && isFirstLevelUp)
             {
+                isFirstLevelUp = false;
+                battler.level = event.oldLevel;
+                battler.expPart = 0;
                 battler.maxHp = event.statsBefore[0];
                 battler.hp = Math.min(event.hpBefore, event.statsBefore[0]);
             }

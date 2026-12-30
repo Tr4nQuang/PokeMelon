@@ -44,7 +44,7 @@ public class MessageStep extends BattleStep
 
     public MessageStep (String text, int waitTime, boolean waitsForKey)
     {
-        this.lines = PixelFont.wrap(PixelFont.clean(text), BattleScene.TEXT_WIDTH);
+        this.lines = PixelFont.wrap(PixelFont.clean(text).replaceAll(" +", " "), BattleScene.TEXT_WIDTH);
         this.waitTime = waitTime;
         this.waitsForKey = waitsForKey;
     }
