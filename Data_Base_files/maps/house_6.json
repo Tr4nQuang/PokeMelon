@@ -5,83 +5,89 @@
   "t": "wall_wood_top",
   "b": "wall_wood",
   "s": "floor_wood_shade",
-  ".": "floor_wood"
+  ".": "floor_wood",
+  "l": "wall_wood_left",
+  "r": "wall_wood_right",
+  "u": "wall_wood_bottom",
+  "m": "wall_wood_corner_left",
+  "n": "wall_wood_corner_right"
  },
  "ground": [
-  "tttttttttt",
-  "bbbbbbbbbb",
-  "ssssssssss",
-  "..........",
-  "..........",
-  "..........",
-  "..........",
-  ".........."
+  "lttttttttttr",
+  "lbbbbbbbbbbr",
+  "lssssssssssr",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "l..........r",
+  "muuuu..uuuun"
  ],
  "objects": [
   {
    "name": "window_red",
-   "x": 1,
+   "x": 2,
    "y": 1
   },
   {
    "name": "clock",
-   "x": 3,
+   "x": 4,
    "y": 1
   },
   {
    "name": "window_red",
-   "x": 7,
+   "x": 8,
    "y": 1
   },
   {
    "name": "kitchen",
-   "x": 0,
+   "x": 1,
    "y": 2
   },
   {
    "name": "fireplace",
-   "x": 4,
+   "x": 5,
    "y": 2
   },
   {
    "name": "bed_red",
-   "x": 8,
+   "x": 9,
    "y": 3
   },
   {
    "name": "rug_melon",
-   "x": 3,
+   "x": 4,
    "y": 5
   },
   {
    "name": "table",
-   "x": 0,
+   "x": 1,
    "y": 5
   },
   {
    "name": "stool_red",
-   "x": 2,
+   "x": 3,
    "y": 5
   },
   {
    "name": "barrel_in",
-   "x": 0,
+   "x": 1,
    "y": 7
   },
   {
    "name": "crate_in",
-   "x": 9,
+   "x": 10,
    "y": 7
   },
   {
    "name": "plant_pot",
-   "x": 9,
+   "x": 10,
    "y": 5
   },
   {
    "name": "door_mat",
-   "x": 4,
-   "y": 7
+   "x": 5,
+   "y": 8
   }
  ],
  "people": [
@@ -89,7 +95,7 @@
    "id": "house_6_fisher",
    "name": "Old Fisher",
    "sprite": "old_man",
-   "x": 6,
+   "x": 7,
    "y": 4,
    "facing": "down",
    "move": "stand",
@@ -100,19 +106,19 @@
  ],
  "doors": [
   {
-   "x": 4,
-   "y": 7,
+   "x": 5,
+   "y": 8,
    "map": "back"
   },
   {
-   "x": 5,
-   "y": 7,
+   "x": 6,
+   "y": 8,
    "map": "back"
   }
  ],
  "spawn": {
-  "x": 4,
-  "y": 6,
+  "x": 5,
+  "y": 7,
   "facing": "up"
  }
 }
