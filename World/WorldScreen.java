@@ -122,7 +122,12 @@ public class WorldScreen extends GameScreen
 
     public boolean isBlocked (int x, int y)
     {
-        return this.map.isSolid(x, y) || this.player.isOn(x, y) || getPersonAt(x, y) != null || getItemAt(x, y) != null;
+        return this.player.isOn(x, y) || isBlockedForPlayer(x, y);
+    }
+
+    public boolean isBlockedForPlayer (int x, int y)
+    {
+        return this.map.isSolid(x, y) || getPersonAt(x, y) != null || getItemAt(x, y) != null;
     }
 
     public MapPerson getPersonAt (int x, int y)
@@ -153,22 +158,21 @@ public class WorldScreen extends GameScreen
 
         this.time++;
         this.painter.update();
+        this.player.stand();
 
         // a trainer has seen the player => the player has to wait
         if (this.battles.isTrainerComing())
         {
+            this.player.settle();
             this.battles.updateTrainer();
             return;
         }
 
         for (MapPerson person : this.people) person.update(this);
 
-        boolean hasArrived = false;
-
-        if (this.player.isMoving())
+        if (this.player.isJumping())
         {
-            hasArrived = this.player.updateStep(keys);
-            if (!hasArrived) return;
+            if (!this.player.updateJump()) return;
             savePosition();
             if (arrive()) return;
         }
@@ -188,12 +192,13 @@ public class WorldScreen extends GameScreen
             return;
         }
 
-        this.player.updateWalking(keys, this, hasArrived);
+        boolean hasArrived = this.player.updateWalking(keys, this);
         savePosition();
+        if (hasArrived) arrive();
 
     }
 
-    // return true if something happened, so the player stops walking
+    // return true if something happened
     private boolean arrive ()
     {
 

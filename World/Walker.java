@@ -92,16 +92,10 @@ public class Walker
 
     public boolean updateStep ()
     {
-        return updateStep(1);
-    }
-
-    // speed: how many updates of the step are done at once
-    protected boolean updateStep (int speed)
-    {
 
         if (this.stepTime == 0) return false;
 
-        this.stepDone += speed;
+        this.stepDone++;
         if (this.stepDone < this.stepTime) return false;
 
         placeAt(this.x, this.y);
@@ -123,16 +117,6 @@ public class Walker
         return this.y;
     }
 
-    public int getFromY ()
-    {
-        return this.fromY;
-    }
-
-    public int getFromX ()
-    {
-        return this.fromX;
-    }
-
     public Facing getFacing ()
     {
         return this.facing;
@@ -151,6 +135,12 @@ public class Walker
     public boolean isJumping ()
     {
         return this.isJumping;
+    }
+
+    // how much of a jump is done (0.0 -> 1.0)
+    protected double getJumpPart ()
+    {
+        return this.isJumping ? (double) this.stepDone / this.stepTime : 0;
     }
 
     public boolean isOn (int cellX, int cellY)

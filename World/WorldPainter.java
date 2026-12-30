@@ -211,9 +211,14 @@ public class WorldPainter
         walker.draw(g, cameraX, cameraY);
         if (walker.isJumping()) return;
 
-        // the grass covers the feet (while walking, there are 2 cells that can cover them)
-        coverFeet(g, walker, walker.getX(), walker.getY(), cameraX, cameraY, time);
-        if (walker.isMoving()) coverFeet(g, walker, walker.getFromX(), walker.getFromY(), cameraX, cameraY, time);
+        // the grass covers the feet (while walking, there are several cells that can cover them)
+        int lastX = Math.floorDiv(walker.getPixelX() + TILE - 1, TILE);
+        int lastY = Math.floorDiv(walker.getPixelY() + TILE - 1, TILE);
+
+        for (int y = Math.floorDiv(walker.getPixelY(), TILE); y <= lastY; y++)
+        {
+            for (int x = Math.floorDiv(walker.getPixelX(), TILE); x <= lastX; x++) coverFeet(g, walker, x, y, cameraX, cameraY, time);
+        }
 
     }
 
