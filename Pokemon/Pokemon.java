@@ -42,6 +42,11 @@
  * pileUp: Shifts null slots in the activated moves array to maintain list contiguity
  * addMoveActivated: Assigns a move to the active combat list if level requirements are met
  * removeMoveActivated: Removes an active move and adds it back to the learnable move list
+ * hasMove: Returns true if the Pokémon already has a move, either equipped or in the move list
+ * hasFreeMoveSlot: Returns true if at least one of the four active move slots is empty
+ * updateMoveList: Makes the move list match the Pokémon's current form (used after evolving and after loading a save)
+ * replaceMove: Asks the player which active move to replace with a new move
+ * learnNewMoves: Teaches the moves that were unlocked by levelling up or evolving
  * addMoveList: Adds a new move to the learnable move list
  * removeMoveList: Removes a move from the learnable move list
  * calculateStats: Computes base stats using the official series formula based on level and IVs
@@ -62,6 +67,11 @@ import Move.*;
 
 public class Pokemon {
     
+    // -------------------- MENU OPTIONS -------------------- //
+
+    private static final String KEEP_CURRENT_MOVES = "0"; // option when pokemon wants to learn a new move
+
+
     // -------------------- FIELDS -------------------- //
 
     // objects
@@ -528,14 +538,15 @@ public class Pokemon {
     public void pileUp ()
     {
 
-        for (int i = 1; i <= 5; i++)
+        // there are 4 slots => compare each slot with the next one, 3 times
+        for (int i = 1; i <= 3; i++)
         {
-            for (int j = 0; j < 6 - i; j++)
+            for (int j = 0; j < 4 - i; j++)
             {
-                if (this.moveActivated[i] == null)
+                if (this.moveActivated[j] == null)
                 {
-                    this.moveActivated[i] = this.moveActivated[i + 1];
-                    this.moveActivated[i + 1] = null; 
+                    this.moveActivated[j] = this.moveActivated[j + 1];
+                    this.moveActivated[j + 1] = null; 
                 }
             }
         }
@@ -597,6 +608,58 @@ public class Pokemon {
         this.moveList.remove (inpuMove);
     }
 
+    // check if pokemon already has this move (in the activated moves or in the move list)
+    public boolean hasMove (Move inputMove)
+    {
+
+        for (Move m : this.moveActivated)
+        {
+            if (m != null && m.getId() == inputMove.getId()) return true;
+        }
+
+        for (Move m : this.moveList)
+        {
+            if (m.getId() == inputMove.getId()) return true;
+        }
+
+        return false;
+
+    }
+
+    // check if there is an empty place in the activated moves
+    public boolean hasFreeMoveSlot ()
+    {
+
+        for (Move m : this.moveActivated)
+        {
+            if (m == null) return true;
+        }
+
+        return false;
+
+    }
+
+    // make the move list match the current form of pokemon (is used after evolving, and after loading a save file)
+    public void updateMoveList (Pokedex pokedex)
+    {
+
+        // 1. remove the moves that are still locked, because they may belong to the old form (go backward, so that removing does not skip any move)
+        for (int i = this.moveList.size() - 1; i >= 0; i--)
+        {
+            if (this.moveList.get(i).getUnlockedLevel() > this.level) this.moveList.remove(i);
+        }
+
+        // 2. add every move of the current form that pokemon does not have yet
+        for (Move m : pokedex.getPokemon(this.id).getMoveList())
+        {
+            if (!hasMove(m)) addMoveList(new Move(m, m.getUnlockedLevel()));
+        }
+
+        // 3. sort the move list again
+        sortingMachine.sortUnlockedLevel(this.moveList, true);
+
+    }
+
 
     // -------------------- GAMEPLAY METHODS -------------------- //
 
@@ -653,6 +716,77 @@ public class Pokemon {
 
     }
 
+    // ask player which activated move will be replaced by the new move (the old move goes back to the move list, so it is not lost)
+    public void replaceMove (Move newMove, Scanner scan)
+    {
+
+        while (true) // loop until player enters a valid input
+        {
+
+            System.out.printf ("\n%s wants to learn %s, but it already has 4 moves!\n", this.name.toUpperCase(), newMove.getName().toUpperCase());
+            System.out.printf ("New move: %s\n\n", newMove);
+            displayMoveActivated();
+            System.out.print ("\nChoose a move to replace (1-4), or 0 to keep the current moves: ");
+            String choice = scan.nextLine().trim();
+
+            if (choice.equals(KEEP_CURRENT_MOVES))
+            {
+                System.out.printf ("\n%s did not learn %s. You can still teach it in MANAGE PARTY.\n", this.name.toUpperCase(), newMove.getName().toUpperCase());
+                this.waitForEnter(scan);
+                return;
+            }
+
+            if (choice.equals("1") || choice.equals("2") || choice.equals("3") || choice.equals("4"))
+            {
+                int index = Integer.parseInt(choice) - 1;
+                String oldMoveName = this.moveActivated[index].getName();
+
+                removeMoveActivated(index);
+                addMoveActivated(newMove);
+
+                System.out.printf ("\n%s put away %s and learned %s!\n", this.name.toUpperCase(), oldMoveName.toUpperCase(), newMove.getName().toUpperCase());
+                this.waitForEnter(scan);
+                return;
+            }
+
+        }
+
+    }
+
+    // learn the moves that are unlocked after level up (oldLevel is the level before, isEvolved is true if pokemon has just evolved)
+    public void learnNewMoves (int oldLevel, boolean isEvolved, Scanner scan)
+    {
+
+        // 1. fill the empty places first, starting from the latest unlocked move (go backward, because addMoveActivated removes the move from the moveList)
+        for (int i = this.moveList.size() - 1; i >= 0 && hasFreeMoveSlot(); i--)
+        {
+
+            Move move = this.moveList.get(i);
+            if (move.getUnlockedLevel() > this.level) continue; // is not unlocked yet => skip
+
+            addMoveActivated(move);
+            System.out.printf ("\n%s learned %s!\n", this.name.toUpperCase(), move.getName().toUpperCase());
+            this.waitForEnter(scan);
+
+        }
+
+        // 2. there is no empty place anymore => collect the other new moves
+        // (a move with unlock level 0 is a move that pokemon learns when it evolves)
+        ArrayList<Move> newMoves = new ArrayList<Move>();
+
+        for (Move m : this.moveList)
+        {
+            boolean isUnlockedNow = m.getUnlockedLevel() > oldLevel && m.getUnlockedLevel() <= this.level;
+            boolean isEvolutionMove = isEvolved && m.getUnlockedLevel() == 0;
+
+            if (isUnlockedNow || isEvolutionMove) newMoves.add(m);
+        }
+
+        // 3. ask player about each of them (newMoves is a separate list, because replaceMove changes the moveList)
+        for (Move m : newMoves) replaceMove(m, scan);
+
+    }
+
     // evolve pokemon if possible
     public void evolveUp (Pokedex pokedex, Scanner scan)
     {
@@ -694,6 +828,8 @@ public class Pokemon {
             this.evolutionLevel = tmpPokemon.getEvolutionLevel();
             this.evolutionName = tmpPokemon.getEvolutionName();
 
+            updateMoveList(pokedex); // the new form can learn different moves
+
             // -------------------- ---------------------- -------------------- //
 
             // displat congratulation message
@@ -723,6 +859,11 @@ public class Pokemon {
         // if pokemon can level up
         if (checkLevelUp ())
         {
+
+            // remember the level and the id before level up => to know which moves are new
+            int oldLevel = this.level;
+            int oldId = this.id;
+
             // level up until cannot anymore
             while (checkLevelUp ())
             {
@@ -735,6 +876,9 @@ public class Pokemon {
             System.out.printf ("\n%s grew to level %d!\n\n", this.name.toUpperCase(), this.level); // display level up message
             displayStats(); // display new stats
             this.waitForEnter(scan);
+
+            // finally, learn the new moves
+            learnNewMoves(oldLevel, this.id != oldId, scan);
         }
         
     }

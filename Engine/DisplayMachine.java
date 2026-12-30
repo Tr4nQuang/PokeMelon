@@ -18,7 +18,7 @@
  * displayBuildingMenu(String): Context-sensitive menu for buildings, dynamically adding "Gym Tower" only when the player is in Fruit City
  * displayPokemonCentreMenu(): Displays options for healing Pokémon or accessing the PC Boxes
  * displayBoxesMenu(Player): Lists Pokémon stored in the PC Boxes and provides options to transfer them to the active party
- * displayManagePartyMenu(Player): Provides an overview of the party and options to inspect detailed stats or rearrange positions
+ * displayManagePartyMenu(Player): Provides an overview of the party and options to inspect detailed stats, rearrange positions or change moves
  * displayInventoryMenu(Player): An overworld-specific inventory view for using items (like potions) outside of battle
  **/
 
@@ -366,7 +366,7 @@ public class DisplayMachine {
         System.out.print("          "); // for formating purpose
         boolean[] badges = player.getBadgeCount(); 
         
-        for (int i = 0; i < 8; i++) // go through 8 badges
+        for (int i = 1; i <= 8; i++) // go through 8 badges (index 0 is not used)
         {
             if (badges != null && i < badges.length && badges[i]) System.out.print("🟢 "); // Obtained
             else System.out.print("🔴 "); // Locked
@@ -557,7 +557,8 @@ public class DisplayMachine {
         System.out.println("\n  Your Party:\n");
         player.getParty().display();
         System.out.println("\n  [1] View Pokemon Details");
-        System.out.println("  [2] Move Pokemon\n");
+        System.out.println("  [2] Move Pokemon");
+        System.out.println("  [3] Change Moves\n");
         System.out.println("  [0] Back\n");
         System.out.println(border);
         System.out.print("> ");
