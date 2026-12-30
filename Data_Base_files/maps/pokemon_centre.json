@@ -50,8 +50,7 @@
   {
    "name": "wall_screen",
    "x": 7,
-   "y": 1,
-   "lines": []
+   "y": 1
   },
   {
    "name": "clock",

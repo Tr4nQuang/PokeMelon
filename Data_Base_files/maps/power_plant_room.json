@@ -29,7 +29,10 @@
   {
    "name": "wall_screen",
    "x": 4,
-   "y": 1
+   "y": 1,
+   "lines": [
+    "Power: 100%. Everything is fine."
+   ]
   },
   {
    "name": "wall_pipes",
@@ -39,7 +42,10 @@
   {
    "name": "wall_screen",
    "x": 12,
-   "y": 1
+   "y": 1,
+   "lines": [
+    "The bars go up when a Pokémon sneezes on the roof."
+   ]
   },
   {
    "name": "generator_in",
