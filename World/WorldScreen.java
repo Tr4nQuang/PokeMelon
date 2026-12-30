@@ -8,7 +8,8 @@
  * makeRoomForPlayer: Moves a person away who stands on the cell of the player when the map opens
  * isBlocked: Checks if nobody can walk on a cell (walls, water, people)
  * update: Does one step of the game (60 times a second)
- * arrive: Is called when the player finishes a step: doors, trainers, wild Pokémon
+ * arrive: Is called when the player arrives on a new cell: doors, trainers
+ * walkThroughGrass: Gives wild Pokémon a chance to appear after every 16 pixels in tall grass
  * interact: Is called when the player presses A: people, signs, items on the ground
  * getMap, getPlayer, getPeople, getTravel: Return the parts of the map screen
  * setEncountersOn: Turns the wild Pokémon off and on (is only used for testing)
@@ -44,6 +45,7 @@ public class WorldScreen extends GameScreen
     private final WorldPainter painter;
 
     private long time = 0;                   // updates since the map screen was opened (for the animations)
+    private int grassDistance = 0;           // pixels walked in tall grass since the last chance to meet a wild Pokémon
     private boolean isEncountersOn = true;
 
 
@@ -194,7 +196,8 @@ public class WorldScreen extends GameScreen
 
         boolean hasArrived = this.player.updateWalking(keys, this);
         savePosition();
-        if (hasArrived) arrive();
+        if (hasArrived && arrive()) return;
+        walkThroughGrass();
 
     }
 
@@ -212,13 +215,22 @@ public class WorldScreen extends GameScreen
 
         if (this.battles.lookForPlayer()) return true;
 
-        if (this.map.isEncounter(this.player.getX(), this.player.getY()))
-        {
-            this.painter.showGrassRustle(this.player.getX(), this.player.getY());
-            if (this.isEncountersOn && this.battles.rollWildPokemon(this.map.encounterRate)) return true;
-        }
-
+        if (this.map.isEncounter(this.player.getX(), this.player.getY())) this.painter.showGrassRustle(this.player.getX(), this.player.getY());
         return false;
+
+    }
+
+    // Only the distance counts, not the cells. So a wild Pokémon also finds a player who walks in small circles or makes very short steps
+    private void walkThroughGrass ()
+    {
+
+        if (!this.map.isEncounter(this.player.getX(), this.player.getY())) return;
+
+        this.grassDistance += this.player.getLastDistance();
+        if (this.grassDistance < Walker.TILE) return;
+
+        this.grassDistance -= Walker.TILE;
+        if (this.isEncountersOn) this.battles.rollWildPokemon(this.map.encounterRate);
 
     }
 
