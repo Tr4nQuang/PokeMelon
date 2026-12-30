@@ -107,8 +107,8 @@
   "door": null
  },
  "stool_red": {
-  "x": 424,
-  "y": 408,
+  "x": 216,
+  "y": 440,
   "w": 16,
   "h": 16,
   "frames": 1,
@@ -122,8 +122,8 @@
   "flat": true
  },
  "stool_blue": {
-  "x": 440,
-  "y": 408,
+  "x": 232,
+  "y": 440,
   "w": 16,
   "h": 16,
   "frames": 1,
@@ -206,7 +206,7 @@
   ],
   "door": null
  },
- "window_red": {
+ "window_red_meadow": {
   "x": 208,
   "y": 408,
   "w": 24,
@@ -221,7 +221,7 @@
   "door": null,
   "flat": true
  },
- "window_blue": {
+ "window_red_city": {
   "x": 232,
   "y": 408,
   "w": 24,
@@ -236,9 +236,174 @@
   "door": null,
   "flat": true
  },
- "window_green": {
+ "window_red_sea": {
   "x": 256,
   "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_snow": {
+  "x": 280,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_volcano": {
+  "x": 304,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_red_closed": {
+  "x": 328,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_meadow": {
+  "x": 352,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_city": {
+  "x": 376,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_sea": {
+  "x": 400,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_blue_plant": {
+  "x": 424,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_meadow": {
+  "x": 448,
+  "y": 408,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_city": {
+  "x": 0,
+  "y": 440,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_sea": {
+  "x": 24,
+  "y": 440,
+  "w": 24,
+  "h": 28,
+  "frames": 1,
+  "ms": 400,
+  "cols": 2,
+  "rows": 1,
+  "solid": [
+   ".."
+  ],
+  "door": null,
+  "flat": true
+ },
+ "window_green_forest": {
+  "x": 48,
+  "y": 440,
   "w": 24,
   "h": 28,
   "frames": 1,
@@ -400,7 +565,7 @@
   ]
  },
  "door_mat": {
-  "x": 20,
+  "x": 288,
   "y": 440,
   "w": 32,
   "h": 14,
@@ -574,8 +739,8 @@
   ]
  },
  "painting_hill": {
-  "x": 456,
-  "y": 408,
+  "x": 248,
+  "y": 440,
   "w": 20,
   "h": 24,
   "frames": 1,
@@ -592,7 +757,7 @@
   ]
  },
  "painting_melon": {
-  "x": 0,
+  "x": 268,
   "y": 440,
   "w": 20,
   "h": 24,
@@ -610,7 +775,7 @@
   ]
  },
  "clock": {
-  "x": 52,
+  "x": 320,
   "y": 440,
   "w": 14,
   "h": 22,
@@ -625,8 +790,8 @@
   "flat": true
  },
  "poster": {
-  "x": 380,
-  "y": 408,
+  "x": 172,
+  "y": 440,
   "w": 14,
   "h": 26,
   "frames": 1,
@@ -1369,7 +1534,7 @@
   ]
  },
  "wall_pipes": {
-  "x": 66,
+  "x": 334,
   "y": 440,
   "w": 48,
   "h": 22,
@@ -1464,8 +1629,8 @@
   ]
  },
  "ship_wheel": {
-  "x": 280,
-  "y": 408,
+  "x": 72,
+  "y": 440,
   "w": 20,
   "h": 28,
   "frames": 1,
@@ -1482,8 +1647,8 @@
   ]
  },
  "fishing_net": {
-  "x": 394,
-  "y": 408,
+  "x": 186,
+  "y": 440,
   "w": 30,
   "h": 26,
   "frames": 1,
@@ -1701,8 +1866,8 @@
   ]
  },
  "berry_basket": {
-  "x": 364,
-  "y": 408,
+  "x": 156,
+  "y": 440,
   "w": 16,
   "h": 19,
   "frames": 1,
@@ -1831,8 +1996,8 @@
   ]
  },
  "ice_hole": {
-  "x": 300,
-  "y": 408,
+  "x": 92,
+  "y": 440,
   "w": 32,
   "h": 20,
   "frames": 2,

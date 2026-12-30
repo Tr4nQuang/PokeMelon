@@ -172,12 +172,12 @@ public class BusScreen extends GameScreen
         drawHere(g, findPlace(game.player.getCurrentArea()));
         drawSelection(g, findPlace(this.selected));
 
-        // information about the selected area
-        UiBox.drawBox(g, 5, 180, 310, 43);
+        // information about the selected area (a message covers it completely)
+        UiBox.drawBox(g, DialogScreen.BOX_X, DialogScreen.BOX_Y, DialogScreen.BOX_W, 39);
         Place place = findPlace(this.selected);
-        PixelFont.drawShadow(g, place.name, 18, 188, UiBox.TEXT, UiBox.TEXT_SHADOW);
-        if (isHere()) PixelFont.drawRight(g, "You are here", 302, 188, UiBox.TEXT_RED, UiBox.TEXT_SHADOW);
-        PixelFont.drawShadow(g, place.text, 18, 204, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
+        PixelFont.drawShadow(g, place.name, 19, 191, UiBox.TEXT, UiBox.TEXT_SHADOW);
+        if (isHere()) PixelFont.drawRight(g, "You are here", 301, 191, UiBox.TEXT_RED, UiBox.TEXT_SHADOW);
+        PixelFont.drawShadow(g, place.text, 19, 205, UiBox.TEXT_GREY, UiBox.TEXT_SHADOW);
 
         UiBox.drawFooter(g, 320, 240, this.canTravel ? "Arrows: Follow the roads    Z: Travel    X: Back" : "Arrows: Look around    X: Back");
 

@@ -207,12 +207,12 @@ public class BagScreen extends GameScreen
             PixelFont.draw(g, POCKETS[i], 6 + i * 46 + 22 - PixelFont.width(POCKETS[i]) / 2, 31, isOpen ? UiBox.WHITE : UiBox.TEXT_GREY);
         }
 
-        UiBox.drawBox(g, 4, 43, 188, 142);
+        UiBox.drawBox(g, 6, 43, 186, 142);
 
         for (int i = 0; i < this.items.size(); i++) drawItem(g, i);
 
         // the party, to see who needs help
-        UiBox.drawBox(g, 194, 26, 122, 159);
+        UiBox.drawBox(g, 194, 26, 120, 159);
 
         for (int i = 0; i < 6; i++)
         {
@@ -228,7 +228,7 @@ public class BagScreen extends GameScreen
         }
 
         // description of the item
-        UiBox.drawBox(g, 4, 187, 312, 36);
+        UiBox.drawBox(g, 6, 187, 308, 36);
         String[] lines = PixelFont.wrap(PixelFont.clean(bag().getItem(selectedId()).getDescription()) + ".", 286);
         for (int i = 0; i < Math.min(2, lines.length); i++)
         {
